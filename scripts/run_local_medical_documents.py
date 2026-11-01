@@ -41,6 +41,49 @@ def check_ocr_ready(base_url, token, *, timeout=5):
         return response.status == 200
 
 
+def configure_settings_module(environ):
+    module = 'vedaahar_backend.settings'
+    if environ.get('DJANGO_SETTINGS_MODULE') not in (None, module):
+        raise RuntimeError('The local document runtime requires the normal Django settings module.')
+    environ.setdefault('DJANGO_SETTINGS_MODULE', module)
+
+
+def cleanup_owned_runtime(children, logs, lock, report, out):
+    """Attempt every owned resource even if a prior shutdown operation fails."""
+    errors = []
+    try:
+        for child in reversed(children):
+            try:
+                if child.poll() is None:
+                    subprocess.run(['taskkill','/PID',str(child.pid),'/T','/F'],
+                        capture_output=True,timeout=20,creationflags=FLAGS)
+            except Exception as error:
+                errors.append(type(error).__name__)
+            try:
+                child.wait(timeout=20)
+            except Exception as error:
+                errors.append(type(error).__name__)
+                try:
+                    child.kill()
+                    child.wait(timeout=5)
+                except Exception as error:
+                    errors.append(type(error).__name__)
+        stopped = []
+        for child in children:
+            try: stopped.append(child.poll() is not None)
+            except Exception as error:
+                errors.append(type(error).__name__)
+                stopped.append(False)
+        for log in logs:
+            try: log.close()
+            except Exception as error: errors.append(type(error).__name__)
+        report['owned_children_stopped'] = all(stopped)
+        if errors: report['cleanup_error_types'] = errors
+        (out / 'services-final.json').write_text(json.dumps(report,indent=2),encoding='utf8')
+    finally:
+        lock.release()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--artifact-root', type=Path, required=True)
@@ -78,7 +121,7 @@ def main():
             raise RuntimeError('Configure an independent private OCR service credential.')
         backend = ROOT / 'backend'
         sys.path.insert(0,str(backend))
-        os.environ.setdefault('DJANGO_SETTINGS_MODULE','vedaahar_backend.settings')
+        configure_settings_module(os.environ)
         # Existing inherited values cannot silently override the explicit local
         # document settings, but database/JWT/voice configuration is left intact.
         for key in ('MEDICAL_DOCUMENTS_ENABLED','MEDICAL_DOCUMENT_PRIVATE_ROOT','VEDOCR_ENABLED','VEDOCR_SERVICE_URL','VEDOCR_SERVICE_TOKEN'):
@@ -135,14 +178,7 @@ def main():
         save('failed')
         raise
     finally:
-        for child in reversed(children):
-            if child.poll() is None:
-                subprocess.run(['taskkill','/PID',str(child.pid),'/T','/F'],capture_output=True,timeout=20,creationflags=FLAGS)
-            child.wait(timeout=20)
-        for log in logs: log.close()
-        report['owned_children_stopped'] = all(c.poll() is not None for c in children)
-        (out / 'services-final.json').write_text(json.dumps(report,indent=2),encoding='utf8')
-        lock.release()
+        cleanup_owned_runtime(children, logs, lock, report, out)
 
 
 if __name__ == '__main__': main()
