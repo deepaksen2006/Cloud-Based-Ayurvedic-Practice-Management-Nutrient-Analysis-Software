@@ -200,7 +200,7 @@ private val LockShieldSmall: ImageVector = ImageVector.Builder(
 }.build()
 
 @Composable
-fun MyMedicalDocumentsScreen(
+fun LegacyMyMedicalDocumentsScreen(
     onBack: () -> Unit,
     onUploadClick: () -> Unit,
     initialViewDocId: String? = null

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "physically_spoken_and_confirmed": 53,
+  "typed_answers": 0,
+  "complete_audio_user_attestations": 53,
+  "receipt_count": 3,
+  "exact_choice_counts": {
+    "prakriti": 21,
+    "vikriti": 21,
+    "agni": 11
+  },
+  "native_scoring_parity": {
+    "prakriti": true,
+    "vikriti": true,
+    "agni": true
+  },
+  "actual_device_restart_recovery": true,
+  "prior_clinical_preference_hashes_preserved": 13,
+  "android_django_sync": true,
+  "assessment_id": 5,
+  "assessment_version": "4c69ed8d2e6673cfb32bf1dcb9c41d66d22edefde766429bfde6ab87fa9acebf",
+  "patient_isolation_live": "PASS",
+  "generation_and_pdf_pending": true
+}

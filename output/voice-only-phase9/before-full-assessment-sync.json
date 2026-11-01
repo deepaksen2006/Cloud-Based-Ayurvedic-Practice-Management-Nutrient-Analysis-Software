@@ -1,0 +1,11 @@
+{
+  "utc": "2026-10-31T10:03:00.723237+00:00",
+  "synthetic_run_fingerprint": "8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61",
+  "assessment_count": 0,
+  "assessment_metadata": [],
+  "plan_count": 0,
+  "plan_metadata": [],
+  "authenticated_own_patient_only": true,
+  "assessment_or_plan_writes": false,
+  "new_assessment_or_plan_generated": false
+}

@@ -21,6 +21,8 @@ def checked_save(record, actor, *, action=None, reason=""):
     record._care_reason = reason
     if isinstance(record, DoctorProfile):
         record.is_verified = record.verification_status == S.VERIFIED
+    if isinstance(record, Hospital) and (record.verification_status != S.VERIFIED or not record.is_active):
+        record.booking_enabled = False
     try:
         # Savepoint keeps a duplicate/constraint failure from breaking the caller's transaction.
         with transaction.atomic():

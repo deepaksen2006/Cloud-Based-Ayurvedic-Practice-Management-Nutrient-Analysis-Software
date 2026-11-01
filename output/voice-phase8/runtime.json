@@ -1,0 +1,42 @@
+{
+  "isolated_run": "build\\voice-phase6-97696db4d1f874bf",
+  "postgres_port": 61247,
+  "new_synthetic_patient": true,
+  "existing_assessments_before": 0,
+  "preview_local_only": true,
+  "production_settings_modified": false,
+  "capabilities": {
+    "request_id": "7e177830-da7a-4db3-b45d-48c534ecf082",
+    "protocol": "synchronous-v1",
+    "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+    "question_locales": [
+      "en"
+    ],
+    "input_locales": [
+      "hi",
+      "en"
+    ],
+    "stores_audio": false,
+    "asr": {
+      "hi": {
+        "profile": "indicconformer_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "whisper_en",
+        "state": "ready"
+      }
+    },
+    "tts": {
+      "hi": {
+        "profile": "mms_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "system_speech_en",
+        "state": "ready"
+      }
+    },
+    "question_help": false
+  }
+}

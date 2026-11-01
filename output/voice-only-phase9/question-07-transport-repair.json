@@ -1,0 +1,13 @@
+{
+  "root_cause": "ADB reverse tcp:8000 missing after USB reconnect; services healthy, latest attempt absent from Django request log",
+  "reverse_restored": true,
+  "native_answers_preserved": 6,
+  "active_fixture_verified": true,
+  "visible_error_before_retry": [
+    "Voice processing is unavailable. Retry or use Type Instead."
+  ],
+  "retry_cleared_error": true,
+  "question_7_unanswered": true,
+  "models_restarted": false,
+  "raw_recordings_saved": false
+}

@@ -1,0 +1,24 @@
+{
+  "question": 5,
+  "canonical_candidate": "C",
+  "transcript_present": true,
+  "transcript_characters": 10,
+  "devanagari_present": true,
+  "confirm_enabled": true,
+  "saved_before": 4,
+  "explicit_user_confirmation": true,
+  "complete_audio_user_attested": true,
+  "errors": [],
+  "raw_transcript_exported": false,
+  "confirmation_tapped": true,
+  "confirmed_count": 5,
+  "next_question_opened": 6,
+  "next_hindi_prompt": "आपकी भूख आम तौर पर कैसी रहती है?",
+  "stored_prakriti": {
+    "1": "A",
+    "2": "B",
+    "3": "B",
+    "4": "A",
+    "5": "C"
+  }
+}

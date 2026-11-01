@@ -1,0 +1,514 @@
+{
+  "task": "4.2G Stage B",
+  "review_date": "2026-10-28",
+  "timezone": "Asia/Kolkata",
+  "status": "TECHNICAL_CHECKS_COMPLETE; PHOTO_APPROVAL_BLOCKED",
+  "supplied_files": [
+    {
+      "original_filename": "udaipurnode_6734493685.jpg.jpeg",
+      "relative_file": "udaipur/node_6734493685.jpg",
+      "claimed_osm_identity": "osm:node:6734493685",
+      "candidate_file_sha256": "a66f23ae23b30cefb11f7a25d6547d98195cb5a7a037714984a3008faaadf591",
+      "bytes": 48664,
+      "format": "JPEG",
+      "width": 515,
+      "height": 388,
+      "rights_metadata_tags_present": false,
+      "status": "DRAFT",
+      "identity_confirmed": false,
+      "rights_confirmed": false,
+      "findings": "College name visible on entrance signage; exact OSM site association and hospital patient entrance require source/location confirmation. Usage rights unknown."
+    },
+    {
+      "original_filename": "udaipurnode_7686699318.jpg.jpeg",
+      "relative_file": "udaipur/node_7686699318.jpg",
+      "claimed_osm_identity": "osm:node:7686699318",
+      "candidate_file_sha256": "d567430efd8f5e1748940a652bdca22fbcf7ade9d85c3389a0a267f134eec9a1",
+      "bytes": 8717,
+      "format": "JPEG",
+      "width": 194,
+      "height": 259,
+      "rights_metadata_tags_present": false,
+      "status": "DRAFT",
+      "identity_confirmed": false,
+      "rights_confirmed": false,
+      "findings": "Only generic Ayurvedic dispensary signage; connection to Dr. Yogeshwar Ayurvedic Clinic unproven. Below minimum image width. Usage rights unknown."
+    }
+  ],
+  "approved_photos": [],
+  "active_manifest_prepared": true,
+  "active_manifest_ignored_by_git": true,
+  "all_seven_entries_draft": true,
+  "local_photos_enabled": false,
+  "checksums_are_candidates_not_approval_hashes": true,
+  "original_image_bytes_unchanged": true,
+  "photo_search_download_generation_or_upscaling_performed": false,
+  "source_review": [
+    {
+      "photo": "udaipur/node_6734493685.jpg",
+      "source_page": "https://college360.co.in/college/Madan-Mohan-Malviya-Government-Ayurvedic-College-And-Hospital-Udaipur-411/facility",
+      "source_asset_reference_provided_by_user": "https://dfhe5ze0n4pxu.cloudfront.net/College/Image/Image-1771396429611.jpg",
+      "asset_downloaded": false,
+      "retrieval": "Web parser exposed only an iframe; no inspectable photograph credit or licence. Search returned no results.",
+      "identity": "Visible college entrance name corroborates proposed institution. Precise OSM location/hospital entrance not independently confirmed.",
+      "copyright_owner": null,
+      "photographer": null,
+      "reuse_permission": null
+    },
+    {
+      "photo": "udaipur/node_7686699318.jpg",
+      "source_lead": "https://www.justdial.com/photos/dr-yogeshwar-ayurvedic-clinic-udaipur-rajasthan-alternative-treatment-doctors-r868298fq7-pc-180578414-sco-99meq2eieqa",
+      "retrieval": "Source inaccessible through web tool; not accepted as verified original evidence.",
+      "identity": "Only generic Ayurvedic dispensary signage. Owner explicitly cannot confirm same facility as Dr. Yogeshwar; keep unapproved.",
+      "minimum_width": 320,
+      "actual_width": 194,
+      "reuse_permission": null
+    }
+  ],
+  "validation": {
+    "manifest_errors": [],
+    "approved_count": 0,
+    "entries": [
+      {
+        "identity": "osm:node:6734493685",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "a66f23ae23b30cefb11f7a25d6547d98195cb5a7a037714984a3008faaadf591",
+        "width": 515,
+        "height": 388
+      },
+      {
+        "identity": "osm:node:7686699318",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "INVALID_IMAGE_DIMENSIONS",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "d567430efd8f5e1748940a652bdca22fbcf7ade9d85c3389a0a267f134eec9a1",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7698578011",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7698409990",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7694995659",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7698135327",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7695123049",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      }
+    ]
+  },
+  "validation_exit": 0,
+  "strict_validation_exit": 1,
+  "strict_failure_is_expected": "All approvals incomplete; second image below minimum width; Jaipur files missing.",
+  "http_safety": {
+    "health_status": 200,
+    "health": {
+      "service": "public-hospital-discovery-preview",
+      "database_access": "disabled"
+    },
+    "unapproved_image_requests": [
+      {
+        "osm_identity": "osm:node:6734493685",
+        "get_status": 404,
+        "head_status": 404
+      },
+      {
+        "osm_identity": "osm:node:7686699318",
+        "get_status": 404,
+        "head_status": 404
+      }
+    ]
+  },
+  "tests": {
+    "django": {
+      "passed": 47,
+      "failed": 0,
+      "modules": [
+        "apps.community_care.test_hospital_photos",
+        "apps.community_care.test_discovery"
+      ],
+      "database": "isolated in-memory SQLite"
+    },
+    "android_unit": {
+      "tests": 222,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "oneplus": {
+      "passed": 27,
+      "skipped": 2,
+      "failed": 0,
+      "cases": [
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "loadingAndActualTransportOfflineHaveClearFeedback",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "finderUsesOnlyExternalEndpointAndCorrectDirectionsThenClear",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "approvedLocalPhotoFixtureLoadsThroughCoilWithAttribution",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "hospitalAndAppointmentsCardsOpenExistingScreens",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "providerErrorRetryEmptyAndInvalidCityRemainDistinct",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "referenceLandingWithFiveDestinationsAndConsultHighlighted",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "exactlyThreeLandingActionsFitSmallWidthAndInvokeTheirCallbacks",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "directionsFallsBackFromGoogleMapsAndHandlesMissingApps",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "compactLongCardsFitSmallWidthAndLastDirectionsClearsBottomNavigation",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "draftLocalAndLegacyRemotePhotosDoNotReplaceThePlaceholder",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "missingImageBytesUseNeutralIconAndRetainAttribution",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "communityCareCanBrowseDoctorsAndReturnToLanding",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "fixtureProfileCredentialsHospitalFilterAndHiddenDraft",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "loadingSearchEmptyBackendErrorRetryAndRevokedDetail",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "offlineIsVisibleWithoutCachedCredentialsOrSecrets",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "liveDirectoryRemainsEmptyUntilGenuineHumanVerification",
+          "result": "SKIP"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "liveBookingIsUnavailableAndNeverOffersBookOrConfirmation",
+          "result": "SKIP"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "profileEntryHospitalDateSlotReviewAndDuplicateTapFlow",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "tokenObserverClearsStateWithoutTouchingProductionPatientSession",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "uncertainSubmissionRetryUsesSameUuidAndOneAppointmentIntent",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "pendingMetadataPersistsInNoBackupStorageAndIsPartitionedByOwner",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "conflictRefreshesUnavailableSlotsAndOffersNoConfirmation",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "emptyServerErrorRetryAndUnauthorizedStatesNeverShowCachedAppointments",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "myAppointmentsGroupsHistoryAndCancellationRequiresConfirmation",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "verifiedProfileEmptyOrUnavailableBackendNeverOffersNewBooking",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "cancellationConflictReloadsRevisionWithoutAutomaticSecondPost",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "offlineAndAccountSwitchClearPrivateDetails",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.LiveHospitalFinderTest",
+          "test": "jaipurRealProviderOutcome",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.LiveHospitalFinderTest",
+          "test": "udaipurRealProviderOutcome",
+          "result": "PASS"
+        }
+      ],
+      "skips": "Opt-in live doctor-directory and booking checks not enabled; fixture regressions ran."
+    },
+    "authentic_approved_photo_rendering": "BLOCKED: no photo meets identity/rights approval requirements",
+    "synthetic_approved_bitmap_rendering": "PASS: isolated MockWebServer tests only",
+    "lint": "Not rerun for manifest/documentation-only work. Prior Stage A: 3 existing errors, 108 warnings, 1 hint; see mapping document."
+  },
+  "live_device_evidence": [
+    {
+      "query": "Udaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 2,
+      "error": null,
+      "provider_positive_path": true,
+      "display_verified": true,
+      "results": [
+        {
+          "osm_id": "osm:node:6734493685",
+          "name": "Madan Mohan Malvia Government Ayurveda College and Hospital, Udaipur",
+          "address": "Ambamata Scheme - A Rd,Udaipur",
+          "latitude": 24.588557,
+          "longitude": 73.6795457,
+          "distance_km": 1.2871,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=24.5885570,73.6795457",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7686699318",
+          "name": "Dr. Yogeshwar Ayurvedic Clinic",
+          "address": "Shri Nagar Colony, Udaipur",
+          "latitude": 24.5632449,
+          "longitude": 73.7055814,
+          "distance_km": 2.6039,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=24.5632449,73.7055814",
+          "licensed_photo_reference_present": false
+        }
+      ],
+      "stage_a_no_local_photos": true,
+      "last_directions_above_bottom_nav": true,
+      "displayed_result_count": 2,
+      "directions": {
+        "osm_id": "osm:node:6734493685",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=24.5885570,73.6795457",
+        "opened": true
+      }
+    },
+    {
+      "query": "Jaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 5,
+      "error": null,
+      "provider_positive_path": true,
+      "display_verified": true,
+      "results": [
+        {
+          "osm_id": "osm:node:7698578011",
+          "name": "Chakrapani Ayurveda Clinic & Research Centre",
+          "address": "Shanti Path",
+          "latitude": 26.890818,
+          "longitude": 75.8176907,
+          "distance_km": 2.7428,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8908180,75.8176907",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7698409990",
+          "name": "Ayurvedic Hospital",
+          "address": "Krishna Puri, Jamuna Nagar, Sodala",
+          "latitude": 26.9092879,
+          "longitude": 75.7706864,
+          "distance_km": 4.8375,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.9092879,75.7706864",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7694995659",
+          "name": "Aayurved Clinic",
+          "address": "Shrinath Vihar, Baldeogarh",
+          "latitude": 26.8985199,
+          "longitude": 75.885527,
+          "distance_km": 6.862,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8985199,75.8855270",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7698135327",
+          "name": "Anurag Ayurveda Clinic",
+          "address": "Near Mansarovar Metro Station",
+          "latitude": 26.8779972,
+          "longitude": 75.7414491,
+          "distance_km": 8.7445,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8779972,75.7414491",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7695123049",
+          "name": "Bhagwati Ayurveda & Panchkarma Research Centre",
+          "address": "Jagatpura",
+          "latitude": 26.8097423,
+          "longitude": 75.8672891,
+          "distance_km": 12.6942,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8097423,75.8672891",
+          "licensed_photo_reference_present": false
+        }
+      ],
+      "stage_a_no_local_photos": true,
+      "last_directions_above_bottom_nav": true,
+      "displayed_result_count": 5,
+      "directions": {
+        "osm_id": "osm:node:7698578011",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=26.8908180,75.8176907",
+        "opened": true
+      }
+    }
+  ],
+  "live_results_provenance": "Configured real Django discovery API and real OSM records; provider cache respected. Not a claim of a fresh Overpass fetch for every request.",
+  "apk": {
+    "serial": "6dea27cd",
+    "app_install": "Success (adb install -r)",
+    "test_apk_install": "Success (adb install -r)",
+    "app_data_cleared": false,
+    "sha256": "bac8cc045d8a9ffd0ad2107681ba533211846659165e4dc70d04bc5db5987d0d",
+    "installed_sha256": "bac8cc045d8a9ffd0ad2107681ba533211846659165e4dc70d04bc5db5987d0d",
+    "installed_matches_build": true
+  },
+  "preservation": {
+    "transaction_read_only": "on",
+    "protected_model_count": 10,
+    "changed_directory_models": [],
+    "changed_private_count_timestamp_models": [],
+    "private_row_contents_compared": false,
+    "target_unchanged": true,
+    "target": {
+      "verification_status": "DRAFT",
+      "revision": 3,
+      "booking_enabled": false,
+      "location_status": "APPROVED",
+      "approved_location_id": 61,
+      "latitude": "24.588336",
+      "longitude": "73.679142"
+    },
+    "enabled_hospital_count": 0,
+    "migration_history_unchanged": true
+  },
+  "whole_database_or_private_contents_unchanged_proven": false,
+  "live_business_or_schema_writes_performed": false,
+  "commit_or_push_performed": false,
+  "next_human_action": "For first photograph, provide photographer/copyright owner, image-specific licence or explicit public app-display/resizing permission, required credit and exact location/source confirmation. Second stays unapproved until a genuine sufficient-resolution original has confirmed identity and rights."
+}

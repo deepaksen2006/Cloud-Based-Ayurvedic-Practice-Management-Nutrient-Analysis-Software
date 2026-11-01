@@ -1,0 +1,16 @@
+{
+  "physical_microphone": true,
+  "locale": "hi",
+  "transcript_has_devanagari": true,
+  "has_unicode_digit_two": false,
+  "verbatim_requested_phrase_match": false,
+  "canonical_option_id": "B",
+  "question_component": "prakriti",
+  "question_id": "2",
+  "candidate_verified_against_native_manifest": true,
+  "unconfirmed": true,
+  "confirmed_progress_remained": 1,
+  "english_question_and_options_heard": true,
+  "hindi_mode_notice_visible": true,
+  "progress_verified": true
+}

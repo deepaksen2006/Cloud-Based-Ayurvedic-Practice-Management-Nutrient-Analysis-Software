@@ -1,0 +1,7 @@
+{
+  "diet_screen_visible": true,
+  "generate_enabled": true,
+  "plan_generation_triggered": false,
+  "dedicated_patient_verified": true,
+  "existing_results_viewed_without_retake": true
+}

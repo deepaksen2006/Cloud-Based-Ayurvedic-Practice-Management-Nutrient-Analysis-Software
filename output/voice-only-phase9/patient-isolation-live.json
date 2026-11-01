@@ -1,0 +1,8 @@
+{
+  "other_synthetic_account_login_available": true,
+  "cross_patient_live_checks": "PASS",
+  "other_account_does_not_list_current_assessment": true,
+  "foreign_signed_voice_context_http": 404,
+  "other_account_assessment_count": 0,
+  "patient_record_writes": false
+}

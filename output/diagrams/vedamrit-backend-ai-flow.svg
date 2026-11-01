@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">VedAmrit | Backend &amp; agentic data flow</title>
+<desc id="desc">Django REST boundary, canonical Android scores and the actual sequential LangGraph. Audited from local source on 31 October 2026. Solid arrows are implemented paths; dashed arrows are conditional or backend-only. Paired letter markers continue the same flow without crossing other lanes.</desc>
+<rect x="0" y="0" width="1920" height="10" rx="0" fill="#126747"/>
+<rect x="48" y="40" width="54" height="54" rx="15" fill="#123F35"/>
+<text x="75" y="52" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="text-before-edge">B</text>
+<text x="122" y="34" font-family="Segoe UI,Arial,sans-serif" font-size="37" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">VedAmrit | Backend &amp; agentic data flow</text>
+<text x="124" y="84" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Django REST boundary, canonical Android scores and the actual sequential LangGraph</text>
+<rect x="50" y="122" width="16" height="16" rx="4" fill="#E9F7EF" stroke="#147D52" stroke-width="1.3"/>
+<text x="75" y="117" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Android</text>
+<rect x="200" y="122" width="16" height="16" rx="4" fill="#E9F4FA" stroke="#246B90" stroke-width="1.3"/>
+<text x="225" y="117" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Backend</text>
+<rect x="355" y="122" width="16" height="16" rx="4" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<text x="380" y="117" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">AI processing</text>
+<rect x="545" y="122" width="16" height="16" rx="4" fill="#EEEDF9" stroke="#6655A0" stroke-width="1.3"/>
+<text x="570" y="117" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Storage</text>
+<rect x="695" y="122" width="16" height="16" rx="4" fill="#FFF3DF" stroke="#AA650B" stroke-width="1.3"/>
+<text x="720" y="117" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Reports / review</text>
+<rect x="920" y="122" width="16" height="16" rx="4" fill="#F1F4F3" stroke="#6A7C76" stroke-width="1.3"/>
+<text x="945" y="117" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Local / demo</text>
+<polyline points="1100,130 1147,130" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<polygon points="1147.00,130.00 1137.87,134.08 1137.87,125.92" fill="#709389"/>
+<text x="1158" y="117" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Conditional / backend-only</text>
+<rect x="48" y="205" width="280" height="111" rx="17" fill="#DFEAE5"/>
+<rect x="48" y="202" width="280" height="111" rx="17" fill="#E9F7EF" stroke="#147D52" stroke-width="1.3"/>
+<rect x="49" y="217" width="4" height="81" rx="2" fill="#147D52"/>
+<rect x="68" y="219.0" width="24" height="26" rx="6" fill="#FFFFFF" stroke="#147D52" stroke-width="1.3"/>
+<polyline points="74,232.0 86,232.0" fill="none" stroke="#147D52" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="80,226.0 80,238.0" fill="none" stroke="#147D52" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="217.0" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Android app</text>
+<text x="69" y="250.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Retrofit / OkHttp + JWT</text>
+<text x="69" y="273.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Native assessment scorers</text>
+<rect x="375" y="205" width="300" height="111" rx="17" fill="#DFEAE5"/>
+<rect x="375" y="202" width="300" height="111" rx="17" fill="#E9F4FA" stroke="#246B90" stroke-width="1.3"/>
+<rect x="376" y="217" width="4" height="81" rx="2" fill="#246B90"/>
+<rect x="395" y="220.5" width="23" height="10" rx="3" fill="#FFFFFF" stroke="#246B90" stroke-width="1.3"/>
+<rect x="395" y="234.5" width="23" height="10" rx="3" fill="#FFFFFF" stroke="#246B90" stroke-width="1.3"/>
+<text x="431" y="217.5" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Django REST API</text>
+<text x="396" y="249.5" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Auth / profile / assessments</text>
+<text x="396" y="272.5" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Plans / care / booking / voice</text>
+<rect x="722" y="205" width="340" height="111" rx="17" fill="#DFEAE5"/>
+<rect x="722" y="202" width="340" height="111" rx="17" fill="#EEEDF9" stroke="#6655A0" stroke-width="1.3"/>
+<rect x="723" y="217" width="4" height="81" rx="2" fill="#6655A0"/>
+<rect x="742" y="221.5" width="20" height="22" rx="5" fill="#FFFFFF" stroke="#6655A0" stroke-width="1.3"/>
+<polyline points="746,229.5 758,229.5" fill="none" stroke="#6655A0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="746,236.5 758,236.5" fill="none" stroke="#6655A0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="778" y="217.5" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">PostgreSQL ORM</text>
+<text x="743" y="249.5" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Profile + AssessmentResult</text>
+<text x="743" y="272.5" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">SQLite is an explicit alternative</text>
+<rect x="1109" y="205" width="355" height="111" rx="17" fill="#DFEAE5"/>
+<rect x="1109" y="202" width="355" height="111" rx="17" fill="#E9F4FA" stroke="#246B90" stroke-width="1.3"/>
+<rect x="1110" y="217" width="4" height="81" rx="2" fill="#246B90"/>
+<rect x="1129" y="221.0" width="23" height="10" rx="3" fill="#FFFFFF" stroke="#246B90" stroke-width="1.3"/>
+<rect x="1129" y="235.0" width="23" height="10" rx="3" fill="#FFFFFF" stroke="#246B90" stroke-width="1.3"/>
+<text x="1165" y="218.0" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Generation service</text>
+<text x="1130" y="249.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Version checks + idempotent run</text>
+<text x="1130" y="272.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Synchronous graph.invoke()</text>
+<rect x="1511" y="205" width="361" height="111" rx="17" fill="#DFEAE5"/>
+<rect x="1511" y="202" width="361" height="111" rx="17" fill="#F1F4F3" stroke="#6A7C76" stroke-width="1.3"/>
+<rect x="1512" y="217" width="4" height="81" rx="2" fill="#6A7C76"/>
+<rect x="1531" y="220.0" width="24" height="26" rx="6" fill="#FFFFFF" stroke="#6A7C76" stroke-width="1.3"/>
+<polyline points="1537,233.0 1549,233.0" fill="none" stroke="#6A7C76" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1543,227.0 1543,239.0" fill="none" stroke="#6A7C76" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1567" y="218.0" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Device-only files</text>
+<text x="1532" y="249.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Medical documents / demo history</text>
+<text x="1532" y="272.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">No document API or OCR link</text>
+<polyline points="328,257 375,257" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="375.00,257.00 365.87,261.08 365.87,252.92" fill="#709389"/>
+<polyline points="675,257 722,257" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="722.00,257.00 712.87,261.08 712.87,252.92" fill="#709389"/>
+<polyline points="1062,257 1109,257" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1109.00,257.00 1099.87,261.08 1099.87,252.92" fill="#709389"/>
+<text x="55" y="326" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">POST /api/agentic/plans/  •  reads saved profile + latest assessment</text>
+<rect x="48" y="388" width="1392" height="435" rx="22" fill="#FFFFFF" stroke="#D9E8DF" stroke-width="1.3"/>
+<text x="70" y="404" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#147D52" text-anchor="start" dominant-baseline="text-before-edge">01</text>
+<text x="106" y="400" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Compiled LangGraph</text>
+<text x="70" y="437" font-family="Segoe UI,Arial,sans-serif" font-size="16.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Logical roles: Agent 1 = canonical assessment/report; Agent 2 = deterministic diet pipeline; Agent 3 = lifestyle RAG</text>
+<polyline points="1286,313 1286,352 62,352 62,512 76,512" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="76.00,512.00 66.87,516.08 66.87,507.92" fill="#709389"/>
+<rect x="76" y="478" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="76" y="475" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="77" y="490" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="97" y="485.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Canonical input</text>
+<text x="97" y="514.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Normalize; no rescoring</text>
+<rect x="350" y="478" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="350" y="475" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="351" y="490" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="371" y="485.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Assessment report</text>
+<text x="371" y="514.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">ReportLab PDF on disk</text>
+<rect x="624" y="478" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="624" y="475" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="625" y="490" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="645" y="485.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Nutrition context</text>
+<text x="645" y="514.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Energy / nutrient targets</text>
+<rect x="898" y="478" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="898" y="475" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="899" y="490" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="919" y="485.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Condition context</text>
+<text x="919" y="514.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Explicit user data only</text>
+<rect x="1172" y="478" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="1172" y="475" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="1173" y="490" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="1193" y="485.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Food retrieval</text>
+<text x="1193" y="514.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">CSV filters + ranking</text>
+<polyline points="314,512 350,512" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="350.00,512.00 340.87,516.08 340.87,507.92" fill="#709389"/>
+<polyline points="588,512 624,512" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="624.00,512.00 614.87,516.08 614.87,507.92" fill="#709389"/>
+<polyline points="862,512 898,512" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="898.00,512.00 888.87,516.08 888.87,507.92" fill="#709389"/>
+<polyline points="1136,512 1172,512" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1172.00,512.00 1162.87,516.08 1162.87,507.92" fill="#709389"/>
+<rect x="76" y="608" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="76" y="605" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="77" y="620" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="97" y="615.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Final response</text>
+<text x="97" y="644.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Assemble generated draft</text>
+<rect x="350" y="608" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="350" y="605" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="351" y="620" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="371" y="615.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Lifestyle agent</text>
+<text x="371" y="644.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">R: retrieval / fallback</text>
+<rect x="624" y="608" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="624" y="605" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="625" y="620" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="645" y="615.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Safety checker</text>
+<text x="645" y="644.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Pass / review required?</text>
+<rect x="898" y="608" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="898" y="605" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="899" y="620" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="919" y="615.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Diet presentation</text>
+<text x="919" y="644.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Format Agent 2 output</text>
+<rect x="1172" y="608" width="238" height="74" rx="17" fill="#DFEAE5"/>
+<rect x="1172" y="605" width="238" height="74" rx="17" fill="#E5F7F5" stroke="#087F83" stroke-width="1.3"/>
+<rect x="1173" y="620" width="4" height="44" rx="2" fill="#087F83"/>
+<text x="1193" y="615.0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Diet planning</text>
+<text x="1193" y="644.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Portions; validate / replan</text>
+<polyline points="1291,549 1291,605" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1291.00,605.00 1286.92,595.87 1295.08,595.87" fill="#709389"/>
+<polyline points="1172,642 1136,642" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1136.00,642.00 1145.13,637.92 1145.13,646.08" fill="#709389"/>
+<polyline points="898,642 862,642" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="862.00,642.00 871.13,637.92 871.13,646.08" fill="#709389"/>
+<polyline points="624,642 588,642" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="588.00,642.00 597.13,637.92 597.13,646.08" fill="#709389"/>
+<text x="591" y="616" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Yes</text>
+<polyline points="350,642 314,642" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="314.00,642.00 323.13,637.92 323.13,646.08" fill="#709389"/>
+<rect x="548" y="580" width="26" height="26" rx="13" fill="#123F35"/>
+<text x="561" y="582" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="text-before-edge">R</text>
+<rect x="76" y="738" width="292" height="64" rx="17" fill="#DFEAE5"/>
+<rect x="76" y="735" width="292" height="64" rx="17" fill="#FFF3DF" stroke="#AA650B" stroke-width="1.3"/>
+<rect x="77" y="750" width="4" height="34" rx="2" fill="#AA650B"/>
+<text x="97" y="739.5" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Pending doctor review</text>
+<text x="97" y="769.5" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Terminal graph state</text>
+<rect x="624" y="738" width="300" height="64" rx="17" fill="#DFEAE5"/>
+<rect x="624" y="735" width="300" height="64" rx="17" fill="#FFF3DF" stroke="#AA650B" stroke-width="1.3"/>
+<rect x="625" y="750" width="4" height="34" rx="2" fill="#AA650B"/>
+<text x="645" y="739.5" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Review response</text>
+<text x="645" y="769.5" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Blocked safety → no lifestyle node</text>
+<polyline points="195,679 195,735" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="195.00,735.00 190.92,725.87 199.08,725.87" fill="#709389"/>
+<polyline points="743,679 743,735" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="743.00,735.00 738.92,725.87 747.08,725.87" fill="#709389"/>
+<text x="752" y="696" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">No</text>
+<polyline points="624,767 368,767" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="368.00,767.00 377.13,762.92 377.13,771.08" fill="#709389"/>
+<polyline points="368,785 421,785" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="421.00,785.00 411.87,789.08 411.87,780.92" fill="#709389"/>
+<rect x="423" y="772" width="26" height="26" rx="13" fill="#123F35"/>
+<text x="436" y="774" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="text-before-edge">S</text>
+<text x="972" y="744" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Food data: demo_foods.csv</text>
+<text x="972" y="775" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Diet replanner: up to 3 attempts</text>
+<rect x="1464" y="388" width="408" height="220" rx="22" fill="#FFFFFF" stroke="#D9E8DF" stroke-width="1.3"/>
+<text x="1486" y="404" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#147D52" text-anchor="start" dominant-baseline="text-before-edge">02</text>
+<text x="1522" y="400" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Private voice service</text>
+<text x="1488" y="444" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Android ↔ /api/voice/*</text>
+<text x="1488" y="479" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Django ↔ loopback FastAPI</text>
+<text x="1488" y="514" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Hindi IndicConformer / English Whisper</text>
+<text x="1488" y="543" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">TTS + deterministic option matching</text>
+<text x="1488" y="572" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">User confirms; Android scores the answer</text>
+<rect x="1464" y="628" width="408" height="195" rx="22" fill="#FFFFFF" stroke="#D9E8DF" stroke-width="1.3"/>
+<text x="1486" y="644" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#147D52" text-anchor="start" dominant-baseline="text-before-edge">03</text>
+<text x="1522" y="640" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Lifestyle RAG sources</text>
+<text x="1488" y="682" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Book PDFs → LangChain loaders</text>
+<text x="1488" y="715" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Chunks → HF embeddings → Chroma</text>
+<text x="1488" y="749" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Local vector store; unavailable → fallback</text>
+<rect x="1488" y="783" width="26" height="26" rx="13" fill="#123F35"/>
+<text x="1501" y="785" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="text-before-edge">R</text>
+<text x="1525" y="784" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Retrieved only by lifestyle node</text>
+<rect x="49" y="876" width="26" height="26" rx="13" fill="#123F35"/>
+<text x="62" y="878" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="text-before-edge">S</text>
+<rect x="84" y="870" width="389" height="126" rx="17" fill="#DFEAE5"/>
+<rect x="84" y="867" width="389" height="126" rx="17" fill="#EEEDF9" stroke="#6655A0" stroke-width="1.3"/>
+<rect x="85" y="882" width="4" height="96" rx="2" fill="#6655A0"/>
+<text x="105" y="879.0" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Persisted wellness plan</text>
+<text x="105" y="910.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">AgentRun + WellnessPlan JSON</text>
+<text x="105" y="933.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Assessment summary / diet / lifestyle</text>
+<text x="105" y="956.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">GET list, detail, status → Android</text>
+<rect x="526" y="870" width="379" height="126" rx="17" fill="#DFEAE5"/>
+<rect x="526" y="867" width="379" height="126" rx="17" fill="#E9F4FA" stroke="#246B90" stroke-width="1.3"/>
+<rect x="527" y="882" width="4" height="96" rx="2" fill="#246B90"/>
+<text x="547" y="879.0" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Assigned doctor APIs</text>
+<text x="547" y="910.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Verified + active assignment required</text>
+<text x="547" y="933.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Approve / reject / create revision</text>
+<text x="547" y="956.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">DoctorReview rows; Android UI is demo</text>
+<rect x="958" y="870" width="403" height="126" rx="17" fill="#DFEAE5"/>
+<rect x="958" y="867" width="403" height="126" rx="17" fill="#FFF3DF" stroke="#AA650B" stroke-width="1.3"/>
+<rect x="959" y="882" width="4" height="96" rx="2" fill="#AA650B"/>
+<text x="979" y="879.0" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Approved report metadata</text>
+<text x="979" y="910.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">GET /plans/{id}/report/ after approval</text>
+<text x="979" y="933.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">FinalReport + agentic:// reference</text>
+<text x="979" y="956.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">JSON response; no final-PDF stream</text>
+<rect x="1414" y="870" width="458" height="126" rx="17" fill="#DFEAE5"/>
+<rect x="1414" y="867" width="458" height="126" rx="17" fill="#FFF3DF" stroke="#AA650B" stroke-width="1.3"/>
+<rect x="1415" y="882" width="4" height="96" rx="2" fill="#AA650B"/>
+<text x="1435" y="879.0" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#123F35" text-anchor="start" dominant-baseline="text-before-edge">Separate draft PDF → Android</text>
+<text x="1435" y="910.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">GET /plans/{id}/draft-pdf/ + preview header</text>
+<text x="1435" y="933.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Dev flags + lineage / safety gates</text>
+<text x="1435" y="956.0" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Private copy → Downloads / open / share</text>
+<polyline points="473,930 526,930" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<polygon points="526.00,930.00 516.87,934.08 516.87,925.92" fill="#709389"/>
+<polyline points="905,930 958,930" fill="none" stroke="#709389" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<polygon points="958.00,930.00 948.87,934.08 948.87,925.92" fill="#709389"/>
+<text x="490" y="1000" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Draft PDF reads persisted plan data; it is a separate export branch, not the approved metadata endpoint.</text>
+<polyline points="48,1028 1872,1028" fill="none" stroke="#DBE8E2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="1040" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">Paired R / S markers continue data dependencies. No Firebase integration found. Voice CLI RAG/Ollama are outside the Android path.</text>
+<text x="1705" y="1040" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#516C65" text-anchor="start" dominant-baseline="text-before-edge">31 OCT 2026</text>
+</svg>

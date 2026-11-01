@@ -1,0 +1,16 @@
+{
+  "question": 6,
+  "user_stated_intended_option": 1,
+  "transcript_present": true,
+  "transcript_characters": 20,
+  "matches_single_choice_one_phrase": true,
+  "canonical_candidates": [
+    "A"
+  ],
+  "confirm_enabled": true,
+  "saved_answer_count": 5,
+  "current_option_1_label": "Your hunger changes from one meal to another.",
+  "actual_ambiguity_control": "not completed; user stated single-choice phrase",
+  "confirmation_tapped": false,
+  "raw_transcript_exported": false
+}

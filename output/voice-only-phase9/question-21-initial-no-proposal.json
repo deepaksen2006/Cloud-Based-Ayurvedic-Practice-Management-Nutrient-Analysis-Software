@@ -1,0 +1,12 @@
+{
+  "question": 21,
+  "candidate": null,
+  "transcript_present": false,
+  "transcript_characters": 0,
+  "confirm_enabled": false,
+  "user_approved_option": "A",
+  "complete_audio_user_attested": false,
+  "audio_attestation_pending": true,
+  "confirmation_tapped": false,
+  "raw_transcript_exported": false
+}

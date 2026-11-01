@@ -1,0 +1,41 @@
+{
+  "trigger": "Android Generate button",
+  "trigger_count": 1,
+  "polls": 1,
+  "plan_count": 1,
+  "generation_mocked": false,
+  "new_generation_triggered_by_script": false,
+  "api_plan_writes_by_script": false,
+  "generation_observed": true,
+  "plan_id": 5,
+  "generation_id": "858185a3-895b-4324-b6c5-1085233e5c06",
+  "assessment_id": 5,
+  "assessment_version": "4c69ed8d2e6673cfb32bf1dcb9c41d66d22edefde766429bfde6ab87fa9acebf",
+  "profile_version": "79824c529b5f18f474c6d6bb9f7a4964c79326e167c304bf14031190ee5f9178",
+  "doctor_status": "PENDING",
+  "validation_status": "REVIEW_REQUIRED",
+  "inputs_current": true,
+  "draft_label": "AI-Generated Draft \u2014 Not Doctor Reviewed",
+  "draft_view_allowed": true,
+  "draft_pdf_available": true,
+  "draft_pdf_block_reasons": [],
+  "diet_keys": [
+    "days",
+    "daily_target",
+    "duration_days"
+  ],
+  "lifestyle_keys": [
+    "retrieval",
+    "draft_status",
+    "safety_flags",
+    "recommendations"
+  ],
+  "rag_status": {
+    "status": "retrieved",
+    "fallback": false,
+    "available": true,
+    "evidence_count": 5,
+    "embedding_count": 1532
+  },
+  "wall_seconds_since_generate": 13.482338
+}

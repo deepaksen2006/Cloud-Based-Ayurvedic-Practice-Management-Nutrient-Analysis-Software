@@ -1,0 +1,14 @@
+{
+  "question": 42,
+  "component": "vikriti",
+  "question_id": "K7",
+  "candidate": "very_often",
+  "approved_option": "very_often",
+  "transcript_present": true,
+  "transcript_characters": 13,
+  "confirm_enabled": true,
+  "saved_before": 41,
+  "confirmation_tapped": false,
+  "complete_audio_user_attested": true,
+  "raw_transcript_exported": false
+}

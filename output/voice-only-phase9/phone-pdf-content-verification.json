@@ -1,0 +1,34 @@
+{
+  "plan_id": 5,
+  "assessment_id": 5,
+  "actual_phone_download_file_read": true,
+  "remote_directory": "Downloads/VedAmrit",
+  "display_name": "VedAmrit_Diet_Plan_5_v1_1793446709123_5ea8765c.pdf",
+  "bytes": 56217,
+  "sha256": "c1ce130ddfd0ac5c6e5a99601a43a7388b60416a836586fa528bd3d2d7a950df",
+  "pages": 9,
+  "patient_specific_name_matches_fixture": true,
+  "plan_reference_present": true,
+  "assessment_reference_present": true,
+  "draft_warning_on_every_page": true,
+  "day_section_counts": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1
+  },
+  "meal_heading_counts": {
+    "Breakfast": 7,
+    "Lunch": 7,
+    "Snack": 7,
+    "Dinner": 7
+  },
+  "current_profile_age_present": true,
+  "known_validation_warning_preserved": true,
+  "visual_render_verification": "PASS: all nine rendered pages reviewed in contact sheet; cover/day-1/lifestyle also viewed full-size",
+  "human_oneplus_open_verification": "PASS: explicit user confirmation of correct patient, plan and draft label",
+  "local_evidence_file": "output\\voice-only-phase9\\phone-downloaded-draft.pdf"
+}

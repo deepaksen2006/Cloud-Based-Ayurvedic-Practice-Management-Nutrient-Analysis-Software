@@ -1,0 +1,19 @@
+{
+  "question": 22,
+  "component": "vikriti",
+  "question_id": "V1",
+  "candidate": "not_at_all",
+  "confirmation_tapped_by_agent": true,
+  "saved_count": 22,
+  "stored_vikriti": {
+    "V1": "not_at_all"
+  },
+  "prior_prakriti_choices_retained": 21,
+  "prior_prakriti_result_unchanged": true,
+  "complete_audio_user_attested": false,
+  "audio_attestation_pending": true,
+  "next_question": 23,
+  "next_question_id": "V2",
+  "next_english_prompt": "Recently, has your sleep been light, disturbed, irregular, or difficult to return to after waking?",
+  "raw_transcript_exported": false
+}

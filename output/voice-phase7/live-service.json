@@ -1,0 +1,129 @@
+{
+  "started_utc": "2026-10-29T11:18:40.411893+00:00",
+  "private_port": 8766,
+  "database_preserved": true,
+  "jwt_keys_preserved": true,
+  "audio_saved": false,
+  "checks": {
+    "gateway_question_1": {
+      "status": 200,
+      "bytes": 689542,
+      "sample_rate": "22050",
+      "duration": "15.634829931972789",
+      "seconds": 0.6105,
+      "question_component": "prakriti",
+      "question_id": "1"
+    },
+    "gateway_question_2": {
+      "status": 200,
+      "bytes": 990654,
+      "sample_rate": "22050",
+      "duration": "22.4627664399093",
+      "seconds": 0.7314,
+      "question_component": "agni",
+      "question_id": "3"
+    },
+    "gateway_question_3": {
+      "status": 200,
+      "bytes": 689542,
+      "sample_rate": "22050",
+      "duration": "15.634829931972789",
+      "seconds": 0.5539,
+      "question_component": "prakriti",
+      "question_id": "1"
+    }
+  },
+  "stage": "ready-for-android-playback",
+  "capabilities": {
+    "api_version": "1",
+    "languages": [
+      "hi",
+      "en"
+    ],
+    "profiles": [
+      {
+        "profile": "indicconformer_hi",
+        "model": "ai4bharat/indic-conformer-600m-multilingual",
+        "state": "ready"
+      },
+      {
+        "profile": "whisper_en",
+        "model": "base.en",
+        "state": "ready"
+      },
+      {
+        "profile": "whisper_hi",
+        "model": "medium",
+        "state": "disabled"
+      },
+      {
+        "profile": "mms_hi",
+        "model": "facebook/mms-tts-hin",
+        "state": "ready"
+      },
+      {
+        "profile": "system_speech_en",
+        "model": "Windows.System.Speech",
+        "state": "ready"
+      },
+      {
+        "profile": "ollama",
+        "model": "gemma3:4b",
+        "state": "disabled"
+      }
+    ],
+    "ready": true,
+    "audio": {
+      "mime_types": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "min_seconds": 1,
+      "max_seconds": 15,
+      "max_bytes": 524288
+    },
+    "interpretation": {
+      "deterministic": true,
+      "llm_answer_selection": false
+    },
+    "stores_audio": false
+  },
+  "startup_seconds": 33.649,
+  "gateway_capabilities": {
+    "request_id": "4ae4fa70-38ed-461c-b466-3758faf77305",
+    "protocol": "synchronous-v1",
+    "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+    "question_locales": [
+      "en"
+    ],
+    "input_locales": [
+      "hi",
+      "en"
+    ],
+    "stores_audio": false,
+    "asr": {
+      "hi": {
+        "profile": "indicconformer_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "whisper_en",
+        "state": "ready"
+      }
+    },
+    "tts": {
+      "hi": {
+        "profile": "mms_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "system_speech_en",
+        "state": "ready"
+      }
+    },
+    "question_help": false
+  }
+}

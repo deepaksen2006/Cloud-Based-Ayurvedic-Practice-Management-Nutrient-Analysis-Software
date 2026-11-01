@@ -1,0 +1,45 @@
+{
+  "question": 53,
+  "component": "agni",
+  "question_id": "11",
+  "candidate": "mandagni",
+  "saved_count": 53,
+  "confirmation_tapped_by_agent": true,
+  "physically_spoken_user_attested": true,
+  "complete_audio_user_attested": true,
+  "receipt_count": 3,
+  "retained_canonical_choices": 53,
+  "editable_agni_draft_cleared": true,
+  "prior_prakriti_and_vikriti_results_unchanged": true,
+  "native_agni_result": {
+    "answers": {
+      "1": "vishamagni",
+      "2": "mandagni",
+      "3": "vishamagni",
+      "4": "mandagni",
+      "5": "vishamagni",
+      "6": "samagni",
+      "7": "mandagni",
+      "8": "samagni",
+      "9": "mandagni",
+      "10": "vishamagni",
+      "11": "mandagni"
+    },
+    "scores": {
+      "Mandagni": 5,
+      "Vishamagni": 4,
+      "Samagni": 2,
+      "Tikshnagni": 0
+    },
+    "dominantAgni": "Mandagni",
+    "mixedAgniTypes": [],
+    "isMixed": false,
+    "completedAtMillis": 1793444710496
+  },
+  "assessment_complete_screen_verified": true,
+  "next_question": null,
+  "next_question_id": null,
+  "next_english_prompt": null,
+  "scoring_parity": "pending",
+  "raw_transcript_exported": false
+}

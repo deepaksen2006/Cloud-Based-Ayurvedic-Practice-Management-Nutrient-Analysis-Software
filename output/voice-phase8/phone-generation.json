@@ -1,0 +1,7 @@
+{
+  "generation_trigger": "physical Android Generate control",
+  "plans_before": 0,
+  "plans_after": 1,
+  "plan_id": 2,
+  "wall_seconds_including_ui_and_poll": 4.091
+}

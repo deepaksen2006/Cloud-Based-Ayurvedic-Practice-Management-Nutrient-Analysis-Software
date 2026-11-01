@@ -1,0 +1,33 @@
+{
+  "date_local": "2026-10-30",
+  "root_cause": "normal development Django gateway disabled and missing internal credentials; separate Phase 8 gateway had worked",
+  "gateway_restored": true,
+  "normal_django_restarted": true,
+  "existing_private_inference_service_reused": true,
+  "new_model_processes_started": 0,
+  "patient_jwt_and_database_configuration_preserved": true,
+  "internal_service_auth_preserved": true,
+  "private_health_status": 200,
+  "private_authenticated_capabilities_status": 200,
+  "private_unauthenticated_capabilities_status": 401,
+  "django_authenticated_capabilities_status": 200,
+  "physical_oneplus_english_canonical_option": "B",
+  "physical_oneplus_hindi_canonical_option": "B",
+  "english_playback_human_confirmed": true,
+  "new_checked_proposals_left_unconfirmed": true,
+  "saved_progress_at_end": 1,
+  "synthetic_hindi_accuracy_miss": true,
+  "tests": {
+    "django_gateway": 37,
+    "phase3_socket_contract": 1,
+    "python_model_free": 79,
+    "launcher_model_free": 5
+  },
+  "application_source_fix_required": false,
+  "release_security_changed": false,
+  "weights_downloaded": false,
+  "defender_changed": false,
+  "app_data_cleared": false,
+  "backup_accessed": false,
+  "further_phase9_work_started": false
+}

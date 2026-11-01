@@ -1,0 +1,71 @@
+Found 144 test(s).
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default'...
+................................Unauthorized: /api/voice/translations/hi/
+.Bad Request: /api/voice/synthesize/
+Not Found: /api/voice/synthesize/
+..Gateway Timeout: /api/voice/synthesize/
+...Conflict: /api/voice/contexts/
+Bad Request: /api/voice/contexts/
+.............Bad Gateway: /api/agentic/plans/
+....Not Found: /api/agentic/doctor/plans/1/
+.Conflict: /api/agentic/plans/1/report/
+.....Not Found: /api/agentic/plans/1/
+.Forbidden: /api/agentic/doctor/review-queue/
+Forbidden: /api/agentic/doctor/plans/1/approve/
+Forbidden: /api/agentic/doctor/plans/1/request-changes/
+Forbidden: /api/agentic/doctor/plans/1/reject/
+...Forbidden: /api/agentic/doctor/plans/1/approve/
+.......................Bad Gateway: /api/agentic/plans/
+..Conflict: /api/agentic/plans/1/report/
+.Unauthorized: /api/agentic/generations/dd9ee4b2-a9ce-4610-880e-3c1b1c073a45/
+Unauthorized: /api/agentic/plans/
+Not Found: /api/agentic/plans/1/
+Not Found: /api/agentic/generations/dd9ee4b2-a9ce-4610-880e-3c1b1c073a45/
+.Bad Gateway: /api/agentic/plans/
+..Conflict: /api/agentic/plans/
+..ss...Conflict: /api/agentic/plans/
+.Conflict: /api/agentic/plans/
+.Bad Request: /api/agentic/plans/
+.Conflict: /api/agentic/plans/1/draft-pdf/
+Conflict: /api/agentic/plans/2/draft-pdf/
+.Conflict: /api/agentic/plans/1/draft-pdf/
+Conflict: /api/agentic/plans/1/draft-pdf/
+.Unauthorized: /api/agentic/plans/1/draft-pdf/
+Not Found: /api/agentic/plans/1/draft-pdf/
+Forbidden: /api/agentic/plans/1/draft-pdf/
+Unauthorized: /api/agentic/plans/1/draft-pdf/
+.Conflict: /api/agentic/plans/1/draft-pdf/
+.Conflict: /api/agentic/plans/1/draft-pdf/
+..Conflict: /api/agentic/plans/1/draft-pdf/
+.sConflict: /api/agentic/plans/1/report/
+.Conflict: /api/agentic/plans/1/draft-pdf/
+...Conflict: /api/agentic/plans/
+...Conflict: /api/agentic/plans/1/report/
+Conflict: /api/agentic/plans/2/report/
+.Bad Request: /api/agentic/plans/
+..Not Found: /api/agentic/plans/1/
+Not Found: /api/agentic/plans/1/draft-pdf/
+Not Found: /api/agentic/generations/7423a371-784d-405e-ac6e-53ea712ef0b5/
+Unauthorized: /api/agentic/plans/1/
+.Conflict: /api/agentic/plans/1/draft-pdf/
+Conflict: /api/agentic/plans/1/draft-pdf/
+Conflict: /api/agentic/plans/1/draft-pdf/
+..Conflict: /api/agentic/plans/1/draft-pdf/
+.Conflict: /api/agentic/plans/1/draft-pdf/
+...Bad Request: /api/profile/
+Bad Request: /api/profile/
+Bad Request: /api/profile/
+Bad Request: /api/profile/
+Bad Request: /api/profile/
+Bad Request: /api/profile/
+Bad Request: /api/profile/
+Bad Request: /api/profile/
+Bad Request: /api/profile/
+...............
+----------------------------------------------------------------------
+Ran 144 tests in 6.776s
+
+OK (skipped=3)
+Destroying test database for alias 'default'...

@@ -1,0 +1,12 @@
+{
+  "actual_django_listening_pid": 23712,
+  "previous_guard_was_launcher_pid": 23560,
+  "actual_listener_authenticated_and_correct_database": true,
+  "actual_listener_offline_flags": true,
+  "inference_process_unchanged": true,
+  "new_watcher_launcher_pid": 5096,
+  "reverse_state_after_repair": "restored",
+  "server_restart_required": false,
+  "assessment_and_plan_records_unchanged": true,
+  "pdf_download_not_previously_triggered": true
+}

@@ -1,0 +1,17 @@
+{
+  "question": 41,
+  "transcript_available": true,
+  "transcript_characters": 11,
+  "canonical_proposal_visible": true,
+  "new_microphone_attempts": 0,
+  "confirmation_tapped": false,
+  "raw_transcript_exported": false,
+  "received_text_local_status": "matched",
+  "received_text_local_reason": "explicit_option_command",
+  "received_text_local_candidates": [
+    "not_at_all"
+  ],
+  "contains_choice_number": true,
+  "public_short_phrase_status": "matched",
+  "public_short_phrase_option": "not_at_all"
+}

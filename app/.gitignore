@@ -1,1 +1,42 @@
 /build
+/output/
+/tmp/
+.env
+.env.*
+!.env.example
+local.properties
+*.keystore
+*.jks
+*.pem
+*.key
+**/__pycache__/
+**/.venv/
+**/build/
+*.apk
+*.aab
+
+/output/
+/tmp/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+local.properties
+
+# Build outputs
+**/build/
+*.apk
+*.aab
+
+# Python
+**/__pycache__/
+**/.venv/
+
+# Credentials and private data
+*.keystore
+*.jks
+*.pem
+*.key
+*.sqlite3
+*.dump

@@ -1,0 +1,495 @@
+{
+  "task": "4.2F",
+  "review_date": "2026-10-28",
+  "timezone": "Asia/Kolkata",
+  "live_discovery_status": "PASS: real OSM responses retrieved and all seven rows displayed on OnePlus",
+  "diagnosis": {
+    "anonymous_transport": [
+      {
+        "host": "overpass-api.de",
+        "tls_verify": true,
+        "tls": "verified",
+        "tls_version": "TLSv1.3",
+        "tls_elapsed_seconds": 0.61,
+        "request_error_type": "ReadTimeout",
+        "request_elapsed_seconds": 12.75
+      },
+      {
+        "host": "overpass.private.coffee",
+        "tls_verify": true,
+        "tls": "verified",
+        "tls_version": "TLSv1.3",
+        "tls_elapsed_seconds": 0.61,
+        "request_error_type": "ReadTimeout",
+        "request_elapsed_seconds": 12.72
+      }
+    ],
+    "anonymous_get_probes": [
+      {
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "method": "GET",
+        "tls_verify": true,
+        "http_status": 502,
+        "elapsed_seconds": 0.9,
+        "content_type": "text/plain",
+        "bytes": 534,
+        "response_classification": "non_json"
+      },
+      {
+        "endpoint": "https://overpass.private.coffee/api/interpreter",
+        "method": "GET",
+        "tls_verify": true,
+        "error_type": "ReadTimeout",
+        "elapsed_seconds": 18.6
+      },
+      {
+        "endpoint": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+        "method": "GET",
+        "tls_verify": true,
+        "error_type": "ReadTimeout",
+        "elapsed_seconds": 19.24
+      }
+    ],
+    "configured_control": {
+      "host": "overpass.nextgis.com",
+      "tls_verification": true,
+      "query_kind": "minimal control; not city discovery",
+      "elements_count": 1,
+      "remark_present": false,
+      "remark_category": null,
+      "osm_metadata_present": true,
+      "error_field_present": false
+    },
+    "original_query": {
+      "host": "overpass.nextgis.com",
+      "tls_verification": true,
+      "query_kind": "actual original Jaipur query, 8 seconds / 32 MiB",
+      "elements_count": 0,
+      "remark_present": true,
+      "remark_category": "QUERY_TIMEOUT",
+      "osm_metadata_present": true,
+      "error_field_present": false
+    },
+    "fix": "Bounded local healthcare set before Ayurveda filtering; same 8-second/32 MiB limits; new coverage for name:en and amenity plus specialty",
+    "anonymous_remote_root_cause_confirmed": false
+  },
+  "providers": {
+    "active_host": "overpass.nextgis.com",
+    "active_mode": "single configured HTTPS endpoint from ignored backend/.env; path/key omitted",
+    "default_anonymous_hosts": [
+      "overpass.private.coffee",
+      "maps.mail.ru"
+    ],
+    "fallback": "At most two distinct configured hosts; persistent circuits; no fallback on rate limits, access denial or parse/configuration errors",
+    "live_cross_provider_fallback_positive_path_verified": false,
+    "synthetic_fallback_tests_passed": true,
+    "nextgis_signup": "https://my.nextgis.com/",
+    "nextgis_api_docs": "https://docs.nextgis.com/docs_ngcom/source/services.html#overpass",
+    "nextgis_official_announcement": "https://nextgis.com/blog/nextgis-overpass-api-server/",
+    "nextgis_terms": "https://nextgis.com/terms/",
+    "nextgis_free_access": "Officially advertised free service; account-generated endpoint required; no published Overpass numeric quota/SLA found; account plan UI not inspected",
+    "account_created_or_paid_plan_enabled_by_task": false,
+    "tls_verification_disabled": false
+  },
+  "real_http_results": [
+    {
+      "city": "Udaipur",
+      "status": 200,
+      "elapsed_seconds": 3.25,
+      "response": {
+        "location": {
+          "latitude": 24.578721196890182,
+          "longitude": 73.68625693023205
+        },
+        "provider": "openstreetmap_overpass",
+        "count": 2,
+        "results": [
+          {
+            "provider": "openstreetmap",
+            "place_id": "osm:node:6734493685",
+            "name": "Madan Mohan Malvia Government Ayurveda College and Hospital, Udaipur",
+            "city": "",
+            "state": "Rajasthan",
+            "address": "Ambamata Scheme - A Rd,Udaipur",
+            "latitude": 24.588557,
+            "longitude": 73.6795457,
+            "distance_km": 1.2871,
+            "photo": null,
+            "source_url": "https://www.openstreetmap.org/node/6734493685",
+            "coordinate_source": "OSM_NODE",
+            "listing_type": "EXTERNAL_PUBLIC",
+            "booking_enabled": false
+          },
+          {
+            "provider": "openstreetmap",
+            "place_id": "osm:node:7686699318",
+            "name": "Dr. Yogeshwar Ayurvedic Clinic",
+            "city": "",
+            "state": "Rajasthan",
+            "address": "Shri Nagar Colony, Udaipur",
+            "latitude": 24.5632449,
+            "longitude": 73.7055814,
+            "distance_km": 2.6039,
+            "photo": null,
+            "source_url": "https://www.openstreetmap.org/node/7686699318",
+            "coordinate_source": "OSM_NODE",
+            "listing_type": "EXTERNAL_PUBLIC",
+            "booking_enabled": false
+          }
+        ],
+        "source_host": "overpass.nextgis.com",
+        "data_as_of": "2026-10-28T04:51:36Z",
+        "truncated": false,
+        "cached": false,
+        "fetched_at": "2026-10-28T04:56:46.793958+00:00",
+        "attribution": "© OpenStreetMap contributors · ODbL",
+        "notice": "Public OpenStreetMap listings. Not verified by VedAmrit; booking is unavailable."
+      },
+      "fixture": false
+    },
+    {
+      "city": "Jaipur",
+      "status": 200,
+      "elapsed_seconds": 2.87,
+      "response": {
+        "location": {
+          "latitude": 26.91545776876427,
+          "longitude": 75.81898156553507
+        },
+        "provider": "openstreetmap_overpass",
+        "count": 5,
+        "results": [
+          {
+            "provider": "openstreetmap",
+            "place_id": "osm:node:7698578011",
+            "name": "Chakrapani Ayurveda Clinic & Research Centre",
+            "city": "",
+            "state": "Rajasthan",
+            "address": "Shanti Path",
+            "latitude": 26.890818,
+            "longitude": 75.8176907,
+            "distance_km": 2.7428,
+            "photo": null,
+            "source_url": "https://www.openstreetmap.org/node/7698578011",
+            "coordinate_source": "OSM_NODE",
+            "listing_type": "EXTERNAL_PUBLIC",
+            "booking_enabled": false
+          },
+          {
+            "provider": "openstreetmap",
+            "place_id": "osm:node:7698409990",
+            "name": "Ayurvedic Hospital",
+            "city": "",
+            "state": "Rajasthan",
+            "address": "Krishna Puri, Jamuna Nagar, Sodala",
+            "latitude": 26.9092879,
+            "longitude": 75.7706864,
+            "distance_km": 4.8375,
+            "photo": null,
+            "source_url": "https://www.openstreetmap.org/node/7698409990",
+            "coordinate_source": "OSM_NODE",
+            "listing_type": "EXTERNAL_PUBLIC",
+            "booking_enabled": false
+          },
+          {
+            "provider": "openstreetmap",
+            "place_id": "osm:node:7694995659",
+            "name": "Aayurved Clinic",
+            "city": "",
+            "state": "Rajasthan",
+            "address": "Shrinath Vihar, Baldeogarh",
+            "latitude": 26.8985199,
+            "longitude": 75.885527,
+            "distance_km": 6.862,
+            "photo": null,
+            "source_url": "https://www.openstreetmap.org/node/7694995659",
+            "coordinate_source": "OSM_NODE",
+            "listing_type": "EXTERNAL_PUBLIC",
+            "booking_enabled": false
+          },
+          {
+            "provider": "openstreetmap",
+            "place_id": "osm:node:7698135327",
+            "name": "Anurag Ayurveda Clinic",
+            "city": "",
+            "state": "Rajasthan",
+            "address": "Near Mansarovar Metro Station",
+            "latitude": 26.8779972,
+            "longitude": 75.7414491,
+            "distance_km": 8.7445,
+            "photo": null,
+            "source_url": "https://www.openstreetmap.org/node/7698135327",
+            "coordinate_source": "OSM_NODE",
+            "listing_type": "EXTERNAL_PUBLIC",
+            "booking_enabled": false
+          },
+          {
+            "provider": "openstreetmap",
+            "place_id": "osm:node:7695123049",
+            "name": "Bhagwati Ayurveda & Panchkarma Research Centre",
+            "city": "",
+            "state": "Rajasthan",
+            "address": "Jagatpura",
+            "latitude": 26.8097423,
+            "longitude": 75.8672891,
+            "distance_km": 12.6942,
+            "photo": null,
+            "source_url": "https://www.openstreetmap.org/node/7695123049",
+            "coordinate_source": "OSM_NODE",
+            "listing_type": "EXTERNAL_PUBLIC",
+            "booking_enabled": false
+          }
+        ],
+        "source_host": "overpass.nextgis.com",
+        "data_as_of": "2026-10-28T04:51:36Z",
+        "truncated": false,
+        "cached": false,
+        "fetched_at": "2026-10-28T04:56:49.669194+00:00",
+        "attribution": "© OpenStreetMap contributors · ODbL",
+        "notice": "Public OpenStreetMap listings. Not verified by VedAmrit; booking is unavailable."
+      },
+      "fixture": false
+    }
+  ],
+  "phone_results": [
+    {
+      "query": "Udaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 2,
+      "error": null,
+      "provider_positive_path": true,
+      "display_verified": true,
+      "results": [
+        {
+          "osm_id": "osm:node:6734493685",
+          "name": "Madan Mohan Malvia Government Ayurveda College and Hospital, Udaipur",
+          "address": "Ambamata Scheme - A Rd,Udaipur",
+          "latitude": 24.588557,
+          "longitude": 73.6795457,
+          "distance_km": 1.2871,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=24.5885570,73.6795457",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7686699318",
+          "name": "Dr. Yogeshwar Ayurvedic Clinic",
+          "address": "Shri Nagar Colony, Udaipur",
+          "latitude": 24.5632449,
+          "longitude": 73.7055814,
+          "distance_km": 2.6039,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=24.5632449,73.7055814",
+          "licensed_photo_reference_present": false
+        }
+      ],
+      "displayed_result_count": 2,
+      "directions": {
+        "osm_id": "osm:node:6734493685",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=24.5885570,73.6795457",
+        "opened": true
+      }
+    },
+    {
+      "query": "Jaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 5,
+      "error": null,
+      "provider_positive_path": true,
+      "display_verified": true,
+      "results": [
+        {
+          "osm_id": "osm:node:7698578011",
+          "name": "Chakrapani Ayurveda Clinic & Research Centre",
+          "address": "Shanti Path",
+          "latitude": 26.890818,
+          "longitude": 75.8176907,
+          "distance_km": 2.7428,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8908180,75.8176907",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7698409990",
+          "name": "Ayurvedic Hospital",
+          "address": "Krishna Puri, Jamuna Nagar, Sodala",
+          "latitude": 26.9092879,
+          "longitude": 75.7706864,
+          "distance_km": 4.8375,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.9092879,75.7706864",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7694995659",
+          "name": "Aayurved Clinic",
+          "address": "Shrinath Vihar, Baldeogarh",
+          "latitude": 26.8985199,
+          "longitude": 75.885527,
+          "distance_km": 6.862,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8985199,75.8855270",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7698135327",
+          "name": "Anurag Ayurveda Clinic",
+          "address": "Near Mansarovar Metro Station",
+          "latitude": 26.8779972,
+          "longitude": 75.7414491,
+          "distance_km": 8.7445,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8779972,75.7414491",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7695123049",
+          "name": "Bhagwati Ayurveda & Panchkarma Research Centre",
+          "address": "Jagatpura",
+          "latitude": 26.8097423,
+          "longitude": 75.8672891,
+          "distance_km": 12.6942,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8097423,75.8672891",
+          "licensed_photo_reference_present": false
+        }
+      ],
+      "displayed_result_count": 5,
+      "directions": {
+        "osm_id": "osm:node:7698578011",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=26.8908180,75.8176907",
+        "opened": true
+      }
+    }
+  ],
+  "outcome_distinctions": {
+    "genuine_live": "Udaipur 2, Jaipur 5; all seven names, addresses and buttons displayed",
+    "synthetic": "Isolated Django and MockWebServer fixtures; not the source of genuine rows",
+    "service_unavailable": "Observed anonymous transport failures and original NextGIS query timeout; not empty results",
+    "no_matching_hospitals": "Fixture-tested successful empty response; not observed in successful Udaipur/Jaipur searches"
+  },
+  "directions": {
+    "all_seven_destination_urls_checked": true,
+    "actual_card_taps_opened_maps": [
+      {
+        "osm_id": "osm:node:6734493685",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=24.5885570,73.6795457",
+        "opened": true
+      },
+      {
+        "osm_id": "osm:node:7698578011",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=26.8908180,75.8176907",
+        "opened": true
+      }
+    ],
+    "foreground_package_observed": "com.google.android.apps.maps"
+  },
+  "images": {
+    "eligible_photos_returned": 0,
+    "genuine_photo_download_verified": false,
+    "placeholders_used": true,
+    "synthetic_licensed_photo_tests_passed": true
+  },
+  "tests": {
+    "django_targeted": {
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0,
+      "modules": [
+        "apps.community_care.test_discovery",
+        "apps.community_care.test_doctor_directory",
+        "apps.community_care.tests",
+        "apps.consultations.test_booking"
+      ]
+    },
+    "discovery_subset_included": 28,
+    "database": "isolated in-memory SQLite; no PostgreSQL concurrency claim",
+    "android_unit": {
+      "tests": 216,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "oneplus": {
+      "model": "CPH2619",
+      "api": 35,
+      "completed_regression_cases_before_usb_disconnect": 25,
+      "strict_real_city_all_row_directions_cases_passed": 2,
+      "unique_cases_passed_across_runs": 27
+    },
+    "migration_check": "No changes detected; no live migration applied",
+    "lint": {
+      "errors": 3,
+      "warnings": 108,
+      "hints": 1,
+      "existing_errors": [
+        "PublicPdfDownloads.kt:55 NewApi",
+        "themes.xml:8 NewApi",
+        "PatientProfileScreen.kt:955 ViewModelConstructorInComposable"
+      ]
+    }
+  },
+  "apk_installation": [
+    {
+      "package": "com.vedamrit",
+      "built_sha256": "b3d54d055ded5a0a4d705ede6b69375f5661d8c5ce4bc57f39803a4c5fa6cc79",
+      "installed_sha256": "b3d54d055ded5a0a4d705ede6b69375f5661d8c5ce4bc57f39803a4c5fa6cc79",
+      "match": true
+    },
+    {
+      "package": "com.vedamrit.test",
+      "built_sha256": "8df649f9736fafe02738b3f03caebdca1617cae011b1a7e8bd53af47d2fdc78d",
+      "installed_sha256": "8df649f9736fafe02738b3f03caebdca1617cae011b1a7e8bd53af47d2fdc78d",
+      "match": true
+    }
+  ],
+  "app_data_retained": true,
+  "public_internal_directory": [
+    {
+      "path": "api/care/hospitals/",
+      "status": 200,
+      "count": 0
+    },
+    {
+      "path": "api/care/hospitals/?search=Madan",
+      "status": 200,
+      "count": 0
+    },
+    {
+      "path": "api/care/doctors/",
+      "status": 200,
+      "count": 0
+    }
+  ],
+  "live_preservation": {
+    "transaction_read_only": "on",
+    "protected_directory_models": [
+      "auth.Permission",
+      "auth.Group",
+      "doctors.DoctorProfile",
+      "community_care.Hospital",
+      "community_care.HospitalMembership",
+      "community_care.DoctorHospitalAffiliation",
+      "community_care.VerificationAudit",
+      "community_care.GeocodingRun",
+      "community_care.LocationCandidate",
+      "community_care.HospitalDuplicateReview"
+    ],
+    "changed_directory_models": [],
+    "changed_private_count_timestamp_metadata": [],
+    "private_row_contents_compared": false,
+    "target_unchanged": true,
+    "target": {
+      "verification_status": "DRAFT",
+      "revision": 3,
+      "booking_enabled": false,
+      "location_status": "APPROVED",
+      "approved_location_id": 61,
+      "latitude": "24.588336",
+      "longitude": "73.679142"
+    },
+    "enabled_hospital_count": 0,
+    "migration_history_unchanged": true
+  },
+  "schema_or_live_business_writes_by_task": false,
+  "commit_or_push_performed": false,
+  "remaining_limits": [
+    "No public-service uptime guarantee or complete OSM coverage",
+    "No eligible live image reference returned",
+    "Single-host lock/budget needs shared coordination before multi-host deployment",
+    "Configure HTTPS release deployment and confirm current provider/MapTiler plan terms"
+  ]
+}

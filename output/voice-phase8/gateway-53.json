@@ -1,0 +1,442 @@
+{
+  "mode": "real HTTP and deterministic interpreter; supplied synthetic transcripts; no microphone/ASR",
+  "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+  "counts": {
+    "prakriti": 21,
+    "vikriti": 21,
+    "agni": 11
+  },
+  "questions": [
+    {
+      "question": "prakriti:1",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1021
+    },
+    {
+      "question": "prakriti:2",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1096
+    },
+    {
+      "question": "prakriti:3",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1121
+    },
+    {
+      "question": "prakriti:4",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1024
+    },
+    {
+      "question": "prakriti:5",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1304
+    },
+    {
+      "question": "prakriti:6",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.0921
+    },
+    {
+      "question": "prakriti:7",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.2138
+    },
+    {
+      "question": "prakriti:8",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.0969
+    },
+    {
+      "question": "prakriti:9",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1121
+    },
+    {
+      "question": "prakriti:10",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1134
+    },
+    {
+      "question": "prakriti:11",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.2095
+    },
+    {
+      "question": "prakriti:12",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.2246
+    },
+    {
+      "question": "prakriti:13",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1249
+    },
+    {
+      "question": "prakriti:14",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1089
+    },
+    {
+      "question": "prakriti:15",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.116
+    },
+    {
+      "question": "prakriti:16",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1048
+    },
+    {
+      "question": "prakriti:17",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.2078
+    },
+    {
+      "question": "prakriti:18",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.0983
+    },
+    {
+      "question": "prakriti:19",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1073
+    },
+    {
+      "question": "prakriti:20",
+      "locale": "hi",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1159
+    },
+    {
+      "question": "prakriti:21",
+      "locale": "en",
+      "expected": "B",
+      "actual": "B",
+      "requires_confirmation": true,
+      "seconds": 0.1113
+    },
+    {
+      "question": "vikriti:V1",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.1069
+    },
+    {
+      "question": "vikriti:V2",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.112
+    },
+    {
+      "question": "vikriti:V3",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.1053
+    },
+    {
+      "question": "vikriti:V4",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.1162
+    },
+    {
+      "question": "vikriti:V5",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.1076
+    },
+    {
+      "question": "vikriti:V6",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.1213
+    },
+    {
+      "question": "vikriti:V7",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.2384
+    },
+    {
+      "question": "vikriti:P1",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.1077
+    },
+    {
+      "question": "vikriti:P2",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.1173
+    },
+    {
+      "question": "vikriti:P3",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.0885
+    },
+    {
+      "question": "vikriti:P4",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.2014
+    },
+    {
+      "question": "vikriti:P5",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.0942
+    },
+    {
+      "question": "vikriti:P6",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.0966
+    },
+    {
+      "question": "vikriti:P7",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.2139
+    },
+    {
+      "question": "vikriti:K1",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.2246
+    },
+    {
+      "question": "vikriti:K2",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 2.9023
+    },
+    {
+      "question": "vikriti:K3",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.3743
+    },
+    {
+      "question": "vikriti:K4",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.2267
+    },
+    {
+      "question": "vikriti:K5",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.1518
+    },
+    {
+      "question": "vikriti:K6",
+      "locale": "en",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.135
+    },
+    {
+      "question": "vikriti:K7",
+      "locale": "hi",
+      "expected": "not_at_all",
+      "actual": "not_at_all",
+      "requires_confirmation": true,
+      "seconds": 0.0992
+    },
+    {
+      "question": "agni:1",
+      "locale": "en",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.2254
+    },
+    {
+      "question": "agni:2",
+      "locale": "hi",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.095
+    },
+    {
+      "question": "agni:3",
+      "locale": "en",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.0667
+    },
+    {
+      "question": "agni:4",
+      "locale": "hi",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.0883
+    },
+    {
+      "question": "agni:5",
+      "locale": "en",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.0763
+    },
+    {
+      "question": "agni:6",
+      "locale": "hi",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.0969
+    },
+    {
+      "question": "agni:7",
+      "locale": "en",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.0938
+    },
+    {
+      "question": "agni:8",
+      "locale": "hi",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.2014
+    },
+    {
+      "question": "agni:9",
+      "locale": "en",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.0725
+    },
+    {
+      "question": "agni:10",
+      "locale": "hi",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.208
+    },
+    {
+      "question": "agni:11",
+      "locale": "en",
+      "expected": "samagni",
+      "actual": "samagni",
+      "requires_confirmation": true,
+      "seconds": 0.0892
+    }
+  ],
+  "other_patient_context_status": 404,
+  "negative_cases": {
+    "one or two": "no candidate",
+    "not option two": "no candidate",
+    "I slept for two hours": "no candidate"
+  },
+  "seconds_including_throttle_pacing": 137.361
+}

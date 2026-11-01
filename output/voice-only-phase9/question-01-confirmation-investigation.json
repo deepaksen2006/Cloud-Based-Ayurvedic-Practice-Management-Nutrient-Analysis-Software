@@ -1,0 +1,15 @@
+{
+  "active_account_matches_fresh_fixture": true,
+  "fresh_fixture_draft_count": 0,
+  "fresh_fixture_prakriti_question_1": null,
+  "visible_progress": [
+    "0 of 53 answers confirmed"
+  ],
+  "visible_canonical_question_ids": [
+    {
+      "component": "prakriti",
+      "id": "1"
+    }
+  ],
+  "proposal_visible": false
+}

@@ -1,0 +1,35 @@
+{
+  "real_gateway_and_private_http": true,
+  "models_loaded_by_this_check": false,
+  "microphone_tests": 0,
+  "raw_transcripts_exported": false,
+  "checks": [
+    {
+      "component": "prakriti",
+      "question_id": "2",
+      "synthetic_text_source": "exact draft Hindi option label, not microphone",
+      "canonical_option": "B",
+      "http": 200,
+      "requires_confirmation": true,
+      "source": "deterministic"
+    },
+    {
+      "component": "vikriti",
+      "question_id": "V1",
+      "synthetic_text_source": "exact draft Hindi option label, not microphone",
+      "canonical_option": "not_at_all",
+      "http": 200,
+      "requires_confirmation": true,
+      "source": "deterministic"
+    },
+    {
+      "component": "agni",
+      "question_id": "8",
+      "synthetic_text_source": "exact draft Hindi option label, not microphone",
+      "canonical_option": "samagni",
+      "http": 200,
+      "requires_confirmation": true,
+      "source": "deterministic"
+    }
+  ]
+}

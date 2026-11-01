@@ -1,0 +1,24 @@
+{
+  "clinical_file_hashes": {
+    "identifier": {
+      "vedaahar_assessment_drafts": "349eed5639b0789ebc577d625a2122eb8b30a0ba1b8a64094483e12a0bcb0664",
+      "vedaahar_assessment_sync": "d03b4e89e93190ac4052a2ccde72a807bb48cacda69bd1d049f97e1856e17697",
+      "vedaahar_prakriti_result": "93939d87df4ce5f1baed85c84b927200e22c80366278857e98051842b8dbbab4",
+      "vedaahar_vikriti_result": null,
+      "vedaahar_agni_result": null
+    },
+    "other_identifier": {
+      "vedaahar_assessment_drafts": null,
+      "vedaahar_assessment_sync": null,
+      "vedaahar_prakriti_result": null,
+      "vedaahar_vikriti_result": null,
+      "vedaahar_agni_result": null
+    }
+  },
+  "legacy_completion_flags": {
+    "dosha_test_completed": "false",
+    "is_logged_in": "true",
+    "consent_completed": "true",
+    "profile_completed": "true"
+  }
+}

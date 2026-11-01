@@ -1,0 +1,27 @@
+{
+  "question": 49,
+  "component": "agni",
+  "question_id": "7",
+  "candidate": "mandagni",
+  "confirmation_tapped_by_agent": true,
+  "proposal_directly_observed": true,
+  "saved_count": 49,
+  "stored_agni": {
+    "1": "vishamagni",
+    "2": "mandagni",
+    "3": "vishamagni",
+    "4": "mandagni",
+    "5": "vishamagni",
+    "6": "samagni",
+    "7": "mandagni"
+  },
+  "prior_completed_choices_retained": 42,
+  "prior_prakriti_and_vikriti_results_unchanged": true,
+  "complete_audio_user_attested": true,
+  "audio_attestation_pending": false,
+  "next_question": 50,
+  "next_question_id": "8",
+  "next_english_prompt": "What are your bowel habits usually like?",
+  "next_question_opened": true,
+  "raw_transcript_exported": false
+}

@@ -1,0 +1,77 @@
+{
+  "question": 21,
+  "intended_option": "A",
+  "observations": [
+    {
+      "utc": "2026-10-31T08:58:41.641292+00:00",
+      "editable_prakriti_count": 20,
+      "recording": false,
+      "processing": false,
+      "transcript_present": false,
+      "transcript_characters": 0,
+      "candidate_ids": [],
+      "confirmation_tapped_by_agent": false,
+      "raw_transcript_exported": false
+    },
+    {
+      "utc": "2026-10-31T08:58:45.058558+00:00",
+      "editable_prakriti_count": 20,
+      "recording": false,
+      "processing": false,
+      "transcript_present": true,
+      "transcript_characters": 5,
+      "candidate_ids": [],
+      "confirmation_tapped_by_agent": false,
+      "raw_transcript_exported": false
+    },
+    {
+      "utc": "2026-10-31T08:58:48.459852+00:00",
+      "editable_prakriti_count": 20,
+      "recording": false,
+      "processing": false,
+      "transcript_present": true,
+      "transcript_characters": 5,
+      "candidate_ids": [],
+      "confirmation_tapped_by_agent": false,
+      "raw_transcript_exported": false
+    },
+    {
+      "utc": "2026-10-31T08:58:52.200700+00:00",
+      "editable_prakriti_count": 20,
+      "recording": false,
+      "processing": true,
+      "transcript_present": false,
+      "transcript_characters": 0,
+      "candidate_ids": [],
+      "confirmation_tapped_by_agent": false,
+      "raw_transcript_exported": false
+    },
+    {
+      "utc": "2026-10-31T08:58:55.077530+00:00",
+      "editable_prakriti_count": 20,
+      "recording": false,
+      "processing": false,
+      "transcript_present": true,
+      "transcript_characters": 11,
+      "candidate_ids": [
+        "A"
+      ],
+      "confirmation_tapped_by_agent": false,
+      "raw_transcript_exported": false
+    }
+  ],
+  "last": {
+    "utc": "2026-10-31T08:58:55.077530+00:00",
+    "editable_prakriti_count": 20,
+    "recording": false,
+    "processing": false,
+    "transcript_present": true,
+    "transcript_characters": 11,
+    "candidate_ids": [
+      "A"
+    ],
+    "confirmation_tapped_by_agent": false,
+    "raw_transcript_exported": false
+  },
+  "audio_exported": false
+}

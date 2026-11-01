@@ -1,0 +1,10 @@
+{
+  "real_system_speech": true,
+  "audio_saved": false,
+  "deadline_error": "voice_timeout",
+  "deadline_elapsed_seconds": 0.546,
+  "next_request_error": "model_unavailable",
+  "recovered_after_explicit_restart": true,
+  "wav_bytes": 86928,
+  "sample_rate": 22050
+}

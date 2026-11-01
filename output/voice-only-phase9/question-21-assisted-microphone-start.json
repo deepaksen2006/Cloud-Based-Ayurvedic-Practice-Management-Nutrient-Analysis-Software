@@ -1,0 +1,15 @@
+{
+  "question": 21,
+  "intended_option": "A",
+  "user_ready_to_speak": true,
+  "complete_audio_user_attested": true,
+  "microphone_button_enabled_before_tap": true,
+  "microphone_button_tapped": true,
+  "recording_indicator_observed": true,
+  "processing_observed": false,
+  "started_utc": "2026-10-31T08:58:10.278923+00:00",
+  "saved_before": 20,
+  "confirmation_tapped_by_agent": false,
+  "audio_injected": false,
+  "audio_exported": false
+}

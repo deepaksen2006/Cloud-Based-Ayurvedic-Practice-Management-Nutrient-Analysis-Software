@@ -1,0 +1,18 @@
+{
+  "actual_device_force_stop_and_reopen": true,
+  "jwt_patient_restored": true,
+  "onboarding_skipped": true,
+  "completed_screen_restored": true,
+  "confirmed_choices_retained": 53,
+  "receipt_count": 3,
+  "all_results_unchanged": true,
+  "staged_canonical_profile_matches_native": true,
+  "sync_status_before": "SYNCED",
+  "sync_status_after": "SYNCED",
+  "sync_ready": true,
+  "server_id": 5,
+  "prior_clinical_files": 13,
+  "prior_clinical_hashes_unchanged": 13,
+  "prior_clinical_changed_count": 0,
+  "app_data_cleared": false
+}

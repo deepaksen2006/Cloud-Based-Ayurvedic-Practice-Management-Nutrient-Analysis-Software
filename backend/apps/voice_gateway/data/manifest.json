@@ -1,0 +1,1021 @@
+{
+  "schema_version": 1,
+  "presentation_locale": "en",
+  "components": [
+    {
+      "id": "prakriti",
+      "questions": [
+        {
+          "id": "1",
+          "prompt": "What is your skin usually like?",
+          "options": [
+            {
+              "id": "A",
+              "label": "Dry or rough skin that absorbs oil quickly."
+            },
+            {
+              "id": "B",
+              "label": "Soft, warm skin that may develop pigmentation, pimples, or moles."
+            },
+            {
+              "id": "C",
+              "label": "Oily, clear skin that absorbs oil slowly."
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "prompt": "What is your hair usually like?",
+          "options": [
+            {
+              "id": "A",
+              "label": "Dry, brittle, or rough hair that may have split ends."
+            },
+            {
+              "id": "B",
+              "label": "Medium-density, straight or slightly wavy hair that may gray or thin early."
+            },
+            {
+              "id": "C",
+              "label": "Thick, smooth hair that may be straight, wavy, or curly, with an oily scalp."
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "prompt": "How do you usually move?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You move often, change position frequently, and find it hard to sit still."
+            },
+            {
+              "id": "B",
+              "label": "Your movements are coordinated and active."
+            },
+            {
+              "id": "C",
+              "label": "Your movements are calm and slow."
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "prompt": "How well can you continue physical activity?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You have short bursts of energy but tire easily."
+            },
+            {
+              "id": "B",
+              "label": "You have strong drive and enjoy intense activity or competition."
+            },
+            {
+              "id": "C",
+              "label": "You have good stamina and can continue moderate activity for a long time."
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "prompt": "How often do you get infections, and how quickly do you recover?",
+          "options": [
+            {
+              "id": "A",
+              "label": "Your symptoms change or fluctuate quickly."
+            },
+            {
+              "id": "B",
+              "label": "You may have a strong fever or inflammation but recover quickly."
+            },
+            {
+              "id": "C",
+              "label": "You rarely get sick, but recovery is slow and congestion or mucus may occur."
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "prompt": "What is your appetite usually like?",
+          "options": [
+            {
+              "id": "A",
+              "label": "Your hunger changes from one meal to another."
+            },
+            {
+              "id": "B",
+              "label": "You have a strong appetite and may become irritable when hungry."
+            },
+            {
+              "id": "C",
+              "label": "You have a good appetite and can easily skip a meal."
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "prompt": "How much food do you usually eat at a meal?",
+          "options": [
+            {
+              "id": "A",
+              "label": "The amount varies, and you often prefer small portions."
+            },
+            {
+              "id": "B",
+              "label": "You digest food strongly and can manage larger portions."
+            },
+            {
+              "id": "C",
+              "label": "You digest food well, but it happens slowly and comfortably."
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "prompt": "How often do you feel thirsty?",
+          "options": [
+            {
+              "id": "A",
+              "label": "Your thirst is unpredictable, you drink in bursts, and you prefer warm drinks."
+            },
+            {
+              "id": "B",
+              "label": "You feel thirsty often and prefer cool drinks."
+            },
+            {
+              "id": "C",
+              "label": "You feel little thirst, can go a long time without drinking, and prefer warm drinks."
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "prompt": "How much do you usually sweat?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You sweat little, and your sweat is usually without a strong smell."
+            },
+            {
+              "id": "B",
+              "label": "You sweat during exercise, and your sweat may have a noticeable smell."
+            },
+            {
+              "id": "C",
+              "label": "You mainly sweat during intense exercise, and your sweat is usually without a strong smell."
+            }
+          ]
+        },
+        {
+          "id": "10",
+          "prompt": "How would you describe your memory and ability to remember things?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You learn quickly but forget easily."
+            },
+            {
+              "id": "B",
+              "label": "You learn quickly and remember details well."
+            },
+            {
+              "id": "C",
+              "label": "You learn slowly but remember information for a long time."
+            }
+          ]
+        },
+        {
+          "id": "11",
+          "prompt": "What is your sleep usually like?",
+          "options": [
+            {
+              "id": "A",
+              "label": "Your sleep is light or restless, you wake easily, and your thoughts may race."
+            },
+            {
+              "id": "B",
+              "label": "Your sleep is sound, but you can miss sleep when you are focused on work."
+            },
+            {
+              "id": "C",
+              "label": "Your sleep is deep and long, and it is difficult to give up sleep."
+            }
+          ]
+        },
+        {
+          "id": "12",
+          "prompt": "How do you usually react to hot and cold temperatures?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You prefer warmth and feel uncomfortable in the cold."
+            },
+            {
+              "id": "B",
+              "label": "You prefer cool surroundings and dislike too much heat or humidity."
+            },
+            {
+              "id": "C",
+              "label": "You prefer warmth slightly and tolerate cold fairly well."
+            }
+          ]
+        },
+        {
+          "id": "13",
+          "prompt": "How do you usually begin a task or piece of work?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You start with enthusiasm, but your motivation changes and you may lose interest."
+            },
+            {
+              "id": "B",
+              "label": "You are driven and goal-focused, and you take the lead."
+            },
+            {
+              "id": "C",
+              "label": "You start slowly and steadily and stay persistent once you begin."
+            }
+          ]
+        },
+        {
+          "id": "14",
+          "prompt": "How quickly and strongly do your emotions change?",
+          "options": [
+            {
+              "id": "A",
+              "label": "Your emotions change often, and you become emotional or sensitive easily."
+            },
+            {
+              "id": "B",
+              "label": "Your emotions are strong and intense; you may become angry or frustrated."
+            },
+            {
+              "id": "C",
+              "label": "You are calm and stable, peaceful, content, and forgiving."
+            }
+          ]
+        },
+        {
+          "id": "15",
+          "prompt": "How do you usually speak?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You speak quickly, move between ideas, and may become distracted."
+            },
+            {
+              "id": "B",
+              "label": "You speak clearly, directly, sharply, and persuasively."
+            },
+            {
+              "id": "C",
+              "label": "You speak slowly and calmly and choose your words carefully."
+            }
+          ]
+        },
+        {
+          "id": "16",
+          "prompt": "How do you usually feel and behave when competing with others?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You dislike competition and find it stressful."
+            },
+            {
+              "id": "B",
+              "label": "You enjoy competition and perform well under pressure."
+            },
+            {
+              "id": "C",
+              "label": "You handle competition calmly and remain steady under pressure."
+            }
+          ]
+        },
+        {
+          "id": "17",
+          "prompt": "What are your bowel movements usually like?",
+          "options": [
+            {
+              "id": "A",
+              "label": "They are irregular, with constipation, gas or bloating, and hard or dry stools."
+            },
+            {
+              "id": "B",
+              "label": "They are regular and frequent, but stools may sometimes be loose."
+            },
+            {
+              "id": "C",
+              "label": "They are slow and easy; stools may be heavy, sticky, and well formed."
+            }
+          ]
+        },
+        {
+          "id": "18",
+          "prompt": "How easily do you usually lose weight?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You lose weight easily."
+            },
+            {
+              "id": "B",
+              "label": "You can lose weight with focused diet and exercise."
+            },
+            {
+              "id": "C",
+              "label": "You need consistent effort, and weight loss is slower."
+            }
+          ]
+        },
+        {
+          "id": "19",
+          "prompt": "What is your mind usually like during the day?",
+          "options": [
+            {
+              "id": "A",
+              "label": "Your mind is restless, easily distracted, and very active."
+            },
+            {
+              "id": "B",
+              "label": "Your mind is focused and sharp but may become agitated."
+            },
+            {
+              "id": "C",
+              "label": "Your mind is relaxed and unhurried, and you are not easily pressured."
+            }
+          ]
+        },
+        {
+          "id": "20",
+          "prompt": "How would you describe your usual emotional nature?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You may feel anxious or sensitive, and your emotions may be unpredictable."
+            },
+            {
+              "id": "B",
+              "label": "You may become angry or agitated quickly and have intense emotions."
+            },
+            {
+              "id": "C",
+              "label": "You are calm and slow to anger, but emotional detachment may be difficult."
+            }
+          ]
+        },
+        {
+          "id": "21",
+          "prompt": "What tastes and types of food do you usually prefer?",
+          "options": [
+            {
+              "id": "A",
+              "label": "You prefer sweet, sour, salty, spicy, or hot foods and drinks."
+            },
+            {
+              "id": "B",
+              "label": "You prefer sour, salty, spicy, and strong flavors, along with cool drinks."
+            },
+            {
+              "id": "C",
+              "label": "You prefer sweet, salty, and calorie-rich foods, along with warm or sweet drinks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vikriti",
+      "questions": [
+        {
+          "id": "V1",
+          "prompt": "Recently, have you felt unusually restless, anxious, worried, or unable to settle your thoughts?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "V2",
+          "prompt": "Recently, has your sleep been light, disturbed, irregular, or difficult to return to after waking?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "V3",
+          "prompt": "Recently, have you noticed dryness in your skin, lips, hair, throat, or stools?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "V4",
+          "prompt": "Recently, have you had a lasting dry cough, often needed to clear your throat, had repeated throat or voice problems, or found it hard to express yourself?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "V5",
+          "prompt": "Recently, have you experienced bloating, gas, constipation, abdominal tightness, or irregular appetite?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "V6",
+          "prompt": "Recently, have you felt cold easily, had cold hands or feet, tremors, twitches, or variable energy?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "V7",
+          "prompt": "Recently, have you had aches, cracking joints, stiffness that moves around, or discomfort that changes location?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "P1",
+          "prompt": "Recently, have you felt overheated, flushed, easily irritated, impatient, or quick to anger?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "P2",
+          "prompt": "Recently, have you had acidity, heartburn, sour burps, burning sensations, or loose stools?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "P3",
+          "prompt": "Recently, have you noticed increased sweating, strong body odor, heat rashes, redness, or skin sensitivity?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "P4",
+          "prompt": "Recently, have you felt intense hunger or thirst, become uncomfortable when meals are delayed, or craved cold foods and drinks?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "P5",
+          "prompt": "Recently, have you had burning eyes, light sensitivity, headaches around the temples, or sharp inflammatory discomfort?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "P6",
+          "prompt": "Recently, have you been overly critical, competitive, perfectionistic, or mentally intense?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "P7",
+          "prompt": "Recently, have you noticed yellowish coating, bitter taste, mouth ulcers, or a feeling of excess internal heat?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "K1",
+          "prompt": "Recently, have you felt heavy, sluggish, sleepy during the day, or slow to get moving?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "K2",
+          "prompt": "Recently, have you experienced congestion, mucus, sinus heaviness, cough with phlegm, or frequent throat coating?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "K3",
+          "prompt": "Recently, has your digestion felt slow with low appetite, nausea, fullness after small meals, or heaviness after eating?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "K4",
+          "prompt": "Recently, have you noticed water retention, puffiness, swelling, or a tendency to gain weight easily?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "K5",
+          "prompt": "Recently, have you felt emotionally dull, unmotivated, attached, resistant to change, or mentally foggy?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "K6",
+          "prompt": "Recently, have you craved sweets, dairy, fried foods, cold foods, or heavy meals more than usual?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        },
+        {
+          "id": "K7",
+          "prompt": "Recently, have you felt chest heaviness, slow circulation, excessive salivation, or a damp feeling in the body?",
+          "options": [
+            {
+              "id": "not_at_all",
+              "label": "Not at all"
+            },
+            {
+              "id": "somewhat",
+              "label": "Somewhat / Occasionally"
+            },
+            {
+              "id": "very_often",
+              "label": "Very often"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agni",
+      "questions": [
+        {
+          "id": "1",
+          "prompt": "Which option best describes how well you digest food?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "You cannot digest even small amounts of food"
+            },
+            {
+              "id": "vishamagni",
+              "label": "Your ability to digest food changes; sometimes you can and sometimes you cannot"
+            },
+            {
+              "id": "samagni",
+              "label": "You can digest almost all foods when you eat the right amount"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "You can digest almost any food easily, even large amounts"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "prompt": "How long after a meal does it usually take before you feel hungry again?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "About 8 hours"
+            },
+            {
+              "id": "vishamagni",
+              "label": "The timing is not consistent"
+            },
+            {
+              "id": "samagni",
+              "label": "6 to 8 hours"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "Less than 6 hours"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "prompt": "How does your digestion change when your routine is disturbed, such as by irregular meals, poor sleep, or emotional stress?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "Your digestion is disturbed by even a small change"
+            },
+            {
+              "id": "vishamagni",
+              "label": "Your digestion is disturbed by major changes"
+            },
+            {
+              "id": "samagni",
+              "label": "Your digestion is not affected much"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "Your digestion is disturbed at first but adjusts later"
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "prompt": "How many meals do you usually eat each day?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "Fewer than 2 meals a day"
+            },
+            {
+              "id": "vishamagni",
+              "label": "The number changes between 1 and 4 meals a day"
+            },
+            {
+              "id": "samagni",
+              "label": "Usually 2 to 3 meals a day"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "Almost always more than 3 meals a day"
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "prompt": "How long can you usually wait after you feel hungry before eating?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "More than 2 hours"
+            },
+            {
+              "id": "vishamagni",
+              "label": "Sometimes up to 1 hour, but sometimes less than 1 hour"
+            },
+            {
+              "id": "samagni",
+              "label": "About 1 to 2 hours"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "It is very difficult to wait when hungry"
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "prompt": "How much food do you usually eat at each meal?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "Usually small meals"
+            },
+            {
+              "id": "vishamagni",
+              "label": "Sometimes large and sometimes small meals"
+            },
+            {
+              "id": "samagni",
+              "label": "Neither very small nor very large meals"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "Usually large meals"
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "prompt": "How long does it usually take you to digest a heavy meal?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "Usually longer than normal"
+            },
+            {
+              "id": "vishamagni",
+              "label": "The time varies"
+            },
+            {
+              "id": "samagni",
+              "label": "A normal amount of time"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "Quite quickly"
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "prompt": "What are your bowel habits usually like?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "You tend to have constipation"
+            },
+            {
+              "id": "vishamagni",
+              "label": "Your stools are sometimes hard and sometimes soft"
+            },
+            {
+              "id": "samagni",
+              "label": "Your stools are normal, neither hard nor soft"
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "prompt": "How regular are your usual meal times?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "You usually eat after the scheduled time"
+            },
+            {
+              "id": "vishamagni",
+              "label": "You usually eat before or after the scheduled time"
+            },
+            {
+              "id": "samagni",
+              "label": "You usually eat exactly at the scheduled time"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "You usually eat before the scheduled time"
+            }
+          ]
+        },
+        {
+          "id": "10",
+          "prompt": "How do you usually feel after your food has been fully digested?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "You often feel heaviness in your abdomen or body"
+            },
+            {
+              "id": "vishamagni",
+              "label": "You sometimes feel slight heaviness"
+            },
+            {
+              "id": "samagni",
+              "label": "You mostly feel light"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "You feel light quite soon after eating"
+            }
+          ]
+        },
+        {
+          "id": "11",
+          "prompt": "What do you usually feel when you see foods that you like?",
+          "options": [
+            {
+              "id": "mandagni",
+              "label": "You do not want to eat even when hungry"
+            },
+            {
+              "id": "vishamagni",
+              "label": "Sometimes you want to eat and sometimes you do not"
+            },
+            {
+              "id": "samagni",
+              "label": "You want to eat the food"
+            },
+            {
+              "id": "tikshnagni",
+              "label": "You want to eat almost any food, whether you like it or not"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "app/src/main/java/com/example/vedaahar/prakriti/PrakritiAssessmentEngine.kt": "5f003a5d3edd918caa3064ba3d2dadca46bca32fb1979a3f7bd708a59b07ce07",
+    "app/src/main/java/com/example/vedaahar/vikriti/VikritiAssessmentEngine.kt": "2a277874d6a5bd107274f7c7d7b63df1673df925c8bf5f2ceed18541d8af6cd2",
+    "app/src/main/java/com/example/vedaahar/agni/AgniAssessmentEngine.kt": "2fdcac5de3ac57fd76939fe5d688247a29494300901deee62d6b6d4fd468e496"
+  },
+  "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b"
+}

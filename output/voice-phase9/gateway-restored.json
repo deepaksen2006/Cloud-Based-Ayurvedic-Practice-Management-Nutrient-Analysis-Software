@@ -1,0 +1,42 @@
+{
+  "gateway_before": 503,
+  "gateway_after": 200,
+  "same_database_and_jwt_key": true,
+  "non_voice_env_unchanged": true,
+  "private_voice_process_reused": true,
+  "django_restarted": true,
+  "capabilities": {
+    "request_id": "4744e7b6-fd21-4a2b-bb66-5833cc7732a5",
+    "protocol": "synchronous-v1",
+    "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+    "question_locales": [
+      "en"
+    ],
+    "input_locales": [
+      "hi",
+      "en"
+    ],
+    "stores_audio": false,
+    "asr": {
+      "hi": {
+        "profile": "indicconformer_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "whisper_en",
+        "state": "ready"
+      }
+    },
+    "tts": {
+      "hi": {
+        "profile": "mms_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "system_speech_en",
+        "state": "ready"
+      }
+    },
+    "question_help": false
+  }
+}

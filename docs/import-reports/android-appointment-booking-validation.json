@@ -1,0 +1,82 @@
+{
+  "task": "4.4B Android appointment booking",
+  "review_date": "2026-10-28",
+  "timezone": "Asia/Kolkata",
+  "unit_tests": {
+    "tests": 201,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "oneplus_tests": {
+    "total": 20,
+    "booking": 11,
+    "doctor_directory_regressions": 5,
+    "hospital_map_regressions": 4,
+    "failures": 0,
+    "skipped": 0
+  },
+  "apk": {
+    "path": "app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 79731956,
+    "sha256": "5804e66034f66bfc0fdcdbe70ee0e56dc2286fd32d04238d5195ea5b4867a35e",
+    "installed_hash_matches": true,
+    "device": "OnePlus CPH2619 / API 35",
+    "application_id": "com.vedamrit",
+    "app_data_retained": true
+  },
+  "lint": {
+    "counts": {
+      "Warning": 115,
+      "Error": 3,
+      "Hint": 1
+    },
+    "new_booking_findings": 0,
+    "known_errors": [
+      "PublicPdfDownloads.kt:55 NewApi",
+      "themes.xml:8 NewApi",
+      "PatientProfileScreen.kt:955 ViewModelConstructorInComposable"
+    ]
+  },
+  "live_checks": {
+    "public_availability_status": 200,
+    "public_slots": 0,
+    "new_booking_actions_shown": false,
+    "private_patient_appointments_fetched": false,
+    "live_booking_posts_by_tests": 0,
+    "live_cancellation_posts_by_tests": 0,
+    "observed_task_server_http_methods": {
+      "GET": 12
+    }
+  },
+  "preservation": {
+    "transaction_read_only": "on",
+    "protected_models_compared": 10,
+    "changed_protected_model_labels": [],
+    "changed_private_count_or_timestamp_metadata": [],
+    "live_migration_history_unchanged": true,
+    "enabled_live_hospitals": 0,
+    "udr_001": {
+      "verification_status": "DRAFT",
+      "revision": 3,
+      "booking_enabled": false,
+      "location_status": "APPROVED",
+      "approved_location_id": 61,
+      "latitude": "24.588336",
+      "longitude": "73.679142"
+    },
+    "limitation": "Private preservation uses aggregate count/timestamp metadata, not private field contents"
+  },
+  "rollout_blockers": [
+    "Live booking migrations not applied and deployment API disabled",
+    "Genuine doctor and hospital approval, active eligible affiliation, explicit hospital activation and future slots required",
+    "Existing backend framework security upgrade and Android lint errors remain"
+  ],
+  "artifacts": [
+    "build/android-booking-build.txt",
+    "build/android-booking-device-tests.txt",
+    "build/android-booking-unit-tests.txt",
+    "build/android-booking-lint.txt",
+    "build/android-booking-device-evidence/"
+  ]
+}

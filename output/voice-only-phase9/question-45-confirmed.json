@@ -1,0 +1,23 @@
+{
+  "question": 45,
+  "component": "agni",
+  "question_id": "3",
+  "candidate": "vishamagni",
+  "confirmation_tapped_by_agent": true,
+  "proposal_directly_observed": true,
+  "saved_count": 45,
+  "stored_agni": {
+    "1": "vishamagni",
+    "2": "mandagni",
+    "3": "vishamagni"
+  },
+  "prior_completed_choices_retained": 42,
+  "prior_prakriti_and_vikriti_results_unchanged": true,
+  "complete_audio_user_attested": true,
+  "audio_attestation_pending": false,
+  "next_question": 46,
+  "next_question_id": "4",
+  "next_english_prompt": "How many meals do you usually eat each day?",
+  "next_question_opened": true,
+  "raw_transcript_exported": false
+}

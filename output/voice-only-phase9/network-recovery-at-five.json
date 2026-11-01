@@ -1,0 +1,12 @@
+{
+  "fault": "closed only own Android app connection then removed development tcp:8000 reverse",
+  "offline_home_restored_from_existing_session": false,
+  "voice_error_observed": [],
+  "reverse_restored_in_finally": true,
+  "confirmed_answers_preserved": 5,
+  "native_hindi_question_6_reloaded_over_restored_route": true,
+  "healthy_services_not_restarted": true,
+  "new_recordings": 0,
+  "new_confirmations": 0,
+  "first_warm_connection_attempt": "no displayed error; not counted as fault pass"
+}

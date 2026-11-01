@@ -1,0 +1,15 @@
+{
+  "same_kotlin_scoring_context": true,
+  "primary_patient_goal": "general wellness",
+  "contrast_patient_goal": "weight loss",
+  "primary_calorie_target": 2186.2,
+  "contrast_calorie_target": 2081.9,
+  "targets_differ": true,
+  "meals_differ": true,
+  "primary_days": 7,
+  "primary_meals": 28,
+  "lifestyle_recommendations": 3,
+  "primary_goal_in_lifestyle_reason": true,
+  "contrast_goal_in_lifestyle_reason": true,
+  "raw_audio_saved_to_disk": false
+}

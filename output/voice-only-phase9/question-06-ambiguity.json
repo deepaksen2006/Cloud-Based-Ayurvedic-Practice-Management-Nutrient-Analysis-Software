@@ -1,0 +1,25 @@
+{
+  "question": 6,
+  "control": "physical ambiguous Hindi speech",
+  "complete_audio_user_attested": true,
+  "transcript_present": true,
+  "transcript_characters": 9,
+  "requested_phrase_exact_after_normalization": false,
+  "canonical_candidates": [
+    "A"
+  ],
+  "confirm_enabled": true,
+  "messages": [],
+  "saved_count": 5,
+  "existing_five_choices_unchanged": true,
+  "progress_visible": [],
+  "raw_audio_or_transcript_exported": false,
+  "agent_confirmations": 0,
+  "transcript_features": {
+    "contains_one": true,
+    "contains_two": false,
+    "contains_or": false,
+    "contains_single_choice_command": true
+  },
+  "outcome": "Hindi utterance/ASR output reduced to one choice; requested ambiguity not delivered to interpreter; candidate A deliberately not confirmed"
+}

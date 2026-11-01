@@ -1,0 +1,30 @@
+{
+  "question": 17,
+  "candidate": "A",
+  "saved_count": 17,
+  "stored_prakriti": {
+    "1": "A",
+    "2": "B",
+    "3": "B",
+    "4": "A",
+    "5": "C",
+    "6": "A",
+    "7": "A",
+    "8": "C",
+    "9": "B",
+    "10": "A",
+    "11": "B",
+    "12": "B",
+    "13": "B",
+    "14": "B",
+    "15": "B",
+    "16": "B",
+    "17": "A"
+  },
+  "confirmation_tapped_by_agent": true,
+  "physically_spoken_user_attested": true,
+  "complete_audio_user_attested": true,
+  "next_question": 18,
+  "next_english_prompt": "How easily do you usually lose weight?",
+  "raw_transcript_exported": false
+}

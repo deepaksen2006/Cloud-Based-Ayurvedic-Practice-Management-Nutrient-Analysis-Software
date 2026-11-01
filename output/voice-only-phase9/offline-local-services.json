@@ -1,0 +1,20 @@
+{
+  "local_django_restarted_once_for_offline_model_loading": true,
+  "previous_django_pid": 13604,
+  "django_pid": 23560,
+  "bind": "0.0.0.0:8000",
+  "same_existing_environment": true,
+  "env_file_unchanged": true,
+  "hf_hub_offline": true,
+  "transformers_offline": true,
+  "voice_inference_process_reused": true,
+  "voice_inference_pid": 17764,
+  "authenticated_capabilities_http": 200,
+  "assessment_id": 5,
+  "assessment_version_unchanged": true,
+  "no_plan_generated_yet": true,
+  "adb_watcher_pid": 17696,
+  "adb_watcher_ttl_minutes": 120,
+  "secrets_printed": false,
+  "models_or_packages_downloaded": false
+}

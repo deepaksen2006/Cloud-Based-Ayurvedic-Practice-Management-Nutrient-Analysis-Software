@@ -1,0 +1,12 @@
+{
+  "phone_path": "Downloads/VedAmrit/VedAmrit_Diet_Plan_2_v1_1793362018063_b42e10a8.pdf",
+  "uri": "content://media/external_primary/downloads/1000108493",
+  "bytes": 56070,
+  "sha256": "7744b33286aafe5e348e04a84b88004b14e965f869db71654be0dff0cc0b432d",
+  "pages": 9,
+  "patient_name_verified": true,
+  "draft_warning_every_page": true,
+  "plan_id": 2,
+  "assessment_id": 2,
+  "opens_on_phone": "user confirmed PDF opens correctly and requested patient/plan/draft labels are visible"
+}

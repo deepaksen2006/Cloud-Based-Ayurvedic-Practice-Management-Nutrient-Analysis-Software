@@ -1,0 +1,23 @@
+{
+  "question": 25,
+  "component": "vikriti",
+  "question_id": "V4",
+  "candidate": "not_at_all",
+  "confirmation_tapped_by_agent": true,
+  "proposal_directly_observed": true,
+  "saved_count": 25,
+  "stored_vikriti": {
+    "V1": "not_at_all",
+    "V2": "not_at_all",
+    "V3": "not_at_all",
+    "V4": "not_at_all"
+  },
+  "prior_prakriti_choices_retained": 21,
+  "prior_prakriti_result_unchanged": true,
+  "complete_audio_user_attested": true,
+  "audio_attestation_pending": false,
+  "next_question": 26,
+  "next_question_id": "V5",
+  "next_english_prompt": "Recently, have you experienced bloating, gas, constipation, abdominal tightness, or irregular appetite?",
+  "raw_transcript_exported": false
+}

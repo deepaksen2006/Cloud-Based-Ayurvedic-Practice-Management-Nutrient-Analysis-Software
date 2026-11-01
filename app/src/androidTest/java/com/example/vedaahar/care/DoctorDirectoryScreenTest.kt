@@ -118,18 +118,19 @@ class DoctorDirectoryScreenTest {
         rule.onNodeWithText("You appear to be offline. Check your connection and retry.").assertIsDisplayed()
     }
 
-    @Test fun communityCareCanBrowseDoctorsAndReturnToHospitalMap() {
+    @Test fun communityCareCanBrowseDoctorsAndReturnToLanding() {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest) = response(empty)
         }
         val api = CareDirectoryClient.create(server.url("/").toString())
         val hospitals = CareDirectoryViewModel(CareDirectoryRepository(api))
         val doctors = DoctorDirectoryViewModel(DoctorDirectoryRepository(api))
-        rule.setContent { VedAaharTheme { CommunityCareScreen(model = hospitals, doctorModel = doctors) } }
-        rule.onNodeWithText("Browse verified doctors").performClick()
+        rule.setContent { VedAaharTheme { CommunityCareScreen(doctorModel = doctors) } }
+        rule.onNodeWithTag("community-care-landing").performScrollToNode(hasText("Browse Doctors"))
+        rule.onNodeWithText("Browse Doctors").performClick()
         rule.onNodeWithText("Verified Ayurvedic doctors").assertIsDisplayed()
         Espresso.pressBack()
-        rule.onNodeWithTag("care-list").assertExists()
+        rule.onNodeWithTag("community-care-landing").assertExists()
         rule.onNodeWithText("Community Care").assertIsDisplayed()
     }
 

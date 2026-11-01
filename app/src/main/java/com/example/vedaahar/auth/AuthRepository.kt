@@ -37,33 +37,39 @@ class AuthRepository(
             tokenStore.clear()
             return AgenticApiResult.Error(AgenticApiErrorType.AuthenticationRequired, "Please sign in to continue.")
         }
+        val previousAccess = tokenStore.getAccessToken()
         return try {
             val response = authApi.refresh(TokenRefreshRequest(refresh))
+            if (tokenStore.getRefreshToken() != refresh || tokenStore.getAccessToken() != previousAccess) {
+                response.errorBody()?.close()
+                return AgenticApiResult.Error(AgenticApiErrorType.AuthenticationRequired, "Your patient session changed. Please retry.")
+            }
             if (response.isSuccessful) {
                 val access = response.body()?.access
                 if (access.isNullOrBlank()) {
-                    tokenStore.clear()
-                    AgenticApiResult.Error(AgenticApiErrorType.Parse, "The server returned an invalid session. Please sign in again.")
+                    // A malformed response does not prove the saved session expired.
+                    AgenticApiResult.Error(AgenticApiErrorType.Parse, "Django returned an unreadable session response. Your saved session is kept; retry when the server is available.")
                 } else {
                     tokenStore.saveTokens(accessToken = access, refreshToken = refresh)
                     AgenticApiResult.Success(Unit)
                 }
             } else {
+                response.errorBody()?.close()
                 if (response.code() in setOf(400, 401, 403)) {
                     tokenStore.clear()
                     AgenticApiResult.Error(AgenticApiErrorType.AuthenticationExpired, "Your session expired. Please sign in again.")
                 } else {
-                    AgenticApiResult.Error(response.errorType(), "Could not restore your session. Please retry signing in when Django is available.")
+                    AgenticApiResult.Error(response.errorType(), "Django could not restore your session. Your saved session is kept. Check the backend and retry.")
                 }
             }
         } catch (error: CancellationException) {
             throw error
         } catch (_: SocketTimeoutException) {
-            AgenticApiResult.Error(AgenticApiErrorType.Timeout, "Session restore timed out. Check your connection and try again.")
+            AgenticApiResult.Error(AgenticApiErrorType.Timeout, "Django did not respond. Start the backend and reconnect the phone, then retry. Your saved session is kept.")
         } catch (_: IOException) {
-            AgenticApiResult.Error(AgenticApiErrorType.Network, "Could not reach Django to restore your session. Check your connection and try again.")
+            AgenticApiResult.Error(AgenticApiErrorType.Network, "Cannot reach Django. Check the backend and phone connection, then retry. Your saved session is kept.")
         } catch (_: RuntimeException) {
-            AgenticApiResult.Error(AgenticApiErrorType.Parse, "The server session response could not be read. Please sign in again.")
+            AgenticApiResult.Error(AgenticApiErrorType.Parse, "Django's session response could not be read. Your saved session is kept; please retry.")
         }
     }
 

@@ -1,0 +1,24 @@
+{
+  "question": 8,
+  "candidate": "C",
+  "transcript_present": true,
+  "transcript_characters": 22,
+  "confirm_enabled": true,
+  "complete_audio_user_attested": true,
+  "saved_before": 7,
+  "confirmation_tapped": true,
+  "raw_transcript_exported": false,
+  "saved_count": 8,
+  "stored_prakriti": {
+    "1": "A",
+    "2": "B",
+    "3": "B",
+    "4": "A",
+    "5": "C",
+    "6": "A",
+    "7": "A",
+    "8": "C"
+  },
+  "next_question": 9,
+  "next_english_prompt": "How much do you usually sweat?"
+}

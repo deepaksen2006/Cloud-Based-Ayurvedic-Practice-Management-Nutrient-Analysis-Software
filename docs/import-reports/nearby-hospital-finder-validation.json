@@ -1,0 +1,138 @@
+{
+  "review_date": "2026-10-28",
+  "timezone": "Asia/Kolkata",
+  "implementation": "Community Care cards + direct Android MapTiler city resolution + Django Overpass discovery",
+  "google_places_used": false,
+  "discovery_preview": {
+    "port": 8011,
+    "database_engine": "django.db.backends.dummy",
+    "database_access": "disabled",
+    "existing_api_port": 8000
+  },
+  "django": {
+    "full_regression": {
+      "total": 283,
+      "passed": 273,
+      "skipped": 10,
+      "failures": 0
+    },
+    "final_discovery_suite": {
+      "passed": 19,
+      "failures": 0
+    },
+    "migration_check": "No changes detected",
+    "live_migrations_applied": false
+  },
+  "android_unit": {
+    "tests": 216,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "device": {
+    "model": "OnePlus CPH2619",
+    "api": 35,
+    "unique_passed_cases": 30,
+    "classes": {
+      "CommunityCareScreenTest": 9,
+      "DoctorDirectoryScreenTest": 5,
+      "AppointmentScreenTest": 11,
+      "VerifiedHospitalFixtureMapTest": 1,
+      "LiveCareMapTest": 1,
+      "LiveHospitalFinderTest": 2,
+      "MapsDirectionsDeviceTest": 1
+    },
+    "final_regression_run": {
+      "total": 29,
+      "passed": 28,
+      "failed": 1,
+      "failure": "Udaipur evidence capture interrupted when app left foreground"
+    },
+    "live_city_retest": {
+      "passed": 2,
+      "failures": 0
+    },
+    "maps_launch": {
+      "synthetic_coordinate_fixture": true,
+      "uri": "https://www.google.com/maps/dir/?api=1&destination=24.5900000,73.6900000",
+      "package": "com.google.android.apps.maps"
+    },
+    "maps_foreground_package": "com.google.android.apps.maps",
+    "positive_path_place_data": "isolated MockWebServer fixtures; never inserted into PostgreSQL"
+  },
+  "live_provider_outcomes": [
+    {
+      "query": "Udaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 0,
+      "error": "SERVER",
+      "provider_positive_path": false
+    },
+    {
+      "query": "Jaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 0,
+      "error": "SERVER",
+      "provider_positive_path": false
+    }
+  ],
+  "actual_android_resolved_centers": {
+    "Udaipur": {
+      "latitude": 24.578721196890182,
+      "longitude": 73.68625693023205
+    },
+    "Jaipur": {
+      "latitude": 26.91545776876427,
+      "longitude": 75.81898156553507
+    }
+  },
+  "live_facility_discovery": "BLOCKED: Overpass unavailable; HTTP 503; not a successful empty coverage result",
+  "live_hospital_photo_verified": false,
+  "real_hospital_directions_positive_path_verified": false,
+  "apk": {
+    "built_sha256": "a251474ac9286c3f239533d74badfd0dfe89b24e5db27b7f650a9b5d99d644da",
+    "installed_sha256": "a251474ac9286c3f239533d74badfd0dfe89b24e5db27b7f650a9b5d99d644da",
+    "match": true,
+    "device": "OnePlus CPH2619 / API 35",
+    "package": "com.vedamrit",
+    "data_retained": true
+  },
+  "lint": {
+    "errors": 3,
+    "warnings": 115,
+    "hints": 1,
+    "new_findings": 0,
+    "existing_errors": [
+      "PublicPdfDownloads.kt:55 NewApi",
+      "themes.xml:8 NewApi",
+      "PatientProfileScreen.kt:955 ViewModelConstructorInComposable"
+    ]
+  },
+  "preservation": {
+    "transaction_read_only": "on",
+    "protected_directory_model_count": 10,
+    "changed_directory_models": [],
+    "changed_private_count_timestamp_metadata": [],
+    "private_row_contents_compared": false,
+    "target_unchanged": true,
+    "target": {
+      "verification_status": "DRAFT",
+      "revision": 3,
+      "booking_enabled": false,
+      "location_status": "APPROVED",
+      "approved_location_id": 61,
+      "latitude": "24.588336",
+      "longitude": "73.679142"
+    },
+    "enabled_hospital_count": 0,
+    "migration_history_unchanged": true
+  },
+  "limitations": [
+    "Public Overpass has no application SLA; sustainable deployment arrangement required",
+    "MapTiler free plan is noncommercial / commercial R&D, not unrestricted commercial production",
+    "Commons references and OSM positions are community supplied",
+    "Multi-host deployment needs shared quota coordination",
+    "Preview dependency candidate is not a clean install"
+  ],
+  "commit_or_push_performed": false
+}

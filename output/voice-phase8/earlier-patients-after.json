@@ -1,0 +1,16 @@
+{
+  "earlier_patient": {
+    "vedaahar_assessment_drafts": "3325d2a819fdd8062c2cdc48a09b995c9b012915bcdf88b1cf9742a7f057c793",
+    "vedaahar_assessment_sync": "1fadb300571936ba551044eecb985418137171b478221ff18012b6cc4244bb1f",
+    "vedaahar_prakriti_result": "93939d87df4ce5f1baed85c84b927200e22c80366278857e98051842b8dbbab4",
+    "vedaahar_vikriti_result": "96af8b1b5138c747f780246391098e7cd7f0d4751288354cddafa30895bbf7e1",
+    "vedaahar_agni_result": null
+  },
+  "earlier_other_patient": {
+    "vedaahar_assessment_drafts": null,
+    "vedaahar_assessment_sync": null,
+    "vedaahar_prakriti_result": null,
+    "vedaahar_vikriti_result": null,
+    "vedaahar_agni_result": null
+  }
+}

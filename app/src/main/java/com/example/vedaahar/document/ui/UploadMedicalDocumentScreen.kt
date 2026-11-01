@@ -99,7 +99,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.vedaahar.document.MedicalDocument
-import com.example.vedaahar.document.MedicalDocumentStore
+import com.example.vedaahar.document.upload.*
+import android.app.Application
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import com.example.vedaahar.ui.theme.Cream
 import com.example.vedaahar.ui.theme.DarkForestGreen
 import com.example.vedaahar.ui.theme.ForestGreen
@@ -249,13 +256,8 @@ val DocumentTypeOptions = listOf(
 )
 
 data class SelectedFileDetails(
-    val fileName: String,
-    val fileType: String,
-    val sizeBytes: Long,
-    val formattedSize: String,
-    val bytes: ByteArray?,
-    val isTooLarge: Boolean = false,
-    val isUnsupported: Boolean = false
+    val fileName: String, val fileType: String, val sizeBytes: Long, val formattedSize: String,
+    val preview: android.graphics.Bitmap? = null, val previewLabel: String = "Selected document preview"
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -263,280 +265,130 @@ data class SelectedFileDetails(
 fun UploadMedicalDocumentScreen(
     onBack: () -> Unit,
     onNavigateToMyDocuments: () -> Unit,
-    onViewDocument: (MedicalDocument) -> Unit
+    onViewDocument: (MedicalDocument) -> Unit,
+    model: MedicalDocumentViewModel? = null,
+    onOpenServerDocument: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
-
-    // Step state: 1: Select, 4: Uploading, 5: Success
-    var currentStep by remember { mutableIntStateOf(1) }
-    var selectedFile by remember { mutableStateOf<SelectedFileDetails?>(null) }
-    var fileValidationError by remember { mutableStateOf<String?>(null) }
-    var pendingCameraImageUri by remember { mutableStateOf<Uri?>(null) }
-
-    // Form inputs for Step 2
-    var documentType by remember { mutableStateOf("Lab Report") }
-    var documentName by remember { mutableStateOf("") }
-    var documentDate by remember {
-        mutableStateOf(SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date()))
-    }
-    var doctorOrHospital by remember { mutableStateOf("") }
-    var notes by remember { mutableStateOf("") }
-
-    // Uploading & Success state
-    var uploadProgress by remember { mutableFloatStateOf(0f) }
-    var isUploading by remember { mutableStateOf(false) }
-    var uploadedDocument by remember { mutableStateOf<MedicalDocument?>(null) }
-    var uploadErrorMessage by remember { mutableStateOf<String?>(null) }
-
-    // File picker launcher
-    val filePickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri: Uri? ->
-        if (uri != null) {
-            val details = parseUriToFileDetails(context, uri)
-            selectedFile = details
-            uploadErrorMessage = null
-            if (details.isTooLarge) {
-                fileValidationError = "File too large: This document exceeds the 10 MB limit. Please select a smaller file."
-            } else if (details.isUnsupported) {
-                fileValidationError = "Unsupported format: Please upload a PDF, JPG, JPEG, or PNG file."
-            } else {
-                fileValidationError = null
-                if (documentName.isBlank()) {
-                    documentName = details.fileName.substringBeforeLast('.').replace('_', ' ')
-                }
-            }
+    val application = context.applicationContext as Application
+    val uploadModel = model ?: viewModel<MedicalDocumentViewModel>(factory = MedicalDocumentViewModel.factory(application))
+    val state by uploadModel.state.collectAsState()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    BackHandler { uploadModel.setActive(false); onBack() }
+    DisposableEffect(uploadModel, lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START) uploadModel.setActive(true)
+            if (event == Lifecycle.Event.ON_STOP) uploadModel.setActive(false)
         }
+        lifecycle.addObserver(observer)
+        uploadModel.setActive(lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
+        onDispose { lifecycle.removeObserver(observer); uploadModel.setActive(false) }
     }
-
-    val nativeCameraLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.TakePicture()
-    ) { captured ->
-        val imageUri = pendingCameraImageUri
-        pendingCameraImageUri = null
-        if (captured && imageUri != null) {
-            val details = parseCapturedPhotoToFileDetails(context, imageUri)
-            selectedFile = details
-            uploadErrorMessage = null
-            if (details.isTooLarge) {
-                fileValidationError = "File too large: This photo exceeds the 10 MB limit. Please take a smaller photo."
-            } else {
-                fileValidationError = null
-                if (documentName.isBlank()) {
-                    documentName = details.fileName.substringBeforeLast('.').replace('_', ' ')
-                }
-            }
-        }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) uploadModel.select { UriDocumentSelection(application, uri) }
     }
-
-    fun openNativeCamera() {
-        val imageUri = createCameraImageUri(context)
-        pendingCameraImageUri = imageUri
-        nativeCameraLauncher.launch(imageUri)
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { captured ->
+        uploadModel.finishCamera(application, captured)
     }
-
-    val cameraPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (granted) {
-            openNativeCamera()
-        } else {
-            pendingCameraImageUri = null
-            fileValidationError = "Camera permission is required to take a photo."
-        }
+    fun capture() {
+        runCatching { camera.launch(uploadModel.cameraTarget(application)) }.onFailure { uploadModel.cameraUnavailable() }
     }
-
-    // Intercept back button when uploading
-    BackHandler(enabled = isUploading) {
-        // Prevent accidental exit during upload
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) capture() else uploadModel.cameraPermissionDenied()
     }
-
-    fun uploadSelectedDocument() {
-        val file = selectedFile
-        when {
-            isUploading -> return
-            file == null -> {
-                fileValidationError = "Please choose a document or take a photo before uploading."
-                return
-            }
-            file.isTooLarge -> {
-                fileValidationError = "File too large: This document exceeds the 10 MB limit. Please select a smaller file."
-                return
-            }
-            file.isUnsupported -> {
-                fileValidationError = "Unsupported format: Please upload a PDF, JPG, JPEG, or PNG file."
-                return
-            }
-        }
-
-        fileValidationError = null
-        val uploadTitle = file.fileName.substringBeforeLast('.').replace('_', ' ').ifBlank { "Medical Document" }
-        coroutineScope.launch {
-            runCatching {
-                uploadErrorMessage = null
-                currentStep = 4
-                isUploading = true
-                uploadProgress = 0.15f
-                delay(400)
-                uploadProgress = 0.45f
-                delay(350)
-                uploadProgress = 0.78f
-                delay(400)
-                uploadProgress = 0.95f
-                delay(300)
-                uploadProgress = 1.0f
-                delay(200)
-
-                MedicalDocumentStore.addDocument(
-                    context = context,
-                    title = uploadTitle,
-                    fileName = file.fileName,
-                    fileType = file.fileType,
-                    sizeBytes = file.sizeBytes,
-                    pageCount = 1,
-                    sourceBytes = file.bytes,
-                    subTitle = "Medical Document",
-                    documentType = "Medical Document",
-                    documentDate = documentDate,
-                    doctorOrHospital = "",
-                    notes = ""
-                )
-            }.onSuccess { saved ->
-                uploadedDocument = saved
-                isUploading = false
-                currentStep = 5
-            }.onFailure {
-                isUploading = false
-                currentStep = 1
-                uploadErrorMessage = "Unable to upload this document. Please try again."
-            }
-        }
-    }
-
-    LaunchedEffect(currentStep, uploadedDocument) {
-        if (currentStep == 5 && uploadedDocument != null) {
-            delay(1200)
-            onNavigateToMyDocuments()
-        }
-    }
-
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = Cream
-    ) {
-        Box(modifier = Modifier.fillMaxSize()) {
+    val selected = state.operation?.let { operation -> SelectedFileDetails(operation.name,
+        when (operation.mime) { "application/pdf" -> "PDF"; "image/png" -> "PNG"; else -> "JPG" },
+        operation.size, "${operation.size / 1024} KiB", state.preview?.bitmap,
+        state.preview?.label ?: "Selected document") }
+    Surface(modifier = Modifier.fillMaxSize(), color = Cream) {
+        Box(Modifier.fillMaxSize()) {
             UploadMedicalDocumentBackground()
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-                    .padding(horizontal = 18.dp, vertical = 18.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                IconButton(
-                    onClick = {
-                        if (!isUploading) {
-                            onBack()
-                        }
-                    },
-                    enabled = !isUploading
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
-                        tint = DarkForestGreen
-                    )
+            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+            Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.Top) {
+                IconButton(onClick = { uploadModel.setActive(false); onBack() }) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = DarkForestGreen)
                 }
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Upload Medical Document",
-                        color = DarkForestGreen,
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 28.sp,
-                        lineHeight = 34.sp
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = "Add your medical documents securely to your Veda health record.",
-                        color = MutedCharcoal,
-                        fontSize = 14.sp,
-                        lineHeight = 20.sp
-                    )
+                Column(Modifier.weight(1f)) {
+                    Text("Upload Medical Document", color = DarkForestGreen, fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 34.sp)
+                    Spacer(Modifier.height(6.dp))
+                    Text("Add a document to your private patient account.", color = MutedCharcoal, fontSize = 14.sp)
                 }
             }
-
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(top = 150.dp, start = 20.dp, end = 20.dp, bottom = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                when (currentStep) {
-                    1 -> {
-                        // ==================== STEP 1: SELECT DOCUMENT ====================
-                        UploadDocumentSelectionContent(
-                            selectedFile = selectedFile,
-                            validationError = fileValidationError,
-                            uploadError = uploadErrorMessage,
-                            onChooseFile = { filePickerLauncher.launch(arrayOf("application/pdf", "image/jpeg", "image/png")) },
+            Column(Modifier.weight(1f).fillMaxWidth()
+                .verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 30.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                when {
+                    state.stage == UploadStage.SessionExpired -> UploadMessageCard(state.notice ?: "Please sign in again.", true)
+                    state.stage == UploadStage.Preparing -> {
+                        Text("Preparing original and preview...", color = DarkForestGreen)
+                        LinearProgressIndicator(Modifier.fillMaxWidth())
+                    }
+                    state.stage in setOf(UploadStage.Selecting, UploadStage.PreviewReady) ||
+                        (state.stage == UploadStage.Failed && state.document == null) -> UploadDocumentSelectionContent(
+                            selectedFile = selected, validationError = null, uploadError = state.notice,
+                            onChooseFile = { picker.launch(arrayOf("application/pdf", "image/jpeg", "image/png")) },
                             onTakePhoto = {
-                                if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                                    openNativeCamera()
-                                } else {
-                                    cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
-                                }
-                            },
-                            onRemoveFile = {
-                                selectedFile = null
-                                fileValidationError = null
-                                uploadErrorMessage = null
-                            },
-                            onContinue = {
-                                uploadSelectedDocument()
-                            }
-                        )
+                                if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) capture()
+                                else permission.launch(Manifest.permission.CAMERA)
+                            }, onRemoveFile = uploadModel::remove, onContinue = uploadModel::upload)
+                    state.stage == UploadStage.Uploading -> {
+                        UploadProgressView(selected?.fileName ?: "Selected document",
+                            if (state.total > 0) (state.sent.toFloat() / state.total).coerceIn(0f, 1f) else 0f)
+                        Text("${state.sent} / ${state.total} bytes transferred. Waiting for server receipt.", color = MutedCharcoal)
                     }
-
-                    4 -> {
-                        // ==================== STEP 4: UPLOAD PROGRESS ====================
-                        UploadProgressView(
-                            fileName = selectedFile?.fileName ?: "Document.pdf",
-                            progress = uploadProgress
-                        )
-                    }
-
-                    5 -> {
-                        // ==================== STEP 5: SUCCESS CONFIRMATION ====================
-                        Step5SuccessView(
-                            document = uploadedDocument,
-                            onViewDocument = {
-                                uploadedDocument?.let { doc -> onViewDocument(doc) }
-                            },
-                            onUploadAnother = {
-                                selectedFile = null
-                                fileValidationError = null
-                                documentName = ""
-                                doctorOrHospital = ""
-                                notes = ""
-                                currentStep = 1
-                            },
-                            onBackToMyDocuments = onNavigateToMyDocuments
-                        )
-                    }
+                    else -> ServerUploadStatus(state, onRecover = { uploadModel.resume(true) },
+                        onRefresh = { uploadModel.resume(false) }, onAnother = uploadModel::remove,
+                        onDone = { uploadModel.setActive(false); onBack() },
+                        onResults = { state.document?.id?.let { uploadModel.setActive(false); onOpenServerDocument(it) } })
                 }
-                Spacer(modifier = Modifier.height(100.dp).navigationBarsPadding())
+                Spacer(Modifier.height(80.dp))
+            }
             }
         }
     }
+}
 
+@Composable
+private fun ServerUploadStatus(state: DocumentUploadState, onRecover: () -> Unit, onRefresh: () -> Unit,
+                               onAnother: () -> Unit, onDone: () -> Unit, onResults: () -> Unit) {
+    val title = when (state.stage) {
+        UploadStage.UploadOutcomeUnknown -> "Upload outcome unknown"
+        UploadStage.Queued -> "Document received: queued"
+        UploadStage.Processing -> "Document received: processing"
+        UploadStage.Completed -> "Extraction completed: unverified"
+        UploadStage.CompletedWithWarnings -> "Extraction completed with warnings"
+        UploadStage.NoReadableText -> "No readable text found"
+        UploadStage.Failed -> "Processing failed"
+        else -> "Document status"
+    }
+    Card(shape = RoundedCornerShape(22.dp), border = BorderStroke(1.dp, CardBorderColor),
+        colors = CardDefaults.cardColors(containerColor = PureWhite)) {
+        Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(title, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 21.sp, color = DarkForestGreen)
+            state.operation?.name?.let { Text(it, color = MutedCharcoal) }
+            Text(when (state.stage) {
+                UploadStage.UploadOutcomeUnknown -> "The connection ended before a server receipt was confirmed. Check the original upload before sending again."
+                UploadStage.Queued -> if (state.document?.processingEnabled == true) "Your original is stored. Extraction is waiting to begin." else "Your original is stored. OCR processing is currently disabled on the server."
+                UploadStage.Processing -> "Your original is stored. Extraction is still running; this is separate from upload progress."
+                UploadStage.NoReadableText -> "Your original is stored, but no readable text was extracted. A clearer copy may help."
+                UploadStage.Failed -> "Extraction could not finish. The server record and original remain available unless deleted."
+                else -> "Extracted information is unverified and needs comparison with the original."
+            }, color = MutedCharcoal)
+            state.notice?.let { UploadMessageCard(it, true) }
+            if (state.document != null) Button(onClick = onResults, modifier = Modifier.fillMaxWidth()) { Text("View OCR results") }
+            if (state.stage == UploadStage.UploadOutcomeUnknown) {
+                Button(onClick = onRefresh, modifier = Modifier.fillMaxWidth()) { Text("Check upload status") }
+                OutlinedButton(onClick = onRecover, modifier = Modifier.fillMaxWidth()) { Text("Recover or retry same upload") }
+            } else {
+                if (state.stage in setOf(UploadStage.Queued, UploadStage.Processing)) {
+                    OutlinedButton(onClick = onRefresh, modifier = Modifier.fillMaxWidth()) { Text("Refresh status") }
+                }
+                OutlinedButton(onClick = onAnother, modifier = Modifier.fillMaxWidth()) { Text("Upload another document") }
+            }
+            Button(onClick = onDone, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = VedAmritCtaGreen)) { Text("Done") }
+        }
+    }
 }
 
 @Composable
@@ -578,7 +430,7 @@ private fun UploadDocumentSelectionContent(
         UploadSourceCard(
             title = "Upload from Files",
             subtitle = "Select from your device",
-            badge = "PDF, JPG, JPEG, PNG | Max 10 MB",
+            badge = "PDF, JPG, JPEG, PNG | Max 10 MiB",
             icon = DocUploadAreaIcon,
             iconTint = VedAmritGreen,
             containerColor = Color(0xFFFFFFFF),
@@ -651,7 +503,7 @@ private fun UploadSourceCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(156.dp)
+            .height(if (badge != null) 196.dp else 156.dp)
             .shadow(8.dp, RoundedCornerShape(28.dp), ambientColor = iconTint.copy(alpha = 0.08f), spotColor = iconTint.copy(alpha = 0.08f))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(28.dp),
@@ -727,7 +579,7 @@ private fun UploadSourceCard(
                         ) {
                             Icon(DocUploadAreaIcon, contentDescription = null, tint = DarkForestGreen, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(badge, color = DarkForestGreen, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
+                            Text(badge, color = DarkForestGreen, fontSize = 11.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -883,7 +735,7 @@ private fun SecurityFooter() {
         )
         Spacer(modifier = Modifier.width(14.dp))
         Text(
-            text = "Your data is safe and secure",
+            text = "Private patient account · sharing unavailable",
             color = VedAmritGreen,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold
@@ -893,22 +745,12 @@ private fun SecurityFooter() {
 
 @Composable
 private fun CapturedImagePreview(selectedFile: SelectedFileDetails) {
-    if (selectedFile.fileType == "PDF" || selectedFile.bytes == null) return
-    val bitmap = remember(selectedFile.bytes) {
-        BitmapFactory.decodeByteArray(selectedFile.bytes, 0, selectedFile.bytes.size)
-    } ?: return
-
-    Image(
-        bitmap = bitmap.asImageBitmap(),
-        contentDescription = "Selected document preview",
-        contentScale = ContentScale.Crop,
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(180.dp)
-            .padding(start = 14.dp, top = 14.dp, end = 14.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .border(BorderStroke(1.dp, Color(0xFFF1E6DC)), RoundedCornerShape(14.dp))
-    )
+    val bitmap = selectedFile.preview ?: return
+    Column {
+        Image(bitmap = bitmap.asImageBitmap(), contentDescription = selectedFile.previewLabel,
+            contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().height(240.dp).padding(14.dp))
+        Text(selectedFile.previewLabel, modifier = Modifier.padding(horizontal = 16.dp), fontSize = 12.sp, color = MutedCharcoal)
+    }
 }
 
 // -------------------------------------------------------------------------------------------------
@@ -997,7 +839,7 @@ private fun UploadProgressView(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Encrypted & stored in your secure health vault",
+                    text = "Upload transfer is separate from OCR processing",
                     color = SoftOliveGreen,
                     fontSize = 11.5.sp
                 )
@@ -1005,244 +847,4 @@ private fun UploadProgressView(
         }
     }
 }
-
-// -------------------------------------------------------------------------------------------------
-// STEP 5: SUCCESS CONFIRMATION VIEW
-// -------------------------------------------------------------------------------------------------
-@Composable
-private fun Step5SuccessView(
-    document: MedicalDocument?,
-    onViewDocument: () -> Unit,
-    onUploadAnother: () -> Unit,
-    onBackToMyDocuments: () -> Unit
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        border = BorderStroke(1.dp, CardBorderColor),
-        colors = CardDefaults.cardColors(containerColor = CardBgWarm)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(26.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(64.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFFE7F2EC)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
-                    contentDescription = null,
-                    tint = SuccessGreen,
-                    modifier = Modifier.size(36.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = "Document uploaded successfully",
-                color = DarkForestGreen,
-                fontFamily = FontFamily.Serif,
-                fontWeight = FontWeight.Bold,
-                fontSize = 19.sp,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Text(
-                text = "Your medical document has been securely added to your VedaMrit health records.",
-                color = MutedCharcoal,
-                fontSize = 13.sp,
-                textAlign = TextAlign.Center,
-                lineHeight = 18.sp
-            )
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Uploaded Document Summary
-            if (document != null) {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, Color(0xFFF1E6DC)),
-                    colors = CardDefaults.cardColors(containerColor = PureWhite)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(42.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(
-                                    if (document.fileType == "PDF") Color(0xFFF1E6DC)
-                                    else Color(0xFFE7F2EC)
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = document.fileType,
-                                color = if (document.fileType == "PDF") Color(0xFF7A4E32) else Color(0xFF1F6B4F),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 12.sp
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(12.dp))
-
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = document.title,
-                                color = DarkForestGreen,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 14.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = "${document.formattedDate} · ${document.fileType} · ${document.formattedSize}",
-                                color = MutedCharcoal,
-                                fontSize = 11.5.sp
-                            )
-                        }
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(22.dp))
-
-            Button(
-                onClick = onViewDocument,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                shape = RoundedCornerShape(50),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = VedAmritCtaGreen,
-                    contentColor = PureWhite
-                )
-            ) {
-                Text("View Document", fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                OutlinedButton(
-                    onClick = onUploadAnother,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(46.dp),
-                    shape = RoundedCornerShape(50),
-                    border = BorderStroke(1.dp, Color(0xFFF1E6DC))
-                ) {
-                    Text("Upload Another", fontSize = 13.sp, color = DarkForestGreen)
-                }
-
-                OutlinedButton(
-                    onClick = onBackToMyDocuments,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(46.dp),
-                    shape = RoundedCornerShape(50),
-                    border = BorderStroke(1.dp, Color(0xFFF1E6DC))
-                ) {
-                    Text("Back to My Documents", fontSize = 13.sp, color = DarkForestGreen)
-                }
-            }
-        }
-    }
-}
-
-// -------------------------------------------------------------------------------------------------
-// UTILITY: PARSE URI INTO FILE DETAILS & VALIDATION
-// -------------------------------------------------------------------------------------------------
-private fun parseUriToFileDetails(context: Context, uri: Uri): SelectedFileDetails {
-    val contentResolver = context.contentResolver
-    var fileName = "Medical_Report_${System.currentTimeMillis()}"
-    var fileSize = 0L
-
-    contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-        val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-        val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
-        if (cursor.moveToFirst()) {
-            if (nameIndex != -1) fileName = cursor.getString(nameIndex) ?: fileName
-            if (sizeIndex != -1) fileSize = cursor.getLong(sizeIndex)
-        }
-    }
-
-    val mimeType = contentResolver.getType(uri).orEmpty().lowercase(Locale.ROOT)
-    val ext = fileName.substringAfterLast('.', "").lowercase(Locale.ROOT)
-
-    val isPdf = mimeType == "application/pdf" || ext == "pdf"
-    val isJpg = mimeType == "image/jpeg" || ext in listOf("jpg", "jpeg")
-    val isPng = mimeType == "image/png" || ext == "png"
-
-    val isUnsupported = !isPdf && !isJpg && !isPng
-    val maxBytes = 10L * 1024 * 1024
-    val isTooLarge = fileSize > maxBytes
-
-    val fileBytes = runCatching {
-        contentResolver.openInputStream(uri)?.use { it.readBytes() }
-    }.getOrNull()
-
-    if (fileSize == 0L && fileBytes != null) {
-        fileSize = fileBytes.size.toLong()
-    }
-
-    val fileType = when {
-        isPdf -> "PDF"
-        isPng -> "PNG"
-        else -> "JPG"
-    }
-
-    return SelectedFileDetails(
-        fileName = fileName,
-        fileType = fileType,
-        sizeBytes = fileSize,
-        formattedSize = MedicalDocumentStore.formatFileSize(fileSize),
-        bytes = fileBytes,
-        isTooLarge = fileSize > maxBytes,
-        isUnsupported = isUnsupported
-    )
-}
-
-private fun createCameraImageUri(context: Context): Uri {
-    val directory = File(context.cacheDir, "camera_documents").apply { mkdirs() }
-    val imageFile = File(directory, "Medical_Document_${System.currentTimeMillis()}.jpg")
-    return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", imageFile)
-}
-
-private fun parseCapturedPhotoToFileDetails(context: Context, uri: Uri): SelectedFileDetails {
-    val fileBytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: ByteArray(0)
-    val sizeBytes = fileBytes.size.toLong()
-    val fileName = "Medical_Document_${SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())}.jpg"
-    return SelectedFileDetails(
-        fileName = fileName,
-        fileType = "JPG",
-        sizeBytes = sizeBytes,
-        formattedSize = MedicalDocumentStore.formatFileSize(sizeBytes),
-        bytes = fileBytes,
-        isTooLarge = sizeBytes > 10L * 1024 * 1024,
-        isUnsupported = false
-    )
-}
-
-
-
-
 

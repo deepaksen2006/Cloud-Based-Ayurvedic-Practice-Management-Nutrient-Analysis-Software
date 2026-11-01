@@ -64,7 +64,7 @@ class Hospital(VerifiedRecord):
         constraints = [
             models.UniqueConstraint(fields=["source_namespace", "source_record_id"], condition=~models.Q(source_record_id=""), name="care_hospital_source_unique"),
             models.CheckConstraint(condition=models.Q(source_namespace="", source_record_id="") | (~models.Q(source_namespace="") & ~models.Q(source_record_id="")), name="care_hospital_source_pair"),
-            models.CheckConstraint(condition=models.Q(booking_enabled=False), name="care_booking_disabled"),
+            models.CheckConstraint(condition=models.Q(booking_enabled=False) | models.Q(verification_status="VERIFIED", is_active=True), name="care_booking_requires_verified"),
             models.CheckConstraint(condition=models.Q(import_review_status__in=["NOT_IMPORTED", "NEEDS_REVIEW", "REVIEWED"]), name="care_valid_import_review"),
             models.UniqueConstraint(Lower("name"), Lower("address"), Lower("city"), name="care_hospital_identity_ci"),
             models.CheckConstraint(condition=models.Q(verification_status__in=VerificationStatus.values), name="care_hospital_valid_status"),
@@ -97,12 +97,19 @@ class Hospital(VerifiedRecord):
         fields = kwargs.get("update_fields")
         if self.pk:
             previous = type(self).objects.filter(pk=self.pk).first()
+            changed_identity = previous and any(
+                (fields is None or name in fields) and getattr(previous, name) != getattr(self, name)
+                for name in self.critical_fields)
+            if self.booking_enabled and (not self.is_active or self.verification_status != "VERIFIED" or changed_identity):
+                self.booking_enabled = False
+                if fields is not None:
+                    kwargs["update_fields"] = set(kwargs.get("update_fields", fields)) | {"booking_enabled"}
             geographic_fields = ("name", "address", "city", "district", "state", "postal_code", "latitude", "longitude")
             if previous and previous.approved_location_id and any(
                 (fields is None or name in fields) and getattr(previous, name) != getattr(self, name) for name in geographic_fields):
                 self.location_status = "STALE"
                 if fields is not None:
-                    kwargs["update_fields"] = set(fields) | {"location_status"}
+                    kwargs["update_fields"] = set(kwargs.get("update_fields", fields)) | {"location_status"}
         super().save(*args, **kwargs)
 
     def __str__(self):

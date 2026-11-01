@@ -1,0 +1,20 @@
+{
+  "question": 2,
+  "expected_previously_verified_option": "B",
+  "current_canonical_candidates": [
+    "B"
+  ],
+  "transcript_present": true,
+  "transcript_characters": 9,
+  "devanagari_present": true,
+  "confirm_enabled": true,
+  "saved_count": 1,
+  "stored_prakriti": {
+    "1": "A"
+  },
+  "question_prompt_seen": false,
+  "visible_progress": [],
+  "errors": [],
+  "raw_transcript_exported": false,
+  "confirmation_tapped": false
+}

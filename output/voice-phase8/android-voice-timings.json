@@ -1,0 +1,90 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/auth/login/",
+    "status": 200,
+    "seconds": 0.5638,
+    "client": "android",
+    "request_id": ""
+  },
+  {
+    "method": "GET",
+    "path": "/api/voice/manifest/",
+    "status": 200,
+    "seconds": 0.1788,
+    "client": "android",
+    "request_id": "f5e28ab6-ddcd-426b-8247-8522d7edd624"
+  },
+  {
+    "method": "POST",
+    "path": "/api/voice/contexts/",
+    "status": 201,
+    "seconds": 0.0347,
+    "client": "android",
+    "request_id": "87111915-3990-43c1-8ce4-eda29cf0fdf5"
+  },
+  {
+    "method": "POST",
+    "path": "/api/voice/transcribe/",
+    "status": 200,
+    "seconds": 0.6288,
+    "client": "android",
+    "request_id": "58374bd9-a888-4abc-b642-a060a2d04b94"
+  },
+  {
+    "method": "POST",
+    "path": "/api/voice/interpret-answer/",
+    "status": 200,
+    "seconds": 0.0465,
+    "client": "android",
+    "request_id": "8baacb73-37e8-412c-b67e-9945bb657432"
+  },
+  {
+    "method": "POST",
+    "path": "/api/voice/contexts/",
+    "status": 201,
+    "seconds": 0.0379,
+    "client": "android",
+    "request_id": "490ca5d0-7350-46bc-9cbe-45e97c03eab5"
+  },
+  {
+    "method": "POST",
+    "path": "/api/voice/transcribe/",
+    "status": 200,
+    "seconds": 2.0943,
+    "client": "android",
+    "request_id": "e480c228-e24e-4b13-9027-ec9f4db04efa"
+  },
+  {
+    "method": "POST",
+    "path": "/api/voice/interpret-answer/",
+    "status": 200,
+    "seconds": 0.5605,
+    "client": "android",
+    "request_id": "8447e37b-5d57-4288-9bbe-80796cc74b6e"
+  },
+  {
+    "method": "GET",
+    "path": "/api/voice/manifest/",
+    "status": 200,
+    "seconds": 0.0272,
+    "client": "android",
+    "request_id": "176301f0-8cd8-4cef-8b7e-67a10b5a7031"
+  },
+  {
+    "method": "POST",
+    "path": "/api/voice/contexts/",
+    "status": 201,
+    "seconds": 0.0321,
+    "client": "android",
+    "request_id": "5a200a5c-1d24-42dd-b537-0260e0d54154"
+  },
+  {
+    "method": "POST",
+    "path": "/api/voice/synthesize/",
+    "status": 200,
+    "seconds": 0.6076,
+    "client": "android",
+    "request_id": "bfbe7258-3000-463f-a661-d6db12cdb345"
+  }
+]

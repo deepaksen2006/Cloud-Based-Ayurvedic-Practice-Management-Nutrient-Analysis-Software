@@ -1,0 +1,59 @@
+{
+  "sampled_api_tree_rss_mib": 2814.4,
+  "processes": [
+    {
+      "pid": 4180,
+      "rss_mib": 28.9
+    },
+    {
+      "pid": 5020,
+      "rss_mib": 3.7
+    },
+    {
+      "pid": 20052,
+      "rss_mib": 3.9
+    },
+    {
+      "pid": 30448,
+      "rss_mib": 3.8
+    },
+    {
+      "pid": 9780,
+      "rss_mib": 3.9
+    },
+    {
+      "pid": 17312,
+      "rss_mib": 7.4
+    },
+    {
+      "pid": 23812,
+      "rss_mib": 11.9
+    },
+    {
+      "pid": 24176,
+      "rss_mib": 7.5
+    },
+    {
+      "pid": 11136,
+      "rss_mib": 167.2
+    },
+    {
+      "pid": 8068,
+      "rss_mib": 7.4
+    },
+    {
+      "pid": 24136,
+      "rss_mib": 139.6
+    },
+    {
+      "pid": 17704,
+      "rss_mib": 7.2
+    },
+    {
+      "pid": 20144,
+      "rss_mib": 2422.0
+    }
+  ],
+  "peak_measurement": false,
+  "ollama_daemon_included": false
+}

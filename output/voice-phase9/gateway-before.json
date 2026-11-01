@@ -1,0 +1,5 @@
+{
+  "authenticated_gateway_before": 503,
+  "error_code": "voice_disabled",
+  "new_synthetic_account_only": true
+}

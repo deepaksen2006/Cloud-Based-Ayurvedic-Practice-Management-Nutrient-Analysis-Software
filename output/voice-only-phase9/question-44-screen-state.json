@@ -1,0 +1,16 @@
+{
+  "visible_packages": [
+    "com.coloros.assistantscreen"
+  ],
+  "node_count": 118,
+  "public_app_controls": [
+    "Scan",
+    "Search"
+  ],
+  "lock_status": [
+    "showing=false",
+    "inputRestricted=false"
+  ],
+  "device_connected": true,
+  "app_or_patient_data_changed": false
+}

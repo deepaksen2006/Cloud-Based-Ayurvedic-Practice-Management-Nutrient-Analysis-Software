@@ -1,0 +1,13 @@
+{
+  "utc_recorded": "2026-10-31T11:43:51.510866+00:00",
+  "plan_id": 5,
+  "assessment_id": 5,
+  "actual_oneplus_user_open_verification": true,
+  "patient_name_matched": true,
+  "plan_reference_matched": true,
+  "draft_warning_matched": true,
+  "meal_pages_review_requested": true,
+  "user_reply": "PDF opens correctly; patient, plan and draft label match",
+  "verification_source": "Explicit user response to PDF opening and details check",
+  "synthetic_or_mocked": false
+}

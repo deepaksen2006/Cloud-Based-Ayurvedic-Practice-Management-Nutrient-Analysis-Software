@@ -1,0 +1,12 @@
+{
+  "same_signing_certificate": true,
+  "main_apk_updated_without_data_clear": true,
+  "synthetic_session_restored": true,
+  "confirmed_progress": 5,
+  "next_question": 6,
+  "reviewed_hindi_loaded": true,
+  "existing_clinical_files_unchanged": 15,
+  "new_confirmations": 0,
+  "partial_answers_not_backfilled_or_changed": true,
+  "receipt_creation_waits_for_component_completion": true
+}

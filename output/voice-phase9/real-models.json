@@ -1,0 +1,35 @@
+{
+  "real_models": true,
+  "audio_source": "synthetic System.Speech/MMS fixtures, not physical microphone",
+  "audio_saved": false,
+  "checks": {
+    "en": {
+      "tts_http": 200,
+      "tts_wav_sample_rate": 22050,
+      "asr_http": 200,
+      "asr_profile": "whisper_en",
+      "transcription_seconds": 0.6511,
+      "interpretation_seconds": 0.0715,
+      "canonical_option": "B",
+      "requires_confirmation": true,
+      "fixture_transcript_exact": true,
+      "expected_candidate": true,
+      "question_playback_http": 200,
+      "question_wav_seconds": 15.634829931972789,
+      "question_synthesis_seconds": 0.7899
+    },
+    "hi": {
+      "tts_http": 200,
+      "tts_wav_sample_rate": 16000,
+      "asr_http": 200,
+      "asr_profile": "indicconformer_hi",
+      "transcription_seconds": 0.8223,
+      "interpretation_seconds": 0.8512,
+      "canonical_option": null,
+      "requires_confirmation": false,
+      "fixture_transcript_exact": false,
+      "expected_candidate": false,
+      "question_playback_http": 422
+    }
+  }
+}

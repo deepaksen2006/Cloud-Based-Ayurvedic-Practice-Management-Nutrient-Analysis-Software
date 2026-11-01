@@ -1,0 +1,13 @@
+{
+  "question": 31,
+  "transcript_present": true,
+  "transcript_characters": 16,
+  "contains_option_marker": true,
+  "contains_choice_one": true,
+  "contains_choice_two_or_three": false,
+  "matches_requested_choice_phrase": false,
+  "canonical_proposal_visible": false,
+  "record_button_visible": true,
+  "confirmation_tapped": false,
+  "raw_transcript_exported": false
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-31",
+  "source": "user physical OnePlus microphone; not synthetic audio",
+  "component": "prakriti",
+  "question_id": "2",
+  "input_locale": "hi",
+  "active_fixture_verified": true,
+  "transcript_present": true,
+  "transcript_characters": 9,
+  "devanagari_present": true,
+  "requested_phrase_exact_after_normalization": true,
+  "canonical_candidates": [
+    "B"
+  ],
+  "expected_canonical_option": "B",
+  "matching_hindi_option_label_displayed": true,
+  "confirm_enabled": true,
+  "saved_answer_count": 1,
+  "question_2_confirmed": false,
+  "existing_clinical_files_unchanged": true,
+  "gateway_status_tail": [
+    {
+      "time": "31/Oct/2026 10:20:20",
+      "operation": "interpret-answer",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 10:24:54",
+      "operation": "transcribe",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 10:24:54",
+      "operation": "interpret-answer",
+      "http": 200
+    }
+  ],
+  "errors": [],
+  "raw_audio_or_transcript_exported": false,
+  "human_translation_approval": "still pending"
+}

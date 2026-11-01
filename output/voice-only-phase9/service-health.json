@@ -1,0 +1,79 @@
+{
+  "existing_processes_reused": true,
+  "private_health_status": 200,
+  "private_capabilities_authenticated": 200,
+  "private_capabilities_unauthenticated": 401,
+  "gateway_authenticated": 200,
+  "private_profiles": [
+    {
+      "profile": "indicconformer_hi",
+      "model": "ai4bharat/indic-conformer-600m-multilingual",
+      "state": "ready"
+    },
+    {
+      "profile": "whisper_en",
+      "model": "base.en",
+      "state": "ready"
+    },
+    {
+      "profile": "whisper_hi",
+      "model": "medium",
+      "state": "disabled"
+    },
+    {
+      "profile": "mms_hi",
+      "model": "facebook/mms-tts-hin",
+      "state": "ready"
+    },
+    {
+      "profile": "system_speech_en",
+      "model": "Windows.System.Speech",
+      "state": "ready"
+    },
+    {
+      "profile": "ollama",
+      "model": "gemma3:4b",
+      "state": "disabled"
+    }
+  ],
+  "gateway": {
+    "request_id": "6d2b17a7-7af7-44c0-96d7-c5044b0d0b35",
+    "protocol": "synchronous-v1",
+    "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+    "question_locales": [
+      "en"
+    ],
+    "input_locales": [
+      "hi",
+      "en"
+    ],
+    "stores_audio": false,
+    "asr": {
+      "hi": {
+        "profile": "indicconformer_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "whisper_en",
+        "state": "ready"
+      }
+    },
+    "tts": {
+      "hi": {
+        "profile": "mms_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "system_speech_en",
+        "state": "ready"
+      }
+    },
+    "question_help": false
+  },
+  "new_test_account": true,
+  "new_account_had_no_assessments_or_plans": true,
+  "canonical_origin_unchanged": "http://172.16.106.25:8000",
+  "debug_connect_host": "10.61.21.174",
+  "private_api_exposed": false,
+  "adb_reverse": "not required for current LAN override; no reverse to inference port; loopback Django belongs to separate old test runtime"
+}

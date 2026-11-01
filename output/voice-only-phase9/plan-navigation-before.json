@@ -1,0 +1,20 @@
+{
+  "dedicated_patient_verified": true,
+  "visible_packages": [
+    "com.vedamrit"
+  ],
+  "public_controls": [
+    "Dashboard",
+    "Dashboard",
+    "Complete Dosha Result",
+    "Restore latest assessment",
+    "Switch to voice assessment",
+    "COMBINED ASSESSMENT RESULT",
+    "Ayurvedic Assessment / Evaluation",
+    "Your final assessment report combines Prakriti, Vikriti, and Agni without merging their scoring algorithms.",
+    "PRAKRITI RESULT",
+    "Vata",
+    "Pitta"
+  ],
+  "assessment_or_plan_created": false
+}

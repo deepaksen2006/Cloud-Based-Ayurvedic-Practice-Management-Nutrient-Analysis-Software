@@ -1,0 +1,87 @@
+{
+  "humanEnglish": {
+    "userReportedExactPhrase": true,
+    "transcriptionHttp": 200,
+    "interpretationHttp": 200,
+    "transcribeSeconds": [
+      0.5553,
+      0.5818
+    ]
+  },
+  "humanHindi": {
+    "expectedPhraseMatchInMemory": true,
+    "transcriptCharacters": 9,
+    "canonicalCandidate": "B",
+    "transcribeSeconds": 6.4363,
+    "interpretSeconds": 0.2754,
+    "confirmedBefore": 4,
+    "confirmedAfter": 5,
+    "autoAccepted": false
+  },
+  "partialDraftsAfterHuman": {
+    "prakriti": {
+      "1": "B",
+      "2": "C",
+      "3": "B",
+      "4": "B",
+      "5": "B"
+    }
+  },
+  "voiceToText": {
+    "question": 6,
+    "answers": 5
+  },
+  "retry": {
+    "candidateDiscarded": true,
+    "draftsBefore": 5,
+    "draftsAfter": 5
+  },
+  "manualFallback": {
+    "confirmedAfter": 6
+  },
+  "recordingCancellation": {
+    "appOpsWasRunning": true,
+    "releasedAfterBack": true,
+    "reportedDurationMilliseconds": 314
+  },
+  "otherAccountLiveUI": {
+    "authenticatedThroughNormalLogin": true,
+    "progress": 0,
+    "currentQuestion": 1,
+    "returnedToFirstAccountProgress": 6
+  },
+  "physicalRegression": {
+    "tests": 7,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 22.839
+  },
+  "restoration": {
+    "afterProcessRestartAndAccountRoundTrip": {
+      "confirmed": 6,
+      "question": 7
+    },
+    "onboardingRepeated": true
+  },
+  "finalMicrophoneActive": false,
+  "finalDrafts": {
+    "testPatient": {
+      "prakriti": {
+        "1": "B",
+        "2": "C",
+        "3": "B",
+        "4": "B",
+        "5": "B",
+        "6": "B"
+      }
+    },
+    "otherTestPatient": {}
+  },
+  "operatingState": {
+    "services": "running on localhost",
+    "adbReverse": "tcp:8000 only",
+    "mainApp": "com.vedamrit",
+    "currentQuestion": 7,
+    "confirmed": 6
+  }
+}

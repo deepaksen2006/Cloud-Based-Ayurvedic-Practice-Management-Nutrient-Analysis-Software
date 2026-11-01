@@ -1,0 +1,90 @@
+{
+  "record_button_visible": true,
+  "stop_button_visible": false,
+  "transcript_heading_visible": false,
+  "candidate_visible": false,
+  "recognized_static_errors": [],
+  "recent_gateway_statuses": [
+    {
+      "time": "31/Oct/2026 13:24:49",
+      "endpoint": "/api/voice/interpret-answer/",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 13:25:29",
+      "endpoint": "/api/voice/contexts/",
+      "http": 201
+    },
+    {
+      "time": "31/Oct/2026 13:25:29",
+      "endpoint": "/api/voice/synthesize/",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 14:03:41",
+      "endpoint": "/api/voice/contexts/",
+      "http": 201
+    },
+    {
+      "time": "31/Oct/2026 14:03:41",
+      "endpoint": "/api/voice/synthesize/",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 14:04:06",
+      "endpoint": "/api/voice/contexts/",
+      "http": 201
+    },
+    {
+      "time": "31/Oct/2026 14:04:07",
+      "endpoint": "/api/voice/transcribe/",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 14:04:07",
+      "endpoint": "/api/voice/interpret-answer/",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 09:48:24",
+      "endpoint": "/api/voice/contexts/",
+      "http": 201
+    },
+    {
+      "time": "31/Oct/2026 09:48:24",
+      "endpoint": "/api/voice/synthesize/",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 09:48:53",
+      "endpoint": "/api/voice/contexts/",
+      "http": 201
+    },
+    {
+      "time": "31/Oct/2026 09:48:54",
+      "endpoint": "/api/voice/transcribe/",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 09:48:54",
+      "endpoint": "/api/voice/interpret-answer/",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 09:54:45",
+      "endpoint": "/api/voice/contexts/",
+      "http": 201
+    },
+    {
+      "time": "31/Oct/2026 09:54:46",
+      "endpoint": "/api/voice/transcribe/",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 09:54:47",
+      "endpoint": "/api/voice/interpret-answer/",
+      "http": 200
+    }
+  ],
+  "confirmation_tapped": false
+}

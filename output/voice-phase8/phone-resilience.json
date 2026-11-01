@@ -1,0 +1,7 @@
+{
+  "physical_network_failure_visible_without_lost_answers": true,
+  "retry_clears_failure_without_committing": true,
+  "network_recovery_real_gateway_tts_200": true,
+  "playback_cancelled_via_retry": true,
+  "recording_navigation_cancel_no_upload_or_answer_change": true
+}

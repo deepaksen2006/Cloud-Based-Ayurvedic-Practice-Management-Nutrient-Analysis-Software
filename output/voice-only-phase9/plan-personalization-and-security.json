@@ -1,0 +1,52 @@
+{
+  "plan_id": 5,
+  "assessment_id": 5,
+  "assessment_version": "4c69ed8d2e6673cfb32bf1dcb9c41d66d22edefde766429bfde6ab87fa9acebf",
+  "profile_version": "79824c529b5f18f474c6d6bb9f7a4964c79326e167c304bf14031190ee5f9178",
+  "current_persisted_native_assessment_used": true,
+  "profile_snapshot_version_bound": true,
+  "days": 7,
+  "meals": 28,
+  "food_portion_entries": 45,
+  "all_meals_have_actual_foods_and_positive_portions": true,
+  "all_foods_have_real_ids_and_nutrition": true,
+  "food_entries_with_ranking_reasons": 42,
+  "food_entries_without_ranking_reasons": 3,
+  "no_placeholder_meal_names": true,
+  "lifestyle_recommendations": 3,
+  "lifestyle_categories": [
+    "daily_routine",
+    "meal_timing",
+    "activity"
+  ],
+  "lifestyle_assessment_context_tokens": {
+    "Pitta": false,
+    "Vata": false,
+    "Kapha": true,
+    "Mandagni": true,
+    "general wellness": true
+  },
+  "personalized_daily_target": {
+    "fat_g": 72.9,
+    "carbs_g": 284.2,
+    "fiber_g": 30.0,
+    "calories": 2186.2,
+    "protein_g": 98.4,
+    "calculation_basis": "Mifflin-St Jeor BMR (1990) with TDEE activity factor 1.375 and goal adjustment"
+  },
+  "doctor_status": "PENDING",
+  "validation_status": "REVIEW_REQUIRED",
+  "validation_warnings_preserved": [
+    "REVIEW REQUIRED: significant dietary restrictions is unknown; record an explicit none or not applicable when confirmed."
+  ],
+  "draft_label": "AI-Generated Draft \u2014 Not Doctor Reviewed",
+  "draft_pdf_available": true,
+  "other_patient_plan_http": 404,
+  "other_patient_pdf_with_preview_header_http": 404,
+  "missing_preview_header_http": 403,
+  "unapproved_final_report_http": 409,
+  "generation_status_restoration_http": 200,
+  "generation_mocked": false,
+  "profile_or_assessment_records_modified_by_verification": false,
+  "ranking_reason_limitation": "3 of 45 valid food entries omit ranking reasons; this optional metadata is not treated as placeholder food or fabricated."
+}

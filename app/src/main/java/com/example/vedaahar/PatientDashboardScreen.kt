@@ -129,8 +129,6 @@ import com.example.vedaahar.ui.theme.VedamritYellowCta
 import com.example.vedaahar.ui.theme.VedamritYellowSubtext
 import com.example.vedaahar.ui.theme.VedamritYellowText
 
-private const val DashboardPrefsName = "vedaahaar_onboarding"
-private const val DashboardPatientFullNameKey = "patient_full_name"
 
 private fun patientDisplayName(fullName: String): String {
     val clean = fullName.trim().split(Regex("\\s+")).firstOrNull { it.isNotBlank() }
@@ -196,17 +194,22 @@ fun PatientDashboardScreen(
     onUploadDocumentClick: () -> Unit = {},
     onViewAllDocumentsClick: () -> Unit = {},
     onViewDocumentClick: (com.example.vedaahar.document.MedicalDocument) -> Unit = {},
-    onLogout: () -> Unit = {}
+    onLogout: () -> Unit = {},
+    onCareSignIn: () -> Unit = onLogout
 ) {
+    if (selectedTab == "Consult") {
+        CommunityCareScreen(modifier = modifier,onBack = { onTabSelected("Home") },onSignIn = onCareSignIn)
+        return
+    }
     var showNotificationDialog by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
     val currentDoshaResult = DoshaResultStore.current(context)
-    val patientFullName = remember {
-        context.getSharedPreferences(DashboardPrefsName, Context.MODE_PRIVATE)
-            .getString(DashboardPatientFullNameKey, null)
-            ?.trim()
-            .orEmpty()
+    val patientOwner = com.example.vedaahar.network.PatientSession.currentKey(context)
+    val patientFullName = remember(context, patientOwner) {
+        patientOwner?.let { owner -> runCatching {
+            com.example.vedaahar.onboarding.PatientOnboardingStore(context).read(owner).patientFullName.trim()
+        }.getOrDefault("") }.orEmpty()
     }
     val greetingName = remember(patientFullName) { patientDisplayName(patientFullName) }
 
@@ -270,7 +273,6 @@ fun PatientDashboardScreen(
                         onHealthReminderClick = onHealthReminderClick,
                         onIngredientBookClick = onIngredientBookClick
                     )
-                    "Consult" -> ConsultTabContent(onCommunityCareClick = onCommunityCareClick)
                     "Shopping" -> ShoppingTabContent(onOpenFullStoreClick = onShoppingClick)
                     "Profile" -> ProfileTabContent(
                         patientFullName = if (patientFullName.isNotBlank()) patientFullName else "Deepak Sharma",
@@ -1067,53 +1069,6 @@ private fun WellnessToolCard(
 // ==========================================
 // PRESERVED CONSULT TAB CONTENT
 // ==========================================
-
-@Composable
-private fun ConsultTabContent(onCommunityCareClick: () -> Unit) {
-    Text(
-        text = "Consult & Care",
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Bold,
-        fontSize = 28.sp,
-        color = VedamritDarkGreen
-    )
-    Text(
-        text = "Connect with certified Ayurvedic Vaidyas and healthcare centers.",
-        fontSize = 14.sp,
-        color = Color(0xFF7A4E32)
-    )
-    Spacer(modifier = Modifier.height(4.dp))
-
-    // Community Care Card
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onCommunityCareClick),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = VedamritMintCard),
-        border = BorderStroke(1.dp, Color(0xFFE7F2EC))
-    ) {
-        Column(modifier = Modifier.padding(18.dp)) {
-            Text(
-                "Community Care Locator",
-                fontFamily = FontFamily.Serif,
-                fontWeight = FontWeight.Bold,
-                fontSize = 19.sp,
-                color = VedamritDarkGreen
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                "Find verified Ayurvedic clinics, botanical hospitals, and community centers nearby.",
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                color = Color(0xFF1F6B4F)
-            )
-        }
-    }
-
-    Spacer(modifier = Modifier.height(8.dp))
-    OutlinedButton(onClick = onCommunityCareClick) { Text("Browse verified Ayurvedic doctors") }
-}
 
 // ==========================================
 // PRESERVED PROFILE TAB CONTENT

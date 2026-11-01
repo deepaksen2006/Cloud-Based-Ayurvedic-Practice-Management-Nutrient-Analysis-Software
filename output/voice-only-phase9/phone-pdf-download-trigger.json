@@ -1,0 +1,9 @@
+{
+  "plan_id": 5,
+  "trigger": "Android Download Your Diet Report",
+  "tap_count": 1,
+  "dedicated_patient_verified": true,
+  "new_public_file_requested": true,
+  "existing_files_overwritten": false,
+  "tap_status": "tapped_once"
+}

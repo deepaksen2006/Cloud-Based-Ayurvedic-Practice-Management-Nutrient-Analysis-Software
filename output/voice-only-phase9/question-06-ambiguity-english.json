@@ -1,0 +1,23 @@
+{
+  "question": 6,
+  "control": "physical English ambiguity via existing Whisper",
+  "complete_english_audio_user_attested": true,
+  "transcript_present": true,
+  "transcript_characters": 20,
+  "transcript_features": {
+    "one_present": true,
+    "two_present": false,
+    "or_present": false
+  },
+  "canonical_candidates": [
+    "A"
+  ],
+  "confirm_control_observed": true,
+  "confirm_enabled": true,
+  "messages": [],
+  "ambiguity_rejected": false,
+  "saved_answer_count": 5,
+  "prior_choices_unchanged": true,
+  "agent_confirmations": 0,
+  "raw_transcript_exported": false
+}

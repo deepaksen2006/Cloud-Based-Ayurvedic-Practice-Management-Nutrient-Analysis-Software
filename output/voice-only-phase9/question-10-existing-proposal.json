@@ -1,0 +1,14 @@
+{
+  "question": 10,
+  "transcript_present": true,
+  "transcript_characters": 11,
+  "canonical_candidates": [
+    "A"
+  ],
+  "display_locale": "en",
+  "confirm_enabled": true,
+  "candidate_english_reference": "You learn quickly but forget easily.",
+  "native_saved_count": 9,
+  "confirmation_tapped": false,
+  "raw_transcript_exported": false
+}

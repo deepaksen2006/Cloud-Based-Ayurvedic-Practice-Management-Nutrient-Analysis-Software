@@ -143,7 +143,7 @@ fun StoredPatientProfile.toDto(): PatientProfileDto {
     return PatientProfileDto(
         name = fullName.trim(),
         age = age.trim().toIntOrNull(),
-        gender = gender.trim().lowercase(),
+        gender = normalizePatientGender(gender),
         heightCm = heightCm.trim(),
         weightKg = weightKg.trim(),
         dietaryPreference = dietaryPreference.trim().lowercase(),
@@ -166,7 +166,7 @@ fun PatientProfileDto.toStoredProfile(): StoredPatientProfile {
         profileVersion = profileVersion,
         fullName = name.orEmpty(),
         age = age?.toString().orEmpty(),
-        gender = gender.toDisplayGender(),
+        gender = displayPatientGender(gender),
         heightCm = heightCm.orEmpty(),
         weightKg = weightKg.orEmpty(),
         dietaryPreference = dietaryPreference.orEmpty(),
@@ -195,15 +195,6 @@ private fun StoredPatientProfile.withEmptyLists(): StoredPatientProfile {
         medicationRestrictions = medicationRestrictions.orEmpty(),
         doctorRestrictions = doctorRestrictions.orEmpty()
     )
-}
-
-private fun String?.toDisplayGender(): String {
-    return when (this?.trim()?.lowercase()) {
-        "male" -> "Male"
-        "female" -> "Female"
-        "other" -> "Other"
-        else -> this.orEmpty()
-    }
 }
 
 private fun <T> Response<T>.errorType(): AgenticApiErrorType {

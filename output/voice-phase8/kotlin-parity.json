@@ -1,0 +1,147 @@
+{
+  "questions": 53,
+  "recognition": "mocked",
+  "explicit_confirmations": 53,
+  "answers": {
+    "prakriti:1": "B",
+    "prakriti:2": "B",
+    "prakriti:3": "B",
+    "prakriti:4": "B",
+    "prakriti:5": "B",
+    "prakriti:6": "B",
+    "prakriti:7": "B",
+    "prakriti:8": "B",
+    "prakriti:9": "B",
+    "prakriti:10": "B",
+    "prakriti:11": "B",
+    "prakriti:12": "B",
+    "prakriti:13": "B",
+    "prakriti:14": "B",
+    "prakriti:15": "B",
+    "prakriti:16": "B",
+    "prakriti:17": "B",
+    "prakriti:18": "B",
+    "prakriti:19": "B",
+    "prakriti:20": "B",
+    "prakriti:21": "B",
+    "vikriti:V1": "not_at_all",
+    "vikriti:V2": "not_at_all",
+    "vikriti:V3": "not_at_all",
+    "vikriti:V4": "not_at_all",
+    "vikriti:V5": "not_at_all",
+    "vikriti:V6": "not_at_all",
+    "vikriti:V7": "not_at_all",
+    "vikriti:P1": "not_at_all",
+    "vikriti:P2": "not_at_all",
+    "vikriti:P3": "not_at_all",
+    "vikriti:P4": "not_at_all",
+    "vikriti:P5": "not_at_all",
+    "vikriti:P6": "not_at_all",
+    "vikriti:P7": "not_at_all",
+    "vikriti:K1": "not_at_all",
+    "vikriti:K2": "not_at_all",
+    "vikriti:K3": "not_at_all",
+    "vikriti:K4": "not_at_all",
+    "vikriti:K5": "not_at_all",
+    "vikriti:K6": "not_at_all",
+    "vikriti:K7": "not_at_all",
+    "agni:1": "samagni",
+    "agni:2": "samagni",
+    "agni:3": "samagni",
+    "agni:4": "samagni",
+    "agni:5": "samagni",
+    "agni:6": "samagni",
+    "agni:7": "samagni",
+    "agni:8": "samagni",
+    "agni:9": "samagni",
+    "agni:10": "samagni",
+    "agni:11": "samagni"
+  },
+  "canonical": {
+    "prakriti": {
+      "scores": {
+        "Vata": 0,
+        "Pitta": 21,
+        "Kapha": 0
+      },
+      "percentages": {
+        "Vata": 0.0,
+        "Pitta": 100.0,
+        "Kapha": 0.0
+      },
+      "primaryDosha": "Pitta",
+      "prakritiType": "Pitta",
+      "borderline": false,
+      "questionsAnswered": 21
+    },
+    "vikriti": {
+      "answers": {
+        "V1": "not_at_all",
+        "V2": "not_at_all",
+        "V3": "not_at_all",
+        "V4": "not_at_all",
+        "V5": "not_at_all",
+        "V6": "not_at_all",
+        "V7": "not_at_all",
+        "P1": "not_at_all",
+        "P2": "not_at_all",
+        "P3": "not_at_all",
+        "P4": "not_at_all",
+        "P5": "not_at_all",
+        "P6": "not_at_all",
+        "P7": "not_at_all",
+        "K1": "not_at_all",
+        "K2": "not_at_all",
+        "K3": "not_at_all",
+        "K4": "not_at_all",
+        "K5": "not_at_all",
+        "K6": "not_at_all",
+        "K7": "not_at_all"
+      },
+      "scores": {
+        "Vata": 7,
+        "Pitta": 7,
+        "Kapha": 7
+      },
+      "severities": {
+        "Vata": "Low",
+        "Pitta": "Low",
+        "Kapha": "Low"
+      },
+      "percentages": {
+        "Vata": 0.0,
+        "Pitta": 0.0,
+        "Kapha": 0.0
+      },
+      "dominantDosha": "Kapha",
+      "completedAtMillis": 0,
+      "prakritiType": "Pitta"
+    },
+    "agni": {
+      "answers": {
+        "1": "samagni",
+        "2": "samagni",
+        "3": "samagni",
+        "4": "samagni",
+        "5": "samagni",
+        "6": "samagni",
+        "7": "samagni",
+        "8": "samagni",
+        "9": "samagni",
+        "10": "samagni",
+        "11": "samagni"
+      },
+      "scores": {
+        "Mandagni": 0,
+        "Vishamagni": 0,
+        "Samagni": 11,
+        "Tikshnagni": 0
+      },
+      "dominantAgni": "Samagni",
+      "mixedAgniTypes": [],
+      "isMixed": false,
+      "completedAtMillis": 0
+    }
+  },
+  "parity": true
+}

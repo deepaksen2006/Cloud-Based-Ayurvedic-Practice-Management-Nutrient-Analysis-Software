@@ -1,0 +1,4547 @@
+{
+  "id": 1,
+  "assessment_id": 1,
+  "assessment_version": "31e3b7e9dbc4838211219e27ff7fba71a572fd7dea1737b9e76a380d8df922bc",
+  "agent_run_id": 1,
+  "profile_version": "5c83458d32a0433d94a88696b8daafa7f14ad9b8eaea6007c2dfe58dbabc1311",
+  "generation_id": "e67d0702-57dc-4f93-870e-bcbb3ab17444",
+  "draft_view_allowed": true,
+  "draft_label": "AI-Generated Draft \u2014 Not Doctor Reviewed",
+  "draft_pdf_available": true,
+  "draft_pdf_block_reasons": [],
+  "inputs_current": true,
+  "lineage_id": "7a45aab4-5733-4577-8948-618b015a5cd9",
+  "parent_plan_id": null,
+  "version": 1,
+  "assessment_summary": {
+    "source": "persisted_db",
+    "prakriti": {
+      "scores": {
+        "Vata": 0,
+        "Kapha": 0,
+        "Pitta": 21
+      },
+      "borderline": false,
+      "percentages": {
+        "Vata": 0.0,
+        "Kapha": 0.0,
+        "Pitta": 100.0
+      },
+      "prakritiType": "Pitta",
+      "primaryDosha": "Pitta",
+      "questionsAnswered": 21
+    },
+    "vikriti": {
+      "scores": {
+        "Vata": 7,
+        "Kapha": 7,
+        "Pitta": 7
+      },
+      "answers": {
+        "K1": "not_at_all",
+        "K2": "not_at_all",
+        "K3": "not_at_all",
+        "K4": "not_at_all",
+        "K5": "not_at_all",
+        "K6": "not_at_all",
+        "K7": "not_at_all",
+        "P1": "not_at_all",
+        "P2": "not_at_all",
+        "P3": "not_at_all",
+        "P4": "not_at_all",
+        "P5": "not_at_all",
+        "P6": "not_at_all",
+        "P7": "not_at_all",
+        "V1": "not_at_all",
+        "V2": "not_at_all",
+        "V3": "not_at_all",
+        "V4": "not_at_all",
+        "V5": "not_at_all",
+        "V6": "not_at_all",
+        "V7": "not_at_all"
+      },
+      "severities": {
+        "Vata": "Low",
+        "Kapha": "Low",
+        "Pitta": "Low"
+      },
+      "percentages": {
+        "Vata": 0.0,
+        "Kapha": 0.0,
+        "Pitta": 0.0
+      },
+      "prakritiType": "Pitta",
+      "dominantDosha": "Kapha",
+      "completedAtMillis": 0
+    },
+    "agni": {
+      "scores": {
+        "Samagni": 11,
+        "Mandagni": 0,
+        "Tikshnagni": 0,
+        "Vishamagni": 0
+      },
+      "answers": {
+        "1": "samagni",
+        "2": "samagni",
+        "3": "samagni",
+        "4": "samagni",
+        "5": "samagni",
+        "6": "samagni",
+        "7": "samagni",
+        "8": "samagni",
+        "9": "samagni",
+        "10": "samagni",
+        "11": "samagni"
+      },
+      "isMixed": false,
+      "dominantAgni": "Samagni",
+      "mixedAgniTypes": [],
+      "completedAtMillis": 0
+    },
+    "assessment_id": 1,
+    "assessment_version": "31e3b7e9dbc4838211219e27ff7fba71a572fd7dea1737b9e76a380d8df922bc"
+  },
+  "diet_plan": {
+    "duration_days": 7,
+    "daily_target": {
+      "calories": 2081.9,
+      "protein_g": 93.7,
+      "carbs_g": 270.6,
+      "fat_g": 69.4,
+      "fiber_g": 30.0,
+      "calculation_basis": "Mifflin-St Jeor BMR (1990) with TDEE activity factor 1.375 and goal adjustment"
+    },
+    "days": [
+      {
+        "day": 1,
+        "meals": [
+          {
+            "meal": "Breakfast",
+            "target_calories": 520.5,
+            "foods": [
+              {
+                "food_id": "B001",
+                "food_name": "Upma",
+                "portion_g": 150,
+                "serving": {
+                  "default_g": 200.0,
+                  "min_g": 150.0,
+                  "max_g": 250.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 250.0,
+                "ingredients": [
+                  "semolina",
+                  "urad_dal",
+                  "peanuts",
+                  "ginger",
+                  "green_chilies",
+                  "curry_leaves",
+                  "oil"
+                ],
+                "allergens": [
+                  "peanuts"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 270.0,
+                  "protein_g": 9.0,
+                  "carbs_g": 37.5,
+                  "fat_g": 10.5,
+                  "fiber_g": 3.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "B002",
+                "food_name": "Idli",
+                "portion_g": 170,
+                "serving": {
+                  "default_g": 200.0,
+                  "min_g": 150.0,
+                  "max_g": 250.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 250.0,
+                "ingredients": [
+                  "rice",
+                  "urad_dal",
+                  "salt",
+                  "water"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 248.2,
+                  "protein_g": 7.6,
+                  "carbs_g": 47.6,
+                  "fat_g": 1.7,
+                  "fiber_g": 3.4
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 518.2,
+            "meal_total": {
+              "calories": 518.2,
+              "protein_g": 16.6,
+              "carbs_g": 85.1,
+              "fat_g": 12.2,
+              "fiber_g": 6.4
+            }
+          },
+          {
+            "meal": "Lunch",
+            "target_calories": 728.7,
+            "foods": [
+              {
+                "food_id": "L001",
+                "food_name": "Rice with Dal Tadka",
+                "portion_g": 280,
+                "serving": {
+                  "default_g": 350.0,
+                  "min_g": 250.0,
+                  "max_g": 400.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 400.0,
+                "ingredients": [
+                  "basmati_rice",
+                  "moong_dal",
+                  "cumin",
+                  "turmeric",
+                  "ginger",
+                  "oil",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 364.0,
+                  "protein_g": 14.0,
+                  "carbs_g": 72.8,
+                  "fat_g": 4.2,
+                  "fiber_g": 5.6
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "L002",
+                "food_name": "Khichdi with Ghee",
+                "portion_g": 250,
+                "serving": {
+                  "default_g": 300.0,
+                  "min_g": 250.0,
+                  "max_g": 350.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 350.0,
+                "ingredients": [
+                  "basmati_rice",
+                  "moong_dal",
+                  "ghee",
+                  "cumin",
+                  "turmeric",
+                  "ginger",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 362.5,
+                  "protein_g": 12.5,
+                  "carbs_g": 67.5,
+                  "fat_g": 6.2,
+                  "fiber_g": 5.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 726.5,
+            "meal_total": {
+              "calories": 726.5,
+              "protein_g": 26.5,
+              "carbs_g": 140.3,
+              "fat_g": 10.4,
+              "fiber_g": 10.6
+            }
+          },
+          {
+            "meal": "Snack",
+            "target_calories": 208.2,
+            "foods": [
+              {
+                "food_id": "S005",
+                "food_name": "Mung Bean Soup",
+                "portion_g": 210,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 200.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 200.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "moong_dal",
+                  "water",
+                  "ginger",
+                  "cumin",
+                  "turmeric",
+                  "oil",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 210.0,
+                  "protein_g": 10.5,
+                  "carbs_g": 33.6,
+                  "fat_g": 2.1,
+                  "fiber_g": 5.2
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 210.0,
+            "meal_total": {
+              "calories": 210.0,
+              "protein_g": 10.5,
+              "carbs_g": 33.6,
+              "fat_g": 2.1,
+              "fiber_g": 5.2
+            }
+          },
+          {
+            "meal": "Dinner",
+            "target_calories": 624.6,
+            "foods": [
+              {
+                "food_id": "L004",
+                "food_name": "Palak Paneer",
+                "portion_g": 300,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 200.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 200.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "spinach",
+                  "paneer",
+                  "onion",
+                  "tomato",
+                  "ginger",
+                  "garlic",
+                  "cream",
+                  "ghee"
+                ],
+                "allergens": [
+                  "milk",
+                  "gluten"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 600.0,
+                  "protein_g": 45.0,
+                  "carbs_g": 18.0,
+                  "fat_g": 36.0,
+                  "fiber_g": 6.0
+                },
+                "ranking_score": 0,
+                "ranking_reasons": []
+              }
+            ],
+            "actual_calories": 600.0,
+            "meal_total": {
+              "calories": 600.0,
+              "protein_g": 45.0,
+              "carbs_g": 18.0,
+              "fat_g": 36.0,
+              "fiber_g": 6.0
+            }
+          }
+        ],
+        "daily_total": {
+          "calories": 2054.7,
+          "protein_g": 98.6,
+          "carbs_g": 277.0,
+          "fat_g": 60.7,
+          "fiber_g": 28.2
+        }
+      },
+      {
+        "day": 2,
+        "meals": [
+          {
+            "meal": "Breakfast",
+            "target_calories": 520.5,
+            "foods": [
+              {
+                "food_id": "B004",
+                "food_name": "Poha",
+                "portion_g": 170,
+                "serving": {
+                  "default_g": 200.0,
+                  "min_g": 150.0,
+                  "max_g": 250.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 250.0,
+                "ingredients": [
+                  "flattened_rice",
+                  "potato",
+                  "peas",
+                  "onion",
+                  "green_chilies",
+                  "turmeric",
+                  "oil"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 238.0,
+                  "protein_g": 5.1,
+                  "carbs_g": 47.6,
+                  "fat_g": 3.4,
+                  "fiber_g": 2.5
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "B005",
+                "food_name": "Besan Chilla",
+                "portion_g": 150,
+                "serving": {
+                  "default_g": 180.0,
+                  "min_g": 150.0,
+                  "max_g": 220.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 220.0,
+                "ingredients": [
+                  "chickpea_flour",
+                  "onion",
+                  "green_chilies",
+                  "salt",
+                  "water",
+                  "oil"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 285.0,
+                  "protein_g": 12.0,
+                  "carbs_g": 27.0,
+                  "fat_g": 13.5,
+                  "fiber_g": 3.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 523.0,
+            "meal_total": {
+              "calories": 523.0,
+              "protein_g": 17.1,
+              "carbs_g": 74.6,
+              "fat_g": 16.9,
+              "fiber_g": 5.5
+            }
+          },
+          {
+            "meal": "Lunch",
+            "target_calories": 728.7,
+            "foods": [
+              {
+                "food_id": "L005",
+                "food_name": "Vegetable Sambar",
+                "portion_g": 395,
+                "serving": {
+                  "default_g": 350.0,
+                  "min_g": 250.0,
+                  "max_g": 400.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 400.0,
+                "ingredients": [
+                  "lentils",
+                  "okra",
+                  "carrot",
+                  "drumstick",
+                  "turmeric",
+                  "chili",
+                  "cumin",
+                  "oil",
+                  "tamarind",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 355.5,
+                  "protein_g": 19.8,
+                  "carbs_g": 59.2,
+                  "fat_g": 5.9,
+                  "fiber_g": 11.9
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "L007",
+                "food_name": "Toor Dal with Rice",
+                "portion_g": 265,
+                "serving": {
+                  "default_g": 350.0,
+                  "min_g": 250.0,
+                  "max_g": 400.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 400.0,
+                "ingredients": [
+                  "toor_dal",
+                  "basmati_rice",
+                  "cumin",
+                  "turmeric",
+                  "asafetida",
+                  "oil",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 371.0,
+                  "protein_g": 15.9,
+                  "carbs_g": 68.9,
+                  "fat_g": 2.6,
+                  "fiber_g": 6.6
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 726.5,
+            "meal_total": {
+              "calories": 726.5,
+              "protein_g": 35.7,
+              "carbs_g": 128.1,
+              "fat_g": 8.5,
+              "fiber_g": 18.5
+            }
+          },
+          {
+            "meal": "Snack",
+            "target_calories": 208.2,
+            "foods": [
+              {
+                "food_id": "S008",
+                "food_name": "Fresh Fruit Salad",
+                "portion_g": 250,
+                "serving": {
+                  "default_g": 200.0,
+                  "min_g": 150.0,
+                  "max_g": 250.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 250.0,
+                "ingredients": [
+                  "apple",
+                  "banana",
+                  "pomegranate",
+                  "lime",
+                  "honey"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 200.0,
+                  "protein_g": 2.5,
+                  "carbs_g": 50.0,
+                  "fat_g": 1.2,
+                  "fiber_g": 5.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 200.0,
+            "meal_total": {
+              "calories": 200.0,
+              "protein_g": 2.5,
+              "carbs_g": 50.0,
+              "fat_g": 1.2,
+              "fiber_g": 5.0
+            }
+          },
+          {
+            "meal": "Dinner",
+            "target_calories": 624.6,
+            "foods": [
+              {
+                "food_id": "L005",
+                "food_name": "Vegetable Sambar",
+                "portion_g": 305,
+                "serving": {
+                  "default_g": 350.0,
+                  "min_g": 250.0,
+                  "max_g": 400.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 400.0,
+                "ingredients": [
+                  "lentils",
+                  "okra",
+                  "carrot",
+                  "drumstick",
+                  "turmeric",
+                  "chili",
+                  "cumin",
+                  "oil",
+                  "tamarind",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 274.5,
+                  "protein_g": 15.2,
+                  "carbs_g": 45.8,
+                  "fat_g": 4.6,
+                  "fiber_g": 9.1
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "L007",
+                "food_name": "Toor Dal with Rice",
+                "portion_g": 250,
+                "serving": {
+                  "default_g": 350.0,
+                  "min_g": 250.0,
+                  "max_g": 400.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 400.0,
+                "ingredients": [
+                  "toor_dal",
+                  "basmati_rice",
+                  "cumin",
+                  "turmeric",
+                  "asafetida",
+                  "oil",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 350.0,
+                  "protein_g": 15.0,
+                  "carbs_g": 65.0,
+                  "fat_g": 2.5,
+                  "fiber_g": 6.2
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 624.5,
+            "meal_total": {
+              "calories": 624.5,
+              "protein_g": 30.2,
+              "carbs_g": 110.8,
+              "fat_g": 7.1,
+              "fiber_g": 15.3
+            }
+          }
+        ],
+        "daily_total": {
+          "calories": 2074.0,
+          "protein_g": 85.5,
+          "carbs_g": 363.5,
+          "fat_g": 33.7,
+          "fiber_g": 44.3
+        }
+      },
+      {
+        "day": 3,
+        "meals": [
+          {
+            "meal": "Breakfast",
+            "target_calories": 520.5,
+            "foods": [
+              {
+                "food_id": "B008",
+                "food_name": "Bajra Porridge",
+                "portion_g": 140,
+                "serving": {
+                  "default_g": 150.0,
+                  "min_g": 100.0,
+                  "max_g": 200.0
+                },
+                "min_serving_g": 100.0,
+                "max_serving_g": 200.0,
+                "ingredients": [
+                  "bajra",
+                  "water",
+                  "salt",
+                  "ginger"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 518.0,
+                  "protein_g": 16.8,
+                  "carbs_g": 93.8,
+                  "fat_g": 7.0,
+                  "fiber_g": 14.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 518.0,
+            "meal_total": {
+              "calories": 518.0,
+              "protein_g": 16.8,
+              "carbs_g": 93.8,
+              "fat_g": 7.0,
+              "fiber_g": 14.0
+            }
+          },
+          {
+            "meal": "Lunch",
+            "target_calories": 728.7,
+            "foods": [
+              {
+                "food_id": "L010",
+                "food_name": "Vegetable Pulao",
+                "portion_g": 250,
+                "serving": {
+                  "default_g": 300.0,
+                  "min_g": 250.0,
+                  "max_g": 350.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 350.0,
+                "ingredients": [
+                  "basmati_rice",
+                  "carrot",
+                  "green_peas",
+                  "cauliflower",
+                  "onion",
+                  "ghee",
+                  "cumin",
+                  "bay_leaf"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 387.5,
+                  "protein_g": 10.0,
+                  "carbs_g": 70.0,
+                  "fat_g": 7.5,
+                  "fiber_g": 5.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "L012",
+                "food_name": "Aduki Bean Stew",
+                "portion_g": 275,
+                "serving": {
+                  "default_g": 300.0,
+                  "min_g": 250.0,
+                  "max_g": 350.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 350.0,
+                "ingredients": [
+                  "aduki_beans",
+                  "carrot",
+                  "celery",
+                  "onion",
+                  "turmeric",
+                  "cumin",
+                  "oil",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 343.8,
+                  "protein_g": 22.0,
+                  "carbs_g": 49.5,
+                  "fat_g": 5.5,
+                  "fiber_g": 11.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 731.3,
+            "meal_total": {
+              "calories": 731.3,
+              "protein_g": 32.0,
+              "carbs_g": 119.5,
+              "fat_g": 13.0,
+              "fiber_g": 16.0
+            }
+          },
+          {
+            "meal": "Snack",
+            "target_calories": 208.2,
+            "foods": [
+              {
+                "food_id": "S002",
+                "food_name": "Banana with Sesame",
+                "portion_g": 115,
+                "serving": {
+                  "default_g": 150.0,
+                  "min_g": 100.0,
+                  "max_g": 150.0
+                },
+                "min_serving_g": 100.0,
+                "max_serving_g": 150.0,
+                "ingredients": [
+                  "banana",
+                  "sesame_seeds",
+                  "honey"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 207.0,
+                  "protein_g": 4.6,
+                  "carbs_g": 32.2,
+                  "fat_g": 9.2,
+                  "fiber_g": 2.9
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 207.0,
+            "meal_total": {
+              "calories": 207.0,
+              "protein_g": 4.6,
+              "carbs_g": 32.2,
+              "fat_g": 9.2,
+              "fiber_g": 2.9
+            }
+          },
+          {
+            "meal": "Dinner",
+            "target_calories": 624.6,
+            "foods": [
+              {
+                "food_id": "L004",
+                "food_name": "Palak Paneer",
+                "portion_g": 300,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 200.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 200.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "spinach",
+                  "paneer",
+                  "onion",
+                  "tomato",
+                  "ginger",
+                  "garlic",
+                  "cream",
+                  "ghee"
+                ],
+                "allergens": [
+                  "milk",
+                  "gluten"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 600.0,
+                  "protein_g": 45.0,
+                  "carbs_g": 18.0,
+                  "fat_g": 36.0,
+                  "fiber_g": 6.0
+                },
+                "ranking_score": 0,
+                "ranking_reasons": []
+              }
+            ],
+            "actual_calories": 600.0,
+            "meal_total": {
+              "calories": 600.0,
+              "protein_g": 45.0,
+              "carbs_g": 18.0,
+              "fat_g": 36.0,
+              "fiber_g": 6.0
+            }
+          }
+        ],
+        "daily_total": {
+          "calories": 2056.3,
+          "protein_g": 98.4,
+          "carbs_g": 263.5,
+          "fat_g": 65.2,
+          "fiber_g": 38.9
+        }
+      },
+      {
+        "day": 4,
+        "meals": [
+          {
+            "meal": "Breakfast",
+            "target_calories": 520.5,
+            "foods": [
+              {
+                "food_id": "B003",
+                "food_name": "Dosa",
+                "portion_g": 150,
+                "serving": {
+                  "default_g": 200.0,
+                  "min_g": 150.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "rice",
+                  "urad_dal",
+                  "salt",
+                  "water",
+                  "oil"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 252.0,
+                  "protein_g": 6.0,
+                  "carbs_g": 43.5,
+                  "fat_g": 6.0,
+                  "fiber_g": 3.0
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "B006",
+                "food_name": "Oats Porridge",
+                "portion_g": 200,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 200.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 200.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "oats",
+                  "milk",
+                  "banana",
+                  "jaggery",
+                  "ghee"
+                ],
+                "allergens": [
+                  "gluten",
+                  "milk"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 320.0,
+                  "protein_g": 10.0,
+                  "carbs_g": 44.0,
+                  "fat_g": 12.0,
+                  "fiber_g": 6.0
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 572.0,
+            "meal_total": {
+              "calories": 572.0,
+              "protein_g": 16.0,
+              "carbs_g": 87.5,
+              "fat_g": 18.0,
+              "fiber_g": 9.0
+            }
+          },
+          {
+            "meal": "Lunch",
+            "target_calories": 728.7,
+            "foods": [
+              {
+                "food_id": "L009",
+                "food_name": "Moong Sprout Salad",
+                "portion_g": 300,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 150.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "moong_sprouts",
+                  "cucumber",
+                  "tomato",
+                  "lime_juice",
+                  "cumin",
+                  "salt",
+                  "oil"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 240.0,
+                  "protein_g": 12.0,
+                  "carbs_g": 36.0,
+                  "fat_g": 6.0,
+                  "fiber_g": 6.0
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "L011",
+                "food_name": "Curd Rice",
+                "portion_g": 350,
+                "serving": {
+                  "default_g": 300.0,
+                  "min_g": 250.0,
+                  "max_g": 350.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 350.0,
+                "ingredients": [
+                  "basmati_rice",
+                  "yogurt",
+                  "green_chilies",
+                  "ginger",
+                  "mustard_seeds",
+                  "curry_leaves",
+                  "ghee"
+                ],
+                "allergens": [
+                  "milk",
+                  "gluten"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 420.0,
+                  "protein_g": 10.5,
+                  "carbs_g": 77.0,
+                  "fat_g": 7.0,
+                  "fiber_g": 3.5
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 660.0,
+            "meal_total": {
+              "calories": 660.0,
+              "protein_g": 22.5,
+              "carbs_g": 113.0,
+              "fat_g": 13.0,
+              "fiber_g": 9.5
+            }
+          },
+          {
+            "meal": "Snack",
+            "target_calories": 208.2,
+            "foods": [
+              {
+                "food_id": "S002",
+                "food_name": "Banana with Sesame",
+                "portion_g": 115,
+                "serving": {
+                  "default_g": 150.0,
+                  "min_g": 100.0,
+                  "max_g": 150.0
+                },
+                "min_serving_g": 100.0,
+                "max_serving_g": 150.0,
+                "ingredients": [
+                  "banana",
+                  "sesame_seeds",
+                  "honey"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 207.0,
+                  "protein_g": 4.6,
+                  "carbs_g": 32.2,
+                  "fat_g": 9.2,
+                  "fiber_g": 2.9
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 207.0,
+            "meal_total": {
+              "calories": 207.0,
+              "protein_g": 4.6,
+              "carbs_g": 32.2,
+              "fat_g": 9.2,
+              "fiber_g": 2.9
+            }
+          },
+          {
+            "meal": "Dinner",
+            "target_calories": 624.6,
+            "foods": [
+              {
+                "food_id": "L004",
+                "food_name": "Palak Paneer",
+                "portion_g": 300,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 200.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 200.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "spinach",
+                  "paneer",
+                  "onion",
+                  "tomato",
+                  "ginger",
+                  "garlic",
+                  "cream",
+                  "ghee"
+                ],
+                "allergens": [
+                  "milk",
+                  "gluten"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 600.0,
+                  "protein_g": 45.0,
+                  "carbs_g": 18.0,
+                  "fat_g": 36.0,
+                  "fiber_g": 6.0
+                },
+                "ranking_score": 0,
+                "ranking_reasons": []
+              }
+            ],
+            "actual_calories": 600.0,
+            "meal_total": {
+              "calories": 600.0,
+              "protein_g": 45.0,
+              "carbs_g": 18.0,
+              "fat_g": 36.0,
+              "fiber_g": 6.0
+            }
+          }
+        ],
+        "daily_total": {
+          "calories": 2039.0,
+          "protein_g": 88.1,
+          "carbs_g": 250.7,
+          "fat_g": 76.2,
+          "fiber_g": 27.4
+        }
+      },
+      {
+        "day": 5,
+        "meals": [
+          {
+            "meal": "Breakfast",
+            "target_calories": 520.5,
+            "foods": [
+              {
+                "food_id": "B010",
+                "food_name": "Paratha with Yogurt",
+                "portion_g": 200,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 200.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 200.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "wheat_flour",
+                  "ghee",
+                  "salt",
+                  "salt",
+                  "yogurt"
+                ],
+                "allergens": [
+                  "gluten",
+                  "milk"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 540.0,
+                  "protein_g": 16.0,
+                  "carbs_g": 76.0,
+                  "fat_g": 20.0,
+                  "fiber_g": 4.0
+                },
+                "ranking_score": 0,
+                "ranking_reasons": []
+              }
+            ],
+            "actual_calories": 540.0,
+            "meal_total": {
+              "calories": 540.0,
+              "protein_g": 16.0,
+              "carbs_g": 76.0,
+              "fat_g": 20.0,
+              "fiber_g": 4.0
+            }
+          },
+          {
+            "meal": "Lunch",
+            "target_calories": 728.7,
+            "foods": [
+              {
+                "food_id": "L003",
+                "food_name": "Chana Masala",
+                "portion_g": 205,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 200.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 200.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "chickpeas",
+                  "onion",
+                  "tomato",
+                  "ginger",
+                  "garlic",
+                  "cumin",
+                  "coriander",
+                  "turmeric",
+                  "chili_powder",
+                  "oil"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 328.0,
+                  "protein_g": 18.4,
+                  "carbs_g": 41.0,
+                  "fat_g": 10.2,
+                  "fiber_g": 10.2
+                },
+                "ranking_score": 0,
+                "ranking_reasons": []
+              },
+              {
+                "food_id": "L004",
+                "food_name": "Palak Paneer",
+                "portion_g": 200,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 200.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 200.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "spinach",
+                  "paneer",
+                  "onion",
+                  "tomato",
+                  "ginger",
+                  "garlic",
+                  "cream",
+                  "ghee"
+                ],
+                "allergens": [
+                  "milk",
+                  "gluten"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 400.0,
+                  "protein_g": 30.0,
+                  "carbs_g": 12.0,
+                  "fat_g": 24.0,
+                  "fiber_g": 4.0
+                },
+                "ranking_score": 0,
+                "ranking_reasons": []
+              }
+            ],
+            "actual_calories": 728.0,
+            "meal_total": {
+              "calories": 728.0,
+              "protein_g": 48.4,
+              "carbs_g": 53.0,
+              "fat_g": 34.2,
+              "fiber_g": 14.2
+            }
+          },
+          {
+            "meal": "Snack",
+            "target_calories": 208.2,
+            "foods": [
+              {
+                "food_id": "S004",
+                "food_name": "Coconut Date Balls",
+                "portion_g": 75,
+                "serving": {
+                  "default_g": 80.0,
+                  "min_g": 60.0,
+                  "max_g": 100.0
+                },
+                "min_serving_g": 60.0,
+                "max_serving_g": 100.0,
+                "ingredients": [
+                  "coconut",
+                  "dates",
+                  "ginger",
+                  "cardamom"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 210.0,
+                  "protein_g": 2.2,
+                  "carbs_g": 26.2,
+                  "fat_g": 10.5,
+                  "fiber_g": 1.5
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for pitta constitution"
+                ]
+              }
+            ],
+            "actual_calories": 210.0,
+            "meal_total": {
+              "calories": 210.0,
+              "protein_g": 2.2,
+              "carbs_g": 26.2,
+              "fat_g": 10.5,
+              "fiber_g": 1.5
+            }
+          },
+          {
+            "meal": "Dinner",
+            "target_calories": 624.6,
+            "foods": [
+              {
+                "food_id": "D006",
+                "food_name": "Mung Dal Curry",
+                "portion_g": 285,
+                "serving": {
+                  "default_g": 300.0,
+                  "min_g": 250.0,
+                  "max_g": 350.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 350.0,
+                "ingredients": [
+                  "moong_dal",
+                  "carrot",
+                  "turmeric",
+                  "cumin",
+                  "ginger",
+                  "oil",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 313.5,
+                  "protein_g": 19.9,
+                  "carbs_g": 48.5,
+                  "fat_g": 4.3,
+                  "fiber_g": 5.7
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "D008",
+                "food_name": "Toor Dal and Vegetable",
+                "portion_g": 295,
+                "serving": {
+                  "default_g": 300.0,
+                  "min_g": 250.0,
+                  "max_g": 350.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 350.0,
+                "ingredients": [
+                  "toor_dal",
+                  "carrot",
+                  "green_beans",
+                  "onion",
+                  "turmeric",
+                  "cumin",
+                  "oil",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 309.8,
+                  "protein_g": 17.7,
+                  "carbs_g": 53.1,
+                  "fat_g": 3.0,
+                  "fiber_g": 7.4
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 623.3,
+            "meal_total": {
+              "calories": 623.3,
+              "protein_g": 37.6,
+              "carbs_g": 101.6,
+              "fat_g": 7.3,
+              "fiber_g": 13.1
+            }
+          }
+        ],
+        "daily_total": {
+          "calories": 2101.3,
+          "protein_g": 104.2,
+          "carbs_g": 256.8,
+          "fat_g": 72.0,
+          "fiber_g": 32.8
+        }
+      },
+      {
+        "day": 6,
+        "meals": [
+          {
+            "meal": "Breakfast",
+            "target_calories": 520.5,
+            "foods": [
+              {
+                "food_id": "B002",
+                "food_name": "Idli",
+                "portion_g": 180,
+                "serving": {
+                  "default_g": 200.0,
+                  "min_g": 150.0,
+                  "max_g": 250.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 250.0,
+                "ingredients": [
+                  "rice",
+                  "urad_dal",
+                  "salt",
+                  "water"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 262.8,
+                  "protein_g": 8.1,
+                  "carbs_g": 50.4,
+                  "fat_g": 1.8,
+                  "fiber_g": 3.6
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "B004",
+                "food_name": "Poha",
+                "portion_g": 185,
+                "serving": {
+                  "default_g": 200.0,
+                  "min_g": 150.0,
+                  "max_g": 250.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 250.0,
+                "ingredients": [
+                  "flattened_rice",
+                  "potato",
+                  "peas",
+                  "onion",
+                  "green_chilies",
+                  "turmeric",
+                  "oil"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 259.0,
+                  "protein_g": 5.6,
+                  "carbs_g": 51.8,
+                  "fat_g": 3.7,
+                  "fiber_g": 2.8
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 521.8,
+            "meal_total": {
+              "calories": 521.8,
+              "protein_g": 13.7,
+              "carbs_g": 102.2,
+              "fat_g": 5.5,
+              "fiber_g": 6.4
+            }
+          },
+          {
+            "meal": "Lunch",
+            "target_calories": 728.7,
+            "foods": [
+              {
+                "food_id": "L006",
+                "food_name": "Rajma Chawal",
+                "portion_g": 300,
+                "serving": {
+                  "default_g": 350.0,
+                  "min_g": 300.0,
+                  "max_g": 400.0
+                },
+                "min_serving_g": 300.0,
+                "max_serving_g": 400.0,
+                "ingredients": [
+                  "kidney_beans",
+                  "basmati_rice",
+                  "onion",
+                  "tomato",
+                  "ginger",
+                  "garlic",
+                  "cumin",
+                  "chili",
+                  "oil"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 405.0,
+                  "protein_g": 18.0,
+                  "carbs_g": 72.0,
+                  "fat_g": 4.5,
+                  "fiber_g": 9.0
+                },
+                "ranking_score": 0,
+                "ranking_reasons": []
+              },
+              {
+                "food_id": "L001",
+                "food_name": "Rice with Dal Tadka",
+                "portion_g": 250,
+                "serving": {
+                  "default_g": 350.0,
+                  "min_g": 250.0,
+                  "max_g": 400.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 400.0,
+                "ingredients": [
+                  "basmati_rice",
+                  "moong_dal",
+                  "cumin",
+                  "turmeric",
+                  "ginger",
+                  "oil",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 325.0,
+                  "protein_g": 12.5,
+                  "carbs_g": 65.0,
+                  "fat_g": 3.8,
+                  "fiber_g": 5.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 730.0,
+            "meal_total": {
+              "calories": 730.0,
+              "protein_g": 30.5,
+              "carbs_g": 137.0,
+              "fat_g": 8.3,
+              "fiber_g": 14.0
+            }
+          },
+          {
+            "meal": "Snack",
+            "target_calories": 208.2,
+            "foods": [
+              {
+                "food_id": "S009",
+                "food_name": "Puffed Rice with Jaggery",
+                "portion_g": 95,
+                "serving": {
+                  "default_g": 80.0,
+                  "min_g": 60.0,
+                  "max_g": 100.0
+                },
+                "min_serving_g": 60.0,
+                "max_serving_g": 100.0,
+                "ingredients": [
+                  "puffed_rice",
+                  "jaggery",
+                  "peanuts",
+                  "salt",
+                  "oil"
+                ],
+                "allergens": [
+                  "peanuts"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 209.0,
+                  "protein_g": 4.8,
+                  "carbs_g": 42.8,
+                  "fat_g": 2.8,
+                  "fiber_g": 0.9
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for pitta constitution"
+                ]
+              }
+            ],
+            "actual_calories": 209.0,
+            "meal_total": {
+              "calories": 209.0,
+              "protein_g": 4.8,
+              "carbs_g": 42.8,
+              "fat_g": 2.8,
+              "fiber_g": 0.9
+            }
+          },
+          {
+            "meal": "Dinner",
+            "target_calories": 624.6,
+            "foods": [
+              {
+                "food_id": "D009",
+                "food_name": "Vegetable Barley Risotto",
+                "portion_g": 310,
+                "serving": {
+                  "default_g": 300.0,
+                  "min_g": 250.0,
+                  "max_g": 350.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 350.0,
+                "ingredients": [
+                  "barley",
+                  "carrot",
+                  "peas",
+                  "onion",
+                  "turmeric",
+                  "ghee",
+                  "vegetable_broth"
+                ],
+                "allergens": [
+                  "gluten"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 387.5,
+                  "protein_g": 12.4,
+                  "carbs_g": 68.2,
+                  "fat_g": 7.8,
+                  "fiber_g": 9.3
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "L009",
+                "food_name": "Moong Sprout Salad",
+                "portion_g": 295,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 150.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 150.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "moong_sprouts",
+                  "cucumber",
+                  "tomato",
+                  "lime_juice",
+                  "cumin",
+                  "salt",
+                  "oil"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 236.0,
+                  "protein_g": 11.8,
+                  "carbs_g": 35.4,
+                  "fat_g": 5.9,
+                  "fiber_g": 5.9
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 623.5,
+            "meal_total": {
+              "calories": 623.5,
+              "protein_g": 24.2,
+              "carbs_g": 103.6,
+              "fat_g": 13.7,
+              "fiber_g": 15.2
+            }
+          }
+        ],
+        "daily_total": {
+          "calories": 2084.3,
+          "protein_g": 73.2,
+          "carbs_g": 385.6,
+          "fat_g": 30.3,
+          "fiber_g": 36.5
+        }
+      },
+      {
+        "day": 7,
+        "meals": [
+          {
+            "meal": "Breakfast",
+            "target_calories": 520.5,
+            "foods": [
+              {
+                "food_id": "B008",
+                "food_name": "Bajra Porridge",
+                "portion_g": 140,
+                "serving": {
+                  "default_g": 150.0,
+                  "min_g": 100.0,
+                  "max_g": 200.0
+                },
+                "min_serving_g": 100.0,
+                "max_serving_g": 200.0,
+                "ingredients": [
+                  "bajra",
+                  "water",
+                  "salt",
+                  "ginger"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 518.0,
+                  "protein_g": 16.8,
+                  "carbs_g": 93.8,
+                  "fat_g": 7.0,
+                  "fiber_g": 14.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 518.0,
+            "meal_total": {
+              "calories": 518.0,
+              "protein_g": 16.8,
+              "carbs_g": 93.8,
+              "fat_g": 7.0,
+              "fiber_g": 14.0
+            }
+          },
+          {
+            "meal": "Lunch",
+            "target_calories": 728.7,
+            "foods": [
+              {
+                "food_id": "L001",
+                "food_name": "Rice with Dal Tadka",
+                "portion_g": 280,
+                "serving": {
+                  "default_g": 350.0,
+                  "min_g": 250.0,
+                  "max_g": 400.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 400.0,
+                "ingredients": [
+                  "basmati_rice",
+                  "moong_dal",
+                  "cumin",
+                  "turmeric",
+                  "ginger",
+                  "oil",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 364.0,
+                  "protein_g": 14.0,
+                  "carbs_g": 72.8,
+                  "fat_g": 4.2,
+                  "fiber_g": 5.6
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "L002",
+                "food_name": "Khichdi with Ghee",
+                "portion_g": 250,
+                "serving": {
+                  "default_g": 300.0,
+                  "min_g": 250.0,
+                  "max_g": 350.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 350.0,
+                "ingredients": [
+                  "basmati_rice",
+                  "moong_dal",
+                  "ghee",
+                  "cumin",
+                  "turmeric",
+                  "ginger",
+                  "salt"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 362.5,
+                  "protein_g": 12.5,
+                  "carbs_g": 67.5,
+                  "fat_g": 6.2,
+                  "fiber_g": 5.0
+                },
+                "ranking_score": 4,
+                "ranking_reasons": [
+                  "suitable for pitta constitution",
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 726.5,
+            "meal_total": {
+              "calories": 726.5,
+              "protein_g": 26.5,
+              "carbs_g": 140.3,
+              "fat_g": 10.4,
+              "fiber_g": 10.6
+            }
+          },
+          {
+            "meal": "Snack",
+            "target_calories": 208.2,
+            "foods": [
+              {
+                "food_id": "S009",
+                "food_name": "Puffed Rice with Jaggery",
+                "portion_g": 95,
+                "serving": {
+                  "default_g": 80.0,
+                  "min_g": 60.0,
+                  "max_g": 100.0
+                },
+                "min_serving_g": 60.0,
+                "max_serving_g": 100.0,
+                "ingredients": [
+                  "puffed_rice",
+                  "jaggery",
+                  "peanuts",
+                  "salt",
+                  "oil"
+                ],
+                "allergens": [
+                  "peanuts"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 209.0,
+                  "protein_g": 4.8,
+                  "carbs_g": 42.8,
+                  "fat_g": 2.8,
+                  "fiber_g": 0.9
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for pitta constitution"
+                ]
+              }
+            ],
+            "actual_calories": 209.0,
+            "meal_total": {
+              "calories": 209.0,
+              "protein_g": 4.8,
+              "carbs_g": 42.8,
+              "fat_g": 2.8,
+              "fiber_g": 0.9
+            }
+          },
+          {
+            "meal": "Dinner",
+            "target_calories": 624.6,
+            "foods": [
+              {
+                "food_id": "L011",
+                "food_name": "Curd Rice",
+                "portion_g": 260,
+                "serving": {
+                  "default_g": 300.0,
+                  "min_g": 250.0,
+                  "max_g": 350.0
+                },
+                "min_serving_g": 250.0,
+                "max_serving_g": 350.0,
+                "ingredients": [
+                  "basmati_rice",
+                  "yogurt",
+                  "green_chilies",
+                  "ginger",
+                  "mustard_seeds",
+                  "curry_leaves",
+                  "ghee"
+                ],
+                "allergens": [
+                  "milk",
+                  "gluten"
+                ],
+                "diet_type": "vegetarian",
+                "nutrition": {
+                  "calories": 312.0,
+                  "protein_g": 7.8,
+                  "carbs_g": 57.2,
+                  "fat_g": 5.2,
+                  "fiber_g": 2.6
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for samagni"
+                ]
+              },
+              {
+                "food_id": "D003",
+                "food_name": "Butternut Squash Curry",
+                "portion_g": 260,
+                "serving": {
+                  "default_g": 250.0,
+                  "min_g": 200.0,
+                  "max_g": 300.0
+                },
+                "min_serving_g": 200.0,
+                "max_serving_g": 300.0,
+                "ingredients": [
+                  "butternut_squash",
+                  "onion",
+                  "ginger",
+                  "garlic",
+                  "cumin",
+                  "turmeric",
+                  "coconut_milk",
+                  "oil"
+                ],
+                "allergens": [
+                  "none"
+                ],
+                "diet_type": "vegan",
+                "nutrition": {
+                  "calories": 312.0,
+                  "protein_g": 5.2,
+                  "carbs_g": 46.8,
+                  "fat_g": 13.0,
+                  "fiber_g": 5.2
+                },
+                "ranking_score": 2,
+                "ranking_reasons": [
+                  "suitable for samagni"
+                ]
+              }
+            ],
+            "actual_calories": 624.0,
+            "meal_total": {
+              "calories": 624.0,
+              "protein_g": 13.0,
+              "carbs_g": 104.0,
+              "fat_g": 18.2,
+              "fiber_g": 7.8
+            }
+          }
+        ],
+        "daily_total": {
+          "calories": 2077.5,
+          "protein_g": 61.1,
+          "carbs_g": 380.9,
+          "fat_g": 38.4,
+          "fiber_g": 33.3
+        }
+      }
+    ]
+  },
+  "lifestyle_plan": {
+    "recommendations": [
+      {
+        "category": "daily_routine",
+        "personalized_recommendation": "Use a stable wake, meal, and wind-down schedule that fits your current daily commitments.",
+        "patient_specific_reason": "This is tailored to Kapha and the recorded goal of weight loss.",
+        "ayurvedic_basis": {
+          "source": "10Personalized+Ahara+and+Vihara_+Aligning(66-69).pdf",
+          "page": "66",
+          "support": "Retrieved Ayurvedic passage for doctor verification; retrieval does not verify this recommendation.",
+          "verified": false
+        },
+        "wellness_basis": "Not provided: no independently verified wellness source supplied.",
+        "safety_consideration": "Adjust for work, caregiving, symptoms, and doctor instructions; do not use this as treatment. Reviewing doctor must reconcile this suggestion with: pregnancy information: not_applicable",
+        "ai_generated_status": "AI-GENERATED \u2014 DOCTOR REVIEW REQUIRED",
+        "doctor_review_status": "REVIEW REQUIRED"
+      },
+      {
+        "category": "meal_timing",
+        "personalized_recommendation": "Keep meal timing regular and choose meal size based on comfort and digestive tolerance rather than forcing fasting or restriction.",
+        "patient_specific_reason": "Agni is recorded as Samagni, so timing guidance requires clinical review if symptoms persist.",
+        "ayurvedic_basis": {
+          "source": "10Personalized+Ahara+and+Vihara_+Aligning(66-69).pdf",
+          "page": "66",
+          "support": "Retrieved Ayurvedic passage for doctor verification; retrieval does not verify this recommendation.",
+          "verified": false
+        },
+        "wellness_basis": "Not provided: no independently verified wellness source supplied.",
+        "safety_consideration": "This is not a diet plan and does not override Agent 2, allergies, conditions, or doctor restrictions. Reviewing doctor must reconcile this suggestion with: pregnancy information: not_applicable",
+        "ai_generated_status": "AI-GENERATED \u2014 DOCTOR REVIEW REQUIRED",
+        "doctor_review_status": "REVIEW REQUIRED"
+      },
+      {
+        "category": "activity",
+        "personalized_recommendation": "Use regular, moderate activity that is comfortable and sustainable, with gradual changes only.",
+        "patient_specific_reason": "Activity level is moderate and the current assessment includes Kapha factors.",
+        "ayurvedic_basis": {
+          "source": "10Personalized+Ahara+and+Vihara_+Aligning(66-69).pdf",
+          "page": "68",
+          "support": "Retrieved Ayurvedic passage for doctor verification; retrieval does not verify this recommendation.",
+          "verified": false
+        },
+        "wellness_basis": "Not provided: no independently verified wellness source supplied.",
+        "safety_consideration": "Stop and seek clinician guidance for pain, dizziness, severe breathlessness, pregnancy-related restrictions, or condition-specific limitations. Reviewing doctor must reconcile this suggestion with: pregnancy information: not_applicable",
+        "ai_generated_status": "AI-GENERATED \u2014 DOCTOR REVIEW REQUIRED",
+        "doctor_review_status": "REVIEW REQUIRED"
+      }
+    ],
+    "safety_flags": [],
+    "draft_status": "AI-Generated Draft \u2014 Not Doctor Reviewed",
+    "retrieval": {
+      "available": true,
+      "status": "retrieved",
+      "vectorstore_path": "D:\\VedAmrit\\backend\\agent_engine\\rag\\vectorstore",
+      "embedding_count": 1532,
+      "error": null,
+      "fallback": false,
+      "evidence_count": 5
+    }
+  },
+  "validation": {
+    "profile": {
+      "name": "Phase Eight Contrast Patient",
+      "age": 45,
+      "gender": "male",
+      "dietary_preference": "vegetarian",
+      "goal": "weight loss",
+      "activity_level": "moderate",
+      "allergies": [],
+      "foods_to_avoid": [],
+      "health_conditions": [],
+      "current_medicines": [],
+      "medicine_allergies": [],
+      "medication_restrictions": [],
+      "doctor_restrictions": [],
+      "height_cm": 180.0,
+      "weight_kg": 90.0,
+      "food_intolerances": [],
+      "pregnancy_information": "not_applicable"
+    },
+    "diet": {
+      "duration_days": 7,
+      "daily_target": {
+        "calories": 2081.9,
+        "protein_g": 93.7,
+        "carbs_g": 270.6,
+        "fat_g": 69.4,
+        "fiber_g": 30.0,
+        "calculation_basis": "Mifflin-St Jeor BMR (1990) with TDEE activity factor 1.375 and goal adjustment"
+      },
+      "days": [
+        {
+          "day": 1,
+          "meals": [
+            {
+              "meal": "Breakfast",
+              "target_calories": 520.5,
+              "foods": [
+                {
+                  "food_id": "B001",
+                  "food_name": "Upma",
+                  "portion_g": 150,
+                  "serving": {
+                    "default_g": 200.0,
+                    "min_g": 150.0,
+                    "max_g": 250.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 250.0,
+                  "ingredients": [
+                    "semolina",
+                    "urad_dal",
+                    "peanuts",
+                    "ginger",
+                    "green_chilies",
+                    "curry_leaves",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "peanuts"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 270.0,
+                    "protein_g": 9.0,
+                    "carbs_g": 37.5,
+                    "fat_g": 10.5,
+                    "fiber_g": 3.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess"
+                  ]
+                },
+                {
+                  "food_id": "B002",
+                  "food_name": "Idli",
+                  "portion_g": 170,
+                  "serving": {
+                    "default_g": 200.0,
+                    "min_g": 150.0,
+                    "max_g": 250.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 250.0,
+                  "ingredients": [
+                    "rice",
+                    "urad_dal",
+                    "salt",
+                    "water"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 248.2,
+                    "protein_g": 7.6,
+                    "carbs_g": 47.6,
+                    "fat_g": 1.7,
+                    "fiber_g": 3.4
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "excess_heat"
+                  ]
+                }
+              ],
+              "actual_calories": 518.2,
+              "meal_total": {
+                "calories": 518.2,
+                "protein_g": 16.6,
+                "carbohydrates_g": 85.1,
+                "fat_g": 12.2,
+                "fiber_g": 6.4
+              }
+            },
+            {
+              "meal": "Lunch",
+              "target_calories": 728.7,
+              "foods": [
+                {
+                  "food_id": "L001",
+                  "food_name": "Rice with Dal Tadka",
+                  "portion_g": 280,
+                  "serving": {
+                    "default_g": 350.0,
+                    "min_g": 250.0,
+                    "max_g": 400.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 400.0,
+                  "ingredients": [
+                    "basmati_rice",
+                    "moong_dal",
+                    "cumin",
+                    "turmeric",
+                    "ginger",
+                    "oil",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 364.0,
+                    "protein_g": 14.0,
+                    "carbs_g": 72.8,
+                    "fat_g": 4.2,
+                    "fiber_g": 5.6
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                },
+                {
+                  "food_id": "L002",
+                  "food_name": "Khichdi with Ghee",
+                  "portion_g": 250,
+                  "serving": {
+                    "default_g": 300.0,
+                    "min_g": 250.0,
+                    "max_g": 350.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 350.0,
+                  "ingredients": [
+                    "basmati_rice",
+                    "moong_dal",
+                    "ghee",
+                    "cumin",
+                    "turmeric",
+                    "ginger",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 362.5,
+                    "protein_g": 12.5,
+                    "carbs_g": 67.5,
+                    "fat_g": 6.2,
+                    "fiber_g": 5.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 726.5,
+              "meal_total": {
+                "calories": 726.5,
+                "protein_g": 26.5,
+                "carbohydrates_g": 140.3,
+                "fat_g": 10.4,
+                "fiber_g": 10.6
+              }
+            },
+            {
+              "meal": "Snack",
+              "target_calories": 208.2,
+              "foods": [
+                {
+                  "food_id": "S005",
+                  "food_name": "Mung Bean Soup",
+                  "portion_g": 210,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 200.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 200.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "moong_dal",
+                    "water",
+                    "ginger",
+                    "cumin",
+                    "turmeric",
+                    "oil",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 210.0,
+                    "protein_g": 10.5,
+                    "carbs_g": 33.6,
+                    "fat_g": 2.1,
+                    "fiber_g": 5.2
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 210.0,
+              "meal_total": {
+                "calories": 210.0,
+                "protein_g": 10.5,
+                "carbohydrates_g": 33.6,
+                "fat_g": 2.1,
+                "fiber_g": 5.2
+              }
+            },
+            {
+              "meal": "Dinner",
+              "target_calories": 624.6,
+              "foods": [
+                {
+                  "food_id": "L004",
+                  "food_name": "Palak Paneer",
+                  "portion_g": 300,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 200.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 200.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "spinach",
+                    "paneer",
+                    "onion",
+                    "tomato",
+                    "ginger",
+                    "garlic",
+                    "cream",
+                    "ghee"
+                  ],
+                  "allergens": [
+                    "milk",
+                    "gluten"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 600.0,
+                    "protein_g": 45.0,
+                    "carbs_g": 18.0,
+                    "fat_g": 36.0,
+                    "fiber_g": 6.0
+                  },
+                  "ranking_score": 0,
+                  "ranking_reasons": [],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 600.0,
+              "meal_total": {
+                "calories": 600.0,
+                "protein_g": 45.0,
+                "carbohydrates_g": 18.0,
+                "fat_g": 36.0,
+                "fiber_g": 6.0
+              }
+            }
+          ],
+          "daily_total": {
+            "calories": 2054.7,
+            "protein_g": 98.6,
+            "carbohydrates_g": 277.0,
+            "fat_g": 60.7,
+            "fiber_g": 28.2
+          }
+        },
+        {
+          "day": 2,
+          "meals": [
+            {
+              "meal": "Breakfast",
+              "target_calories": 520.5,
+              "foods": [
+                {
+                  "food_id": "B004",
+                  "food_name": "Poha",
+                  "portion_g": 170,
+                  "serving": {
+                    "default_g": 200.0,
+                    "min_g": 150.0,
+                    "max_g": 250.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 250.0,
+                  "ingredients": [
+                    "flattened_rice",
+                    "potato",
+                    "peas",
+                    "onion",
+                    "green_chilies",
+                    "turmeric",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 238.0,
+                    "protein_g": 5.1,
+                    "carbs_g": 47.6,
+                    "fat_g": 3.4,
+                    "fiber_g": 2.5
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess"
+                  ]
+                },
+                {
+                  "food_id": "B005",
+                  "food_name": "Besan Chilla",
+                  "portion_g": 150,
+                  "serving": {
+                    "default_g": 180.0,
+                    "min_g": 150.0,
+                    "max_g": 220.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 220.0,
+                  "ingredients": [
+                    "chickpea_flour",
+                    "onion",
+                    "green_chilies",
+                    "salt",
+                    "water",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 285.0,
+                    "protein_g": 12.0,
+                    "carbs_g": 27.0,
+                    "fat_g": 13.5,
+                    "fiber_g": 3.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 523.0,
+              "meal_total": {
+                "calories": 523.0,
+                "protein_g": 17.1,
+                "carbohydrates_g": 74.6,
+                "fat_g": 16.9,
+                "fiber_g": 5.5
+              }
+            },
+            {
+              "meal": "Lunch",
+              "target_calories": 728.7,
+              "foods": [
+                {
+                  "food_id": "L005",
+                  "food_name": "Vegetable Sambar",
+                  "portion_g": 395,
+                  "serving": {
+                    "default_g": 350.0,
+                    "min_g": 250.0,
+                    "max_g": 400.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 400.0,
+                  "ingredients": [
+                    "lentils",
+                    "okra",
+                    "carrot",
+                    "drumstick",
+                    "turmeric",
+                    "chili",
+                    "cumin",
+                    "oil",
+                    "tamarind",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 355.5,
+                    "protein_g": 19.8,
+                    "carbs_g": 59.2,
+                    "fat_g": 5.9,
+                    "fiber_g": 11.9
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                },
+                {
+                  "food_id": "L007",
+                  "food_name": "Toor Dal with Rice",
+                  "portion_g": 265,
+                  "serving": {
+                    "default_g": 350.0,
+                    "min_g": 250.0,
+                    "max_g": 400.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 400.0,
+                  "ingredients": [
+                    "toor_dal",
+                    "basmati_rice",
+                    "cumin",
+                    "turmeric",
+                    "asafetida",
+                    "oil",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 371.0,
+                    "protein_g": 15.9,
+                    "carbs_g": 68.9,
+                    "fat_g": 2.6,
+                    "fiber_g": 6.6
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 726.5,
+              "meal_total": {
+                "calories": 726.5,
+                "protein_g": 35.7,
+                "carbohydrates_g": 128.1,
+                "fat_g": 8.5,
+                "fiber_g": 18.5
+              }
+            },
+            {
+              "meal": "Snack",
+              "target_calories": 208.2,
+              "foods": [
+                {
+                  "food_id": "S008",
+                  "food_name": "Fresh Fruit Salad",
+                  "portion_g": 250,
+                  "serving": {
+                    "default_g": 200.0,
+                    "min_g": 150.0,
+                    "max_g": 250.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 250.0,
+                  "ingredients": [
+                    "apple",
+                    "banana",
+                    "pomegranate",
+                    "lime",
+                    "honey"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 200.0,
+                    "protein_g": 2.5,
+                    "carbs_g": 50.0,
+                    "fat_g": 1.2,
+                    "fiber_g": 5.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 200.0,
+              "meal_total": {
+                "calories": 200.0,
+                "protein_g": 2.5,
+                "carbohydrates_g": 50.0,
+                "fat_g": 1.2,
+                "fiber_g": 5.0
+              }
+            },
+            {
+              "meal": "Dinner",
+              "target_calories": 624.6,
+              "foods": [
+                {
+                  "food_id": "L005",
+                  "food_name": "Vegetable Sambar",
+                  "portion_g": 305,
+                  "serving": {
+                    "default_g": 350.0,
+                    "min_g": 250.0,
+                    "max_g": 400.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 400.0,
+                  "ingredients": [
+                    "lentils",
+                    "okra",
+                    "carrot",
+                    "drumstick",
+                    "turmeric",
+                    "chili",
+                    "cumin",
+                    "oil",
+                    "tamarind",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 274.5,
+                    "protein_g": 15.2,
+                    "carbs_g": 45.8,
+                    "fat_g": 4.6,
+                    "fiber_g": 9.1
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                },
+                {
+                  "food_id": "L007",
+                  "food_name": "Toor Dal with Rice",
+                  "portion_g": 250,
+                  "serving": {
+                    "default_g": 350.0,
+                    "min_g": 250.0,
+                    "max_g": 400.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 400.0,
+                  "ingredients": [
+                    "toor_dal",
+                    "basmati_rice",
+                    "cumin",
+                    "turmeric",
+                    "asafetida",
+                    "oil",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 350.0,
+                    "protein_g": 15.0,
+                    "carbs_g": 65.0,
+                    "fat_g": 2.5,
+                    "fiber_g": 6.2
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 624.5,
+              "meal_total": {
+                "calories": 624.5,
+                "protein_g": 30.2,
+                "carbohydrates_g": 110.8,
+                "fat_g": 7.1,
+                "fiber_g": 15.3
+              }
+            }
+          ],
+          "daily_total": {
+            "calories": 2074.0,
+            "protein_g": 85.5,
+            "carbohydrates_g": 363.5,
+            "fat_g": 33.7,
+            "fiber_g": 44.3
+          }
+        },
+        {
+          "day": 3,
+          "meals": [
+            {
+              "meal": "Breakfast",
+              "target_calories": 520.5,
+              "foods": [
+                {
+                  "food_id": "B008",
+                  "food_name": "Bajra Porridge",
+                  "portion_g": 140,
+                  "serving": {
+                    "default_g": 150.0,
+                    "min_g": 100.0,
+                    "max_g": 200.0
+                  },
+                  "min_serving_g": 100.0,
+                  "max_serving_g": 200.0,
+                  "ingredients": [
+                    "bajra",
+                    "water",
+                    "salt",
+                    "ginger"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 518.0,
+                    "protein_g": 16.8,
+                    "carbs_g": 93.8,
+                    "fat_g": 7.0,
+                    "fiber_g": 14.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 518.0,
+              "meal_total": {
+                "calories": 518.0,
+                "protein_g": 16.8,
+                "carbohydrates_g": 93.8,
+                "fat_g": 7.0,
+                "fiber_g": 14.0
+              }
+            },
+            {
+              "meal": "Lunch",
+              "target_calories": 728.7,
+              "foods": [
+                {
+                  "food_id": "L010",
+                  "food_name": "Vegetable Pulao",
+                  "portion_g": 250,
+                  "serving": {
+                    "default_g": 300.0,
+                    "min_g": 250.0,
+                    "max_g": 350.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 350.0,
+                  "ingredients": [
+                    "basmati_rice",
+                    "carrot",
+                    "green_peas",
+                    "cauliflower",
+                    "onion",
+                    "ghee",
+                    "cumin",
+                    "bay_leaf"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 387.5,
+                    "protein_g": 10.0,
+                    "carbs_g": 70.0,
+                    "fat_g": 7.5,
+                    "fiber_g": 5.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess"
+                  ]
+                },
+                {
+                  "food_id": "L012",
+                  "food_name": "Aduki Bean Stew",
+                  "portion_g": 275,
+                  "serving": {
+                    "default_g": 300.0,
+                    "min_g": 250.0,
+                    "max_g": 350.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 350.0,
+                  "ingredients": [
+                    "aduki_beans",
+                    "carrot",
+                    "celery",
+                    "onion",
+                    "turmeric",
+                    "cumin",
+                    "oil",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 343.8,
+                    "protein_g": 22.0,
+                    "carbs_g": 49.5,
+                    "fat_g": 5.5,
+                    "fiber_g": 11.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 731.3,
+              "meal_total": {
+                "calories": 731.3,
+                "protein_g": 32.0,
+                "carbohydrates_g": 119.5,
+                "fat_g": 13.0,
+                "fiber_g": 16.0
+              }
+            },
+            {
+              "meal": "Snack",
+              "target_calories": 208.2,
+              "foods": [
+                {
+                  "food_id": "S002",
+                  "food_name": "Banana with Sesame",
+                  "portion_g": 115,
+                  "serving": {
+                    "default_g": 150.0,
+                    "min_g": 100.0,
+                    "max_g": 150.0
+                  },
+                  "min_serving_g": 100.0,
+                  "max_serving_g": 150.0,
+                  "ingredients": [
+                    "banana",
+                    "sesame_seeds",
+                    "honey"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 207.0,
+                    "protein_g": 4.6,
+                    "carbs_g": 32.2,
+                    "fat_g": 9.2,
+                    "fiber_g": 2.9
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 207.0,
+              "meal_total": {
+                "calories": 207.0,
+                "protein_g": 4.6,
+                "carbohydrates_g": 32.2,
+                "fat_g": 9.2,
+                "fiber_g": 2.9
+              }
+            },
+            {
+              "meal": "Dinner",
+              "target_calories": 624.6,
+              "foods": [
+                {
+                  "food_id": "L004",
+                  "food_name": "Palak Paneer",
+                  "portion_g": 300,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 200.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 200.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "spinach",
+                    "paneer",
+                    "onion",
+                    "tomato",
+                    "ginger",
+                    "garlic",
+                    "cream",
+                    "ghee"
+                  ],
+                  "allergens": [
+                    "milk",
+                    "gluten"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 600.0,
+                    "protein_g": 45.0,
+                    "carbs_g": 18.0,
+                    "fat_g": 36.0,
+                    "fiber_g": 6.0
+                  },
+                  "ranking_score": 0,
+                  "ranking_reasons": [],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 600.0,
+              "meal_total": {
+                "calories": 600.0,
+                "protein_g": 45.0,
+                "carbohydrates_g": 18.0,
+                "fat_g": 36.0,
+                "fiber_g": 6.0
+              }
+            }
+          ],
+          "daily_total": {
+            "calories": 2056.3,
+            "protein_g": 98.4,
+            "carbohydrates_g": 263.5,
+            "fat_g": 65.2,
+            "fiber_g": 38.9
+          }
+        },
+        {
+          "day": 4,
+          "meals": [
+            {
+              "meal": "Breakfast",
+              "target_calories": 520.5,
+              "foods": [
+                {
+                  "food_id": "B003",
+                  "food_name": "Dosa",
+                  "portion_g": 150,
+                  "serving": {
+                    "default_g": 200.0,
+                    "min_g": 150.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "rice",
+                    "urad_dal",
+                    "salt",
+                    "water",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 252.0,
+                    "protein_g": 6.0,
+                    "carbs_g": 43.5,
+                    "fat_g": 6.0,
+                    "fiber_g": 3.0
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess",
+                    "vata_excess"
+                  ]
+                },
+                {
+                  "food_id": "B006",
+                  "food_name": "Oats Porridge",
+                  "portion_g": 200,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 200.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 200.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "oats",
+                    "milk",
+                    "banana",
+                    "jaggery",
+                    "ghee"
+                  ],
+                  "allergens": [
+                    "gluten",
+                    "milk"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 320.0,
+                    "protein_g": 10.0,
+                    "carbs_g": 44.0,
+                    "fat_g": 12.0,
+                    "fiber_g": 6.0
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "vata_excess",
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 572.0,
+              "meal_total": {
+                "calories": 572.0,
+                "protein_g": 16.0,
+                "carbohydrates_g": 87.5,
+                "fat_g": 18.0,
+                "fiber_g": 9.0
+              }
+            },
+            {
+              "meal": "Lunch",
+              "target_calories": 728.7,
+              "foods": [
+                {
+                  "food_id": "L009",
+                  "food_name": "Moong Sprout Salad",
+                  "portion_g": 300,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 150.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "moong_sprouts",
+                    "cucumber",
+                    "tomato",
+                    "lime_juice",
+                    "cumin",
+                    "salt",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 240.0,
+                    "protein_g": 12.0,
+                    "carbs_g": 36.0,
+                    "fat_g": 6.0,
+                    "fiber_g": 6.0
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                },
+                {
+                  "food_id": "L011",
+                  "food_name": "Curd Rice",
+                  "portion_g": 350,
+                  "serving": {
+                    "default_g": 300.0,
+                    "min_g": 250.0,
+                    "max_g": 350.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 350.0,
+                  "ingredients": [
+                    "basmati_rice",
+                    "yogurt",
+                    "green_chilies",
+                    "ginger",
+                    "mustard_seeds",
+                    "curry_leaves",
+                    "ghee"
+                  ],
+                  "allergens": [
+                    "milk",
+                    "gluten"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 420.0,
+                    "protein_g": 10.5,
+                    "carbs_g": 77.0,
+                    "fat_g": 7.0,
+                    "fiber_g": 3.5
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 660.0,
+              "meal_total": {
+                "calories": 660.0,
+                "protein_g": 22.5,
+                "carbohydrates_g": 113.0,
+                "fat_g": 13.0,
+                "fiber_g": 9.5
+              }
+            },
+            {
+              "meal": "Snack",
+              "target_calories": 208.2,
+              "foods": [
+                {
+                  "food_id": "S002",
+                  "food_name": "Banana with Sesame",
+                  "portion_g": 115,
+                  "serving": {
+                    "default_g": 150.0,
+                    "min_g": 100.0,
+                    "max_g": 150.0
+                  },
+                  "min_serving_g": 100.0,
+                  "max_serving_g": 150.0,
+                  "ingredients": [
+                    "banana",
+                    "sesame_seeds",
+                    "honey"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 207.0,
+                    "protein_g": 4.6,
+                    "carbs_g": 32.2,
+                    "fat_g": 9.2,
+                    "fiber_g": 2.9
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 207.0,
+              "meal_total": {
+                "calories": 207.0,
+                "protein_g": 4.6,
+                "carbohydrates_g": 32.2,
+                "fat_g": 9.2,
+                "fiber_g": 2.9
+              }
+            },
+            {
+              "meal": "Dinner",
+              "target_calories": 624.6,
+              "foods": [
+                {
+                  "food_id": "L004",
+                  "food_name": "Palak Paneer",
+                  "portion_g": 300,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 200.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 200.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "spinach",
+                    "paneer",
+                    "onion",
+                    "tomato",
+                    "ginger",
+                    "garlic",
+                    "cream",
+                    "ghee"
+                  ],
+                  "allergens": [
+                    "milk",
+                    "gluten"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 600.0,
+                    "protein_g": 45.0,
+                    "carbs_g": 18.0,
+                    "fat_g": 36.0,
+                    "fiber_g": 6.0
+                  },
+                  "ranking_score": 0,
+                  "ranking_reasons": [],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 600.0,
+              "meal_total": {
+                "calories": 600.0,
+                "protein_g": 45.0,
+                "carbohydrates_g": 18.0,
+                "fat_g": 36.0,
+                "fiber_g": 6.0
+              }
+            }
+          ],
+          "daily_total": {
+            "calories": 2039.0,
+            "protein_g": 88.1,
+            "carbohydrates_g": 250.7,
+            "fat_g": 76.2,
+            "fiber_g": 27.4
+          }
+        },
+        {
+          "day": 5,
+          "meals": [
+            {
+              "meal": "Breakfast",
+              "target_calories": 520.5,
+              "foods": [
+                {
+                  "food_id": "B010",
+                  "food_name": "Paratha with Yogurt",
+                  "portion_g": 200,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 200.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 200.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "wheat_flour",
+                    "ghee",
+                    "salt",
+                    "salt",
+                    "yogurt"
+                  ],
+                  "allergens": [
+                    "gluten",
+                    "milk"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 540.0,
+                    "protein_g": 16.0,
+                    "carbs_g": 76.0,
+                    "fat_g": 20.0,
+                    "fiber_g": 4.0
+                  },
+                  "ranking_score": 0,
+                  "ranking_reasons": [],
+                  "avoid_or_limit_when": [
+                    "vata_excess",
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 540.0,
+              "meal_total": {
+                "calories": 540.0,
+                "protein_g": 16.0,
+                "carbohydrates_g": 76.0,
+                "fat_g": 20.0,
+                "fiber_g": 4.0
+              }
+            },
+            {
+              "meal": "Lunch",
+              "target_calories": 728.7,
+              "foods": [
+                {
+                  "food_id": "L003",
+                  "food_name": "Chana Masala",
+                  "portion_g": 205,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 200.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 200.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "chickpeas",
+                    "onion",
+                    "tomato",
+                    "ginger",
+                    "garlic",
+                    "cumin",
+                    "coriander",
+                    "turmeric",
+                    "chili_powder",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 328.0,
+                    "protein_g": 18.4,
+                    "carbs_g": 41.0,
+                    "fat_g": 10.2,
+                    "fiber_g": 10.2
+                  },
+                  "ranking_score": 0,
+                  "ranking_reasons": [],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                },
+                {
+                  "food_id": "L004",
+                  "food_name": "Palak Paneer",
+                  "portion_g": 200,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 200.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 200.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "spinach",
+                    "paneer",
+                    "onion",
+                    "tomato",
+                    "ginger",
+                    "garlic",
+                    "cream",
+                    "ghee"
+                  ],
+                  "allergens": [
+                    "milk",
+                    "gluten"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 400.0,
+                    "protein_g": 30.0,
+                    "carbs_g": 12.0,
+                    "fat_g": 24.0,
+                    "fiber_g": 4.0
+                  },
+                  "ranking_score": 0,
+                  "ranking_reasons": [],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 728.0,
+              "meal_total": {
+                "calories": 728.0,
+                "protein_g": 48.4,
+                "carbohydrates_g": 53.0,
+                "fat_g": 34.2,
+                "fiber_g": 14.2
+              }
+            },
+            {
+              "meal": "Snack",
+              "target_calories": 208.2,
+              "foods": [
+                {
+                  "food_id": "S004",
+                  "food_name": "Coconut Date Balls",
+                  "portion_g": 75,
+                  "serving": {
+                    "default_g": 80.0,
+                    "min_g": 60.0,
+                    "max_g": 100.0
+                  },
+                  "min_serving_g": 60.0,
+                  "max_serving_g": 100.0,
+                  "ingredients": [
+                    "coconut",
+                    "dates",
+                    "ginger",
+                    "cardamom"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 210.0,
+                    "protein_g": 2.2,
+                    "carbs_g": 26.2,
+                    "fat_g": 10.5,
+                    "fiber_g": 1.5
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 210.0,
+              "meal_total": {
+                "calories": 210.0,
+                "protein_g": 2.2,
+                "carbohydrates_g": 26.2,
+                "fat_g": 10.5,
+                "fiber_g": 1.5
+              }
+            },
+            {
+              "meal": "Dinner",
+              "target_calories": 624.6,
+              "foods": [
+                {
+                  "food_id": "D006",
+                  "food_name": "Mung Dal Curry",
+                  "portion_g": 285,
+                  "serving": {
+                    "default_g": 300.0,
+                    "min_g": 250.0,
+                    "max_g": 350.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 350.0,
+                  "ingredients": [
+                    "moong_dal",
+                    "carrot",
+                    "turmeric",
+                    "cumin",
+                    "ginger",
+                    "oil",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 313.5,
+                    "protein_g": 19.9,
+                    "carbs_g": 48.5,
+                    "fat_g": 4.3,
+                    "fiber_g": 5.7
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                },
+                {
+                  "food_id": "D008",
+                  "food_name": "Toor Dal and Vegetable",
+                  "portion_g": 295,
+                  "serving": {
+                    "default_g": 300.0,
+                    "min_g": 250.0,
+                    "max_g": 350.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 350.0,
+                  "ingredients": [
+                    "toor_dal",
+                    "carrot",
+                    "green_beans",
+                    "onion",
+                    "turmeric",
+                    "cumin",
+                    "oil",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 309.8,
+                    "protein_g": 17.7,
+                    "carbs_g": 53.1,
+                    "fat_g": 3.0,
+                    "fiber_g": 7.4
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 623.3,
+              "meal_total": {
+                "calories": 623.3,
+                "protein_g": 37.6,
+                "carbohydrates_g": 101.6,
+                "fat_g": 7.3,
+                "fiber_g": 13.1
+              }
+            }
+          ],
+          "daily_total": {
+            "calories": 2101.3,
+            "protein_g": 104.2,
+            "carbohydrates_g": 256.8,
+            "fat_g": 72.0,
+            "fiber_g": 32.8
+          }
+        },
+        {
+          "day": 6,
+          "meals": [
+            {
+              "meal": "Breakfast",
+              "target_calories": 520.5,
+              "foods": [
+                {
+                  "food_id": "B002",
+                  "food_name": "Idli",
+                  "portion_g": 180,
+                  "serving": {
+                    "default_g": 200.0,
+                    "min_g": 150.0,
+                    "max_g": 250.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 250.0,
+                  "ingredients": [
+                    "rice",
+                    "urad_dal",
+                    "salt",
+                    "water"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 262.8,
+                    "protein_g": 8.1,
+                    "carbs_g": 50.4,
+                    "fat_g": 1.8,
+                    "fiber_g": 3.6
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "excess_heat"
+                  ]
+                },
+                {
+                  "food_id": "B004",
+                  "food_name": "Poha",
+                  "portion_g": 185,
+                  "serving": {
+                    "default_g": 200.0,
+                    "min_g": 150.0,
+                    "max_g": 250.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 250.0,
+                  "ingredients": [
+                    "flattened_rice",
+                    "potato",
+                    "peas",
+                    "onion",
+                    "green_chilies",
+                    "turmeric",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 259.0,
+                    "protein_g": 5.6,
+                    "carbs_g": 51.8,
+                    "fat_g": 3.7,
+                    "fiber_g": 2.8
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 521.8,
+              "meal_total": {
+                "calories": 521.8,
+                "protein_g": 13.7,
+                "carbohydrates_g": 102.2,
+                "fat_g": 5.5,
+                "fiber_g": 6.4
+              }
+            },
+            {
+              "meal": "Lunch",
+              "target_calories": 728.7,
+              "foods": [
+                {
+                  "food_id": "L006",
+                  "food_name": "Rajma Chawal",
+                  "portion_g": 300,
+                  "serving": {
+                    "default_g": 350.0,
+                    "min_g": 300.0,
+                    "max_g": 400.0
+                  },
+                  "min_serving_g": 300.0,
+                  "max_serving_g": 400.0,
+                  "ingredients": [
+                    "kidney_beans",
+                    "basmati_rice",
+                    "onion",
+                    "tomato",
+                    "ginger",
+                    "garlic",
+                    "cumin",
+                    "chili",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 405.0,
+                    "protein_g": 18.0,
+                    "carbs_g": 72.0,
+                    "fat_g": 4.5,
+                    "fiber_g": 9.0
+                  },
+                  "ranking_score": 0,
+                  "ranking_reasons": [],
+                  "avoid_or_limit_when": [
+                    "pitta_excess",
+                    "kapha_excess"
+                  ]
+                },
+                {
+                  "food_id": "L001",
+                  "food_name": "Rice with Dal Tadka",
+                  "portion_g": 250,
+                  "serving": {
+                    "default_g": 350.0,
+                    "min_g": 250.0,
+                    "max_g": 400.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 400.0,
+                  "ingredients": [
+                    "basmati_rice",
+                    "moong_dal",
+                    "cumin",
+                    "turmeric",
+                    "ginger",
+                    "oil",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 325.0,
+                    "protein_g": 12.5,
+                    "carbs_g": 65.0,
+                    "fat_g": 3.8,
+                    "fiber_g": 5.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 730.0,
+              "meal_total": {
+                "calories": 730.0,
+                "protein_g": 30.5,
+                "carbohydrates_g": 137.0,
+                "fat_g": 8.3,
+                "fiber_g": 14.0
+              }
+            },
+            {
+              "meal": "Snack",
+              "target_calories": 208.2,
+              "foods": [
+                {
+                  "food_id": "S009",
+                  "food_name": "Puffed Rice with Jaggery",
+                  "portion_g": 95,
+                  "serving": {
+                    "default_g": 80.0,
+                    "min_g": 60.0,
+                    "max_g": 100.0
+                  },
+                  "min_serving_g": 60.0,
+                  "max_serving_g": 100.0,
+                  "ingredients": [
+                    "puffed_rice",
+                    "jaggery",
+                    "peanuts",
+                    "salt",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "peanuts"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 209.0,
+                    "protein_g": 4.8,
+                    "carbs_g": 42.8,
+                    "fat_g": 2.8,
+                    "fiber_g": 0.9
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 209.0,
+              "meal_total": {
+                "calories": 209.0,
+                "protein_g": 4.8,
+                "carbohydrates_g": 42.8,
+                "fat_g": 2.8,
+                "fiber_g": 0.9
+              }
+            },
+            {
+              "meal": "Dinner",
+              "target_calories": 624.6,
+              "foods": [
+                {
+                  "food_id": "D009",
+                  "food_name": "Vegetable Barley Risotto",
+                  "portion_g": 310,
+                  "serving": {
+                    "default_g": 300.0,
+                    "min_g": 250.0,
+                    "max_g": 350.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 350.0,
+                  "ingredients": [
+                    "barley",
+                    "carrot",
+                    "peas",
+                    "onion",
+                    "turmeric",
+                    "ghee",
+                    "vegetable_broth"
+                  ],
+                  "allergens": [
+                    "gluten"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 387.5,
+                    "protein_g": 12.4,
+                    "carbs_g": 68.2,
+                    "fat_g": 7.8,
+                    "fiber_g": 9.3
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                },
+                {
+                  "food_id": "L009",
+                  "food_name": "Moong Sprout Salad",
+                  "portion_g": 295,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 150.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 150.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "moong_sprouts",
+                    "cucumber",
+                    "tomato",
+                    "lime_juice",
+                    "cumin",
+                    "salt",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 236.0,
+                    "protein_g": 11.8,
+                    "carbs_g": 35.4,
+                    "fat_g": 5.9,
+                    "fiber_g": 5.9
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 623.5,
+              "meal_total": {
+                "calories": 623.5,
+                "protein_g": 24.2,
+                "carbohydrates_g": 103.6,
+                "fat_g": 13.7,
+                "fiber_g": 15.2
+              }
+            }
+          ],
+          "daily_total": {
+            "calories": 2084.3,
+            "protein_g": 73.2,
+            "carbohydrates_g": 385.6,
+            "fat_g": 30.3,
+            "fiber_g": 36.5
+          }
+        },
+        {
+          "day": 7,
+          "meals": [
+            {
+              "meal": "Breakfast",
+              "target_calories": 520.5,
+              "foods": [
+                {
+                  "food_id": "B008",
+                  "food_name": "Bajra Porridge",
+                  "portion_g": 140,
+                  "serving": {
+                    "default_g": 150.0,
+                    "min_g": 100.0,
+                    "max_g": 200.0
+                  },
+                  "min_serving_g": 100.0,
+                  "max_serving_g": 200.0,
+                  "ingredients": [
+                    "bajra",
+                    "water",
+                    "salt",
+                    "ginger"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 518.0,
+                    "protein_g": 16.8,
+                    "carbs_g": 93.8,
+                    "fat_g": 7.0,
+                    "fiber_g": 14.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 518.0,
+              "meal_total": {
+                "calories": 518.0,
+                "protein_g": 16.8,
+                "carbohydrates_g": 93.8,
+                "fat_g": 7.0,
+                "fiber_g": 14.0
+              }
+            },
+            {
+              "meal": "Lunch",
+              "target_calories": 728.7,
+              "foods": [
+                {
+                  "food_id": "L001",
+                  "food_name": "Rice with Dal Tadka",
+                  "portion_g": 280,
+                  "serving": {
+                    "default_g": 350.0,
+                    "min_g": 250.0,
+                    "max_g": 400.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 400.0,
+                  "ingredients": [
+                    "basmati_rice",
+                    "moong_dal",
+                    "cumin",
+                    "turmeric",
+                    "ginger",
+                    "oil",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 364.0,
+                    "protein_g": 14.0,
+                    "carbs_g": 72.8,
+                    "fat_g": 4.2,
+                    "fiber_g": 5.6
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                },
+                {
+                  "food_id": "L002",
+                  "food_name": "Khichdi with Ghee",
+                  "portion_g": 250,
+                  "serving": {
+                    "default_g": 300.0,
+                    "min_g": 250.0,
+                    "max_g": 350.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 350.0,
+                  "ingredients": [
+                    "basmati_rice",
+                    "moong_dal",
+                    "ghee",
+                    "cumin",
+                    "turmeric",
+                    "ginger",
+                    "salt"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 362.5,
+                    "protein_g": 12.5,
+                    "carbs_g": 67.5,
+                    "fat_g": 6.2,
+                    "fiber_g": 5.0
+                  },
+                  "ranking_score": 4,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution",
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 726.5,
+              "meal_total": {
+                "calories": 726.5,
+                "protein_g": 26.5,
+                "carbohydrates_g": 140.3,
+                "fat_g": 10.4,
+                "fiber_g": 10.6
+              }
+            },
+            {
+              "meal": "Snack",
+              "target_calories": 208.2,
+              "foods": [
+                {
+                  "food_id": "S009",
+                  "food_name": "Puffed Rice with Jaggery",
+                  "portion_g": 95,
+                  "serving": {
+                    "default_g": 80.0,
+                    "min_g": 60.0,
+                    "max_g": 100.0
+                  },
+                  "min_serving_g": 60.0,
+                  "max_serving_g": 100.0,
+                  "ingredients": [
+                    "puffed_rice",
+                    "jaggery",
+                    "peanuts",
+                    "salt",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "peanuts"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 209.0,
+                    "protein_g": 4.8,
+                    "carbs_g": 42.8,
+                    "fat_g": 2.8,
+                    "fiber_g": 0.9
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for pitta constitution"
+                  ],
+                  "avoid_or_limit_when": [
+                    "kapha_excess"
+                  ]
+                }
+              ],
+              "actual_calories": 209.0,
+              "meal_total": {
+                "calories": 209.0,
+                "protein_g": 4.8,
+                "carbohydrates_g": 42.8,
+                "fat_g": 2.8,
+                "fiber_g": 0.9
+              }
+            },
+            {
+              "meal": "Dinner",
+              "target_calories": 624.6,
+              "foods": [
+                {
+                  "food_id": "L011",
+                  "food_name": "Curd Rice",
+                  "portion_g": 260,
+                  "serving": {
+                    "default_g": 300.0,
+                    "min_g": 250.0,
+                    "max_g": 350.0
+                  },
+                  "min_serving_g": 250.0,
+                  "max_serving_g": 350.0,
+                  "ingredients": [
+                    "basmati_rice",
+                    "yogurt",
+                    "green_chilies",
+                    "ginger",
+                    "mustard_seeds",
+                    "curry_leaves",
+                    "ghee"
+                  ],
+                  "allergens": [
+                    "milk",
+                    "gluten"
+                  ],
+                  "diet_type": "Vegetarian",
+                  "nutrition": {
+                    "calories": 312.0,
+                    "protein_g": 7.8,
+                    "carbs_g": 57.2,
+                    "fat_g": 5.2,
+                    "fiber_g": 2.6
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                },
+                {
+                  "food_id": "D003",
+                  "food_name": "Butternut Squash Curry",
+                  "portion_g": 260,
+                  "serving": {
+                    "default_g": 250.0,
+                    "min_g": 200.0,
+                    "max_g": 300.0
+                  },
+                  "min_serving_g": 200.0,
+                  "max_serving_g": 300.0,
+                  "ingredients": [
+                    "butternut_squash",
+                    "onion",
+                    "ginger",
+                    "garlic",
+                    "cumin",
+                    "turmeric",
+                    "coconut_milk",
+                    "oil"
+                  ],
+                  "allergens": [
+                    "None"
+                  ],
+                  "diet_type": "Vegan",
+                  "nutrition": {
+                    "calories": 312.0,
+                    "protein_g": 5.2,
+                    "carbs_g": 46.8,
+                    "fat_g": 13.0,
+                    "fiber_g": 5.2
+                  },
+                  "ranking_score": 2,
+                  "ranking_reasons": [
+                    "suitable for samagni"
+                  ],
+                  "avoid_or_limit_when": [
+                    "none"
+                  ]
+                }
+              ],
+              "actual_calories": 624.0,
+              "meal_total": {
+                "calories": 624.0,
+                "protein_g": 13.0,
+                "carbohydrates_g": 104.0,
+                "fat_g": 18.2,
+                "fiber_g": 7.8
+              }
+            }
+          ],
+          "daily_total": {
+            "calories": 2077.5,
+            "protein_g": 61.1,
+            "carbohydrates_g": 380.9,
+            "fat_g": 38.4,
+            "fiber_g": 33.3
+          }
+        }
+      ],
+      "calculated_total": {
+        "calories": 14487.1,
+        "protein_g": 609.1,
+        "carbohydrates_g": 2178.0,
+        "fat_g": 376.5,
+        "fiber_g": 241.4
+      }
+    },
+    "nutrition_total": {
+      "calories": 14487.1,
+      "protein_g": 609.1,
+      "carbohydrates_g": 2178.0,
+      "fat_g": 376.5,
+      "fiber_g": 241.4
+    },
+    "weekly_totals": [
+      {
+        "week": 1,
+        "days": 7,
+        "totals": {
+          "calories": 14487.1,
+          "protein_g": 609.1,
+          "carbohydrates_g": 2178.0,
+          "fat_g": 376.5,
+          "fiber_g": 241.4
+        }
+      }
+    ],
+    "target_versus_actual": [
+      {
+        "day": 1,
+        "difference": {
+          "calories": -27.2,
+          "protein_g": 4.9,
+          "carbohydrates_g": 6.4,
+          "fat_g": -8.7,
+          "fiber_g": -1.8
+        }
+      },
+      {
+        "day": 2,
+        "difference": {
+          "calories": -7.9,
+          "protein_g": -8.2,
+          "carbohydrates_g": 92.9,
+          "fat_g": -35.7,
+          "fiber_g": 14.3
+        }
+      },
+      {
+        "day": 3,
+        "difference": {
+          "calories": -25.6,
+          "protein_g": 4.7,
+          "carbohydrates_g": -7.1,
+          "fat_g": -4.2,
+          "fiber_g": 8.9
+        }
+      },
+      {
+        "day": 4,
+        "difference": {
+          "calories": -42.9,
+          "protein_g": -5.6,
+          "carbohydrates_g": -19.9,
+          "fat_g": 6.8,
+          "fiber_g": -2.6
+        }
+      },
+      {
+        "day": 5,
+        "difference": {
+          "calories": 19.4,
+          "protein_g": 10.5,
+          "carbohydrates_g": -13.8,
+          "fat_g": 2.6,
+          "fiber_g": 2.8
+        }
+      },
+      {
+        "day": 6,
+        "difference": {
+          "calories": 2.4,
+          "protein_g": -20.5,
+          "carbohydrates_g": 115.0,
+          "fat_g": -39.1,
+          "fiber_g": 6.5
+        }
+      },
+      {
+        "day": 7,
+        "difference": {
+          "calories": -4.4,
+          "protein_g": -32.6,
+          "carbohydrates_g": 110.3,
+          "fat_g": -31.0,
+          "fiber_g": 3.3
+        }
+      }
+    ],
+    "assessment_checks": {
+      "prakriti": "Preliminary AI-based Assessment - Doctor Verification Required",
+      "vikriti": "Preliminary AI-based Assessment - Doctor Verification Required",
+      "agni": "Preliminary AI-based Assessment - Doctor Verification Required"
+    },
+    "status": "REVIEW_REQUIRED",
+    "warnings": [
+      "REVIEW REQUIRED: significant dietary restrictions is unknown; record an explicit none or not applicable when confirmed."
+    ],
+    "failed_checks": [],
+    "report_status": "AI Draft",
+    "report_version": "1.0",
+    "generated_date": "Not provided",
+    "last_updated_date": "Not provided",
+    "can_finalize": false,
+    "diet_validation": {
+      "valid": true,
+      "checks": {
+        "food_data": "PASS",
+        "meal_structure": "PASS",
+        "nutrition": "PASS",
+        "patient_constraints": "PASS",
+        "ayurvedic_evidence": "PASS"
+      },
+      "issues": []
+    },
+    "draft_view_allowed": true
+  },
+  "validation_status": "REVIEW_REQUIRED",
+  "validation_warnings": [
+    "REVIEW REQUIRED: significant dietary restrictions is unknown; record an explicit none or not applicable when confirmed."
+  ],
+  "rag_status": {
+    "available": true,
+    "status": "retrieved",
+    "embedding_count": 1532,
+    "fallback": false,
+    "evidence_count": 5
+  },
+  "doctor_status": "PENDING",
+  "workflow_status": "PENDING_DOCTOR_REVIEW",
+  "created_at": "2026-10-30T17:25:14.006025+05:30",
+  "updated_at": "2026-10-30T17:25:14.006032+05:30"
+}

@@ -1,0 +1,26 @@
+{
+  "D:\\VedAmrit": {
+    "originalFiles": 480,
+    "unchanged": 476,
+    "modified": [
+      "app\\src\\test\\java\\com\\example\\vedaahar\\voice\\VoiceGatewayHttpTest.kt",
+      "backend\\apps\\voice_gateway\\tests.py",
+      "backend\\apps\\voice_gateway\\views.py",
+      "docs\\VEDAMRIT_VOICE_INTEGRATION_PLAN.md"
+    ],
+    "added": [
+      "docs\\PHASE_6_LIVE_VOICE_INTEGRATION.md",
+      "scripts\\drive_voice_phase6.py",
+      "scripts\\run_voice_phase6.py"
+    ]
+  },
+  "D:\\vedamrit-voice-assistant": {
+    "originalFiles": 97,
+    "unchanged": 95,
+    "modified": [
+      "voice_service\\assessment\\interpreter.py",
+      "tests\\service\\test_interpreter.py"
+    ],
+    "added": []
+  }
+}

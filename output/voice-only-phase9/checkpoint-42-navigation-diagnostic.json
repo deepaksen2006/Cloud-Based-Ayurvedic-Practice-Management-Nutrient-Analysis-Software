@@ -1,0 +1,21 @@
+{
+  "same_dedicated_patient": true,
+  "retained_components": {
+    "prakriti": 21,
+    "vikriti": 21
+  },
+  "draft_counts": {},
+  "agni_result_present": false,
+  "static_public_controls_and_prompts": [
+    "Record answer",
+    "Recognized transcript",
+    "Confirm answer",
+    "Retry",
+    "Type Instead"
+  ],
+  "progress_labels": [],
+  "visible_packages": [
+    "com.vedamrit"
+  ],
+  "confirmation_tapped": false
+}

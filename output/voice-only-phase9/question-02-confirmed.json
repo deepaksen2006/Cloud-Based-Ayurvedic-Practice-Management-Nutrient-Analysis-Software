@@ -1,0 +1,16 @@
+{
+  "question": 2,
+  "canonical_option": "B",
+  "language": "hi",
+  "confirmed_count": 2,
+  "stored_prakriti": {
+    "1": "A",
+    "2": "B"
+  },
+  "agent_confirmation_tapped_once": true,
+  "next_question_number": 3,
+  "next_question_matches_hindi_catalog": true,
+  "next_hindi_prompt": "\u0906\u092a \u0906\u092e \u0924\u094c\u0930 \u092a\u0930 \u0915\u093f\u0938 \u0924\u0930\u0939 \u0939\u093f\u0932\u0924\u0947-\u0921\u0941\u0932\u0924\u0947 \u0939\u0948\u0902?",
+  "next_english_prompt": "How do you usually move?",
+  "raw_transcript_exported": false
+}

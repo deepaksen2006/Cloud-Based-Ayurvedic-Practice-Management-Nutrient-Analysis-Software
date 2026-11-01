@@ -1,0 +1,12 @@
+{
+  "dedicated_patient_verified": true,
+  "saved_total": 43,
+  "completed_choices_retained": 42,
+  "agni_saved_choices": 1,
+  "prior_results_unchanged": true,
+  "current_question": 44,
+  "current_question_id": "2",
+  "question_prompt_visible": false,
+  "progress_visible": false,
+  "confirmation_tapped": false
+}

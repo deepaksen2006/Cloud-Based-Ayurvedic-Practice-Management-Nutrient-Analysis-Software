@@ -1,0 +1,15 @@
+{
+  "question": 53,
+  "component": "agni",
+  "question_id": "11",
+  "candidate": "mandagni",
+  "approved_option": "mandagni",
+  "transcript_present": true,
+  "transcript_characters": 11,
+  "confirm_enabled": true,
+  "saved_before": 52,
+  "confirmation_tapped": false,
+  "physically_spoken_user_attested": true,
+  "complete_audio_user_attested": true,
+  "raw_transcript_exported": false
+}

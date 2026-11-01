@@ -1,0 +1,12 @@
+{
+  "before_saved_count": 0,
+  "canonical_candidates": [
+    "A"
+  ],
+  "transcript_visible": true,
+  "save_error_visible": false,
+  "enabled_confirm": true,
+  "agent_confirmation_tapped": true,
+  "after_saved_count": 1,
+  "saved_question_1_option": "A"
+}

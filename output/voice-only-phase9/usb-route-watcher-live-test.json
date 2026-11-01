@@ -1,0 +1,10 @@
+{
+  "watcher_restored_missing_route": true,
+  "elapsed_seconds": 3.08,
+  "guarded_normal_django_pid": 13604,
+  "private_inference_port_forwarded": false,
+  "app_controls_touched": false,
+  "models_or_backend_restarted": false,
+  "new_recordings": 0,
+  "new_confirmations": 0
+}

@@ -1,0 +1,493 @@
+{
+  "task": "4.2G",
+  "stage": "A_COMPLETE; B_PENDING_AUTHENTIC_PHOTOS_AND_RIGHTS",
+  "review_date": "2026-10-28",
+  "timezone": "Asia/Kolkata",
+  "photo_search_download_or_generation_performed": false,
+  "authentic_photos_supplied": 0,
+  "real_photo_rendering_verified": false,
+  "stage_a_configuration": {
+    "local_photos_enabled": false,
+    "active_manifest_present": false,
+    "example_count": 7,
+    "example_statuses": [
+      "DRAFT",
+      "DRAFT",
+      "DRAFT",
+      "DRAFT",
+      "DRAFT",
+      "DRAFT",
+      "DRAFT"
+    ],
+    "example_errors": [],
+    "image_files_present": 0,
+    "database_access_disabled": true
+  },
+  "photo_mappings": [
+    {
+      "search_city": "Udaipur",
+      "osm_city": "",
+      "osm_state": "Rajasthan",
+      "canonical_identifier": "osm:node:6734493685",
+      "osm_type": "node",
+      "osm_id": 6734493685,
+      "name": "Madan Mohan Malvia Government Ayurveda College and Hospital, Udaipur",
+      "address": "Ambamata Scheme - A Rd,Udaipur",
+      "latitude": 24.588557,
+      "longitude": 73.6795457,
+      "expected_relative_file": "udaipur/node_6734493685.jpg",
+      "review_status": "DRAFT",
+      "file_present": false
+    },
+    {
+      "search_city": "Udaipur",
+      "osm_city": "",
+      "osm_state": "Rajasthan",
+      "canonical_identifier": "osm:node:7686699318",
+      "osm_type": "node",
+      "osm_id": 7686699318,
+      "name": "Dr. Yogeshwar Ayurvedic Clinic",
+      "address": "Shri Nagar Colony, Udaipur",
+      "latitude": 24.5632449,
+      "longitude": 73.7055814,
+      "expected_relative_file": "udaipur/node_7686699318.jpg",
+      "review_status": "DRAFT",
+      "file_present": false
+    },
+    {
+      "search_city": "Jaipur",
+      "osm_city": "",
+      "osm_state": "Rajasthan",
+      "canonical_identifier": "osm:node:7698578011",
+      "osm_type": "node",
+      "osm_id": 7698578011,
+      "name": "Chakrapani Ayurveda Clinic & Research Centre",
+      "address": "Shanti Path",
+      "latitude": 26.890818,
+      "longitude": 75.8176907,
+      "expected_relative_file": "jaipur/node_7698578011.jpg",
+      "review_status": "DRAFT",
+      "file_present": false
+    },
+    {
+      "search_city": "Jaipur",
+      "osm_city": "",
+      "osm_state": "Rajasthan",
+      "canonical_identifier": "osm:node:7698409990",
+      "osm_type": "node",
+      "osm_id": 7698409990,
+      "name": "Ayurvedic Hospital",
+      "address": "Krishna Puri, Jamuna Nagar, Sodala",
+      "latitude": 26.9092879,
+      "longitude": 75.7706864,
+      "expected_relative_file": "jaipur/node_7698409990.jpg",
+      "review_status": "DRAFT",
+      "file_present": false
+    },
+    {
+      "search_city": "Jaipur",
+      "osm_city": "",
+      "osm_state": "Rajasthan",
+      "canonical_identifier": "osm:node:7694995659",
+      "osm_type": "node",
+      "osm_id": 7694995659,
+      "name": "Aayurved Clinic",
+      "address": "Shrinath Vihar, Baldeogarh",
+      "latitude": 26.8985199,
+      "longitude": 75.885527,
+      "expected_relative_file": "jaipur/node_7694995659.jpg",
+      "review_status": "DRAFT",
+      "file_present": false
+    },
+    {
+      "search_city": "Jaipur",
+      "osm_city": "",
+      "osm_state": "Rajasthan",
+      "canonical_identifier": "osm:node:7698135327",
+      "osm_type": "node",
+      "osm_id": 7698135327,
+      "name": "Anurag Ayurveda Clinic",
+      "address": "Near Mansarovar Metro Station",
+      "latitude": 26.8779972,
+      "longitude": 75.7414491,
+      "expected_relative_file": "jaipur/node_7698135327.jpg",
+      "review_status": "DRAFT",
+      "file_present": false
+    },
+    {
+      "search_city": "Jaipur",
+      "osm_city": "",
+      "osm_state": "Rajasthan",
+      "canonical_identifier": "osm:node:7695123049",
+      "osm_type": "node",
+      "osm_id": 7695123049,
+      "name": "Bhagwati Ayurveda & Panchkarma Research Centre",
+      "address": "Jagatpura",
+      "latitude": 26.8097423,
+      "longitude": 75.8672891,
+      "expected_relative_file": "jaipur/node_7695123049.jpg",
+      "review_status": "DRAFT",
+      "file_present": false
+    }
+  ],
+  "manifest_example_validation": {
+    "manifest_errors": [],
+    "approved_count": 0,
+    "entries": [
+      {
+        "identity": "osm:node:6734493685",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7686699318",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7698578011",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7698409990",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7694995659",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7698135327",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      },
+      {
+        "identity": "osm:node:7695123049",
+        "approved": false,
+        "errors": [
+          "UNAPPROVED",
+          "INCOMPLETE_USAGE_RIGHTS",
+          "INCOMPLETE_HUMAN_REVIEW",
+          "APPROVAL_IDENTITY_MISMATCH",
+          "IMAGE_MISSING",
+          "APPROVAL_FILE_HASH_MISMATCH"
+        ],
+        "candidate_file_sha256": "",
+        "width": null,
+        "height": null
+      }
+    ]
+  },
+  "api": {
+    "new_optional_field": "local_photo",
+    "default": null,
+    "legacy_photo_field_preserved": true,
+    "image_endpoint": "GET/HEAD /api/care/discovery/hospital-images/<type>/<id>/<sha256>/",
+    "checks": [
+      "feature gate",
+      "exact type and ID",
+      "real file/format/dimensions/size",
+      "safe relative path, no symlink/junction",
+      "rights and human attestations",
+      "approved OSM identity",
+      "approved original SHA-256",
+      "sanitized delivery digest"
+    ],
+    "cache": "ETag, max-age=0, must-revalidate; approval checked before 304; local metadata attached after OSM cache",
+    "public_filesystem_paths_or_provider_credentials_exposed": false
+  },
+  "android": {
+    "source": "approved local endpoint on configured discovery origin only; other image fields are not automatic fallbacks",
+    "layout": "rounded proportional thumbnail; wrapping name; compact address/distance/source/Directions; 144dp bottom scroll padding",
+    "landing_screen_changed_by_this_stage": false,
+    "production_photo_test_data_added": false,
+    "photo_fixture_type": "isolated geometric color bitmaps only"
+  },
+  "tests": {
+    "django_full": {
+      "total": 312,
+      "passed": 302,
+      "skipped": 10,
+      "failures": 0,
+      "local_photo_tests_included": 19,
+      "skip_reasons": [
+        "7 PostgreSQL race tests require isolated PostgreSQL",
+        "3 real RAG/agent/PDF tests are opt-in"
+      ]
+    },
+    "android_unit": {
+      "tests": 222,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "oneplus_regression": {
+      "total": 29,
+      "passed": 29,
+      "failures": 0,
+      "classes": {
+        "CommunityCareScreenTest": 11,
+        "DoctorDirectoryScreenTest": 5,
+        "AppointmentScreenTest": 11,
+        "LiveHospitalFinderTest": 2
+      }
+    },
+    "focused_live_city_with_bottom_bar_and_maps": {
+      "total": 2,
+      "passed": 2,
+      "failures": 0
+    },
+    "authentic_photo_rendering": "NOT RUN / BLOCKED pending supplied authentic photo plus rights and human approval",
+    "approved_bitmap_fixture_rendering": "PASS (not an authentic hospital photograph)",
+    "lint": {
+      "errors": 3,
+      "warnings": 108,
+      "hints": 1,
+      "new_findings": 0,
+      "existing_errors": [
+        "PublicPdfDownloads.kt:55 NewApi",
+        "themes.xml:8 NewApi",
+        "PatientProfileScreen.kt:955 ViewModelConstructorInComposable"
+      ]
+    },
+    "migration_check": "No changes detected; no live migrations applied"
+  },
+  "phone_evidence": [
+    {
+      "query": "Udaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 2,
+      "error": null,
+      "provider_positive_path": true,
+      "display_verified": true,
+      "results": [
+        {
+          "osm_id": "osm:node:6734493685",
+          "name": "Madan Mohan Malvia Government Ayurveda College and Hospital, Udaipur",
+          "address": "Ambamata Scheme - A Rd,Udaipur",
+          "latitude": 24.588557,
+          "longitude": 73.6795457,
+          "distance_km": 1.2871,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=24.5885570,73.6795457",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7686699318",
+          "name": "Dr. Yogeshwar Ayurvedic Clinic",
+          "address": "Shri Nagar Colony, Udaipur",
+          "latitude": 24.5632449,
+          "longitude": 73.7055814,
+          "distance_km": 2.6039,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=24.5632449,73.7055814",
+          "licensed_photo_reference_present": false
+        }
+      ],
+      "stage_a_no_local_photos": true,
+      "last_directions_above_bottom_nav": true,
+      "displayed_result_count": 2,
+      "directions": {
+        "osm_id": "osm:node:6734493685",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=24.5885570,73.6795457",
+        "opened": true
+      }
+    },
+    {
+      "query": "Jaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 5,
+      "error": null,
+      "provider_positive_path": true,
+      "display_verified": true,
+      "results": [
+        {
+          "osm_id": "osm:node:7698578011",
+          "name": "Chakrapani Ayurveda Clinic & Research Centre",
+          "address": "Shanti Path",
+          "latitude": 26.890818,
+          "longitude": 75.8176907,
+          "distance_km": 2.7428,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8908180,75.8176907",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7698409990",
+          "name": "Ayurvedic Hospital",
+          "address": "Krishna Puri, Jamuna Nagar, Sodala",
+          "latitude": 26.9092879,
+          "longitude": 75.7706864,
+          "distance_km": 4.8375,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.9092879,75.7706864",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7694995659",
+          "name": "Aayurved Clinic",
+          "address": "Shrinath Vihar, Baldeogarh",
+          "latitude": 26.8985199,
+          "longitude": 75.885527,
+          "distance_km": 6.862,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8985199,75.8855270",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7698135327",
+          "name": "Anurag Ayurveda Clinic",
+          "address": "Near Mansarovar Metro Station",
+          "latitude": 26.8779972,
+          "longitude": 75.7414491,
+          "distance_km": 8.7445,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8779972,75.7414491",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7695123049",
+          "name": "Bhagwati Ayurveda & Panchkarma Research Centre",
+          "address": "Jagatpura",
+          "latitude": 26.8097423,
+          "longitude": 75.8672891,
+          "distance_km": 12.6942,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8097423,75.8672891",
+          "licensed_photo_reference_present": false
+        }
+      ],
+      "stage_a_no_local_photos": true,
+      "last_directions_above_bottom_nav": true,
+      "displayed_result_count": 5,
+      "directions": {
+        "osm_id": "osm:node:7698578011",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=26.8908180,75.8176907",
+        "opened": true
+      }
+    }
+  ],
+  "apk_installation": [
+    {
+      "package": "com.vedamrit",
+      "built_sha256": "bac8cc045d8a9ffd0ad2107681ba533211846659165e4dc70d04bc5db5987d0d",
+      "installed_sha256": "bac8cc045d8a9ffd0ad2107681ba533211846659165e4dc70d04bc5db5987d0d",
+      "match": true
+    },
+    {
+      "package": "com.vedamrit.test",
+      "built_sha256": "6ed2a4d1e962a641af15087005c179fb66cd43ebf7f67de4f0a072b6d87c920d",
+      "installed_sha256": "6ed2a4d1e962a641af15087005c179fb66cd43ebf7f67de4f0a072b6d87c920d",
+      "match": true
+    }
+  ],
+  "app_data_retained": true,
+  "live_preservation": {
+    "transaction_read_only": "on",
+    "protected_model_count": 10,
+    "changed_directory_models": [],
+    "changed_private_count_timestamp_metadata": [
+      "agentic_reports.PatientProfile"
+    ],
+    "private_row_contents_compared": false,
+    "private_metadata_changes": {
+      "agentic_reports.PatientProfile": {
+        "before": {
+          "count": 2,
+          "created_at": "2026-10-25 20:09:53.353113+00:00",
+          "updated_at": "2026-10-28 05:09:11.520517+00:00"
+        },
+        "after": {
+          "count": 2,
+          "created_at": "2026-10-25 20:09:53.353113+00:00",
+          "updated_at": "2026-10-28 05:58:04.924670+00:00"
+        }
+      }
+    },
+    "private_metadata_change_cause": "Unknown; available request logs did not establish the writer",
+    "target_unchanged": true,
+    "target": {
+      "verification_status": "DRAFT",
+      "revision": 3,
+      "booking_enabled": false,
+      "location_status": "APPROVED",
+      "approved_location_id": 61,
+      "latitude": "24.588336",
+      "longitude": "73.679142"
+    },
+    "enabled_hospital_count": 0,
+    "migration_history_unchanged": true
+  },
+  "intentional_live_business_writes_or_schema_changes_by_task": false,
+  "complete_private_data_preservation_proven": false,
+  "changed_private_table": "agentic_reports_patientprofile",
+  "available_profile_log_audit": {
+    "available_logs_scanned": 9,
+    "profile_request_metadata": []
+  },
+  "commit_or_push_performed": false,
+  "stage_b_next_steps": [
+    "Provide actual files at exact mapped names",
+    "Document source/owner/license or explicit permission and public credit",
+    "Run file validator; perform real human photo identity/rights review",
+    "Bind approval to OSM identity and original file SHA-256",
+    "Explicitly enable local photos only after review",
+    "Retest real image rendering/credit/URL and directions on OnePlus"
+  ]
+}

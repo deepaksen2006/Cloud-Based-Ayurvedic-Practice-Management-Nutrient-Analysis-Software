@@ -1,0 +1,30 @@
+{
+  "actual_android_sync_status": "SYNCED",
+  "assessment_id": 5,
+  "assessment_version": "4c69ed8d2e6673cfb32bf1dcb9c41d66d22edefde766429bfde6ab87fa9acebf",
+  "profile_version": "79824c529b5f18f474c6d6bb9f7a4964c79326e167c304bf14031190ee5f9178",
+  "assessment_list_count": 1,
+  "previous_assessment_count": 0,
+  "exact_native_result_matches": {
+    "prakriti": true,
+    "vikriti": true,
+    "agni": true
+  },
+  "jwt_authentication": true,
+  "current_patient_only": true,
+  "new_assessment_created_without_overwriting_old": true,
+  "plan_count_before_generation": 0,
+  "gateway_capabilities_http": 200,
+  "private_health_http": 200,
+  "api_assessment_writes_by_validation_script": false,
+  "android_sync_ack_read_before_usb_drop": true,
+  "current_device_connection": "disconnected_during_API_check",
+  "patient_isolation": {
+    "other_synthetic_account_login_available": true,
+    "cross_patient_live_checks": "PASS",
+    "other_account_does_not_list_current_assessment": true,
+    "foreign_signed_voice_context_http": 404,
+    "other_account_assessment_count": 0,
+    "patient_record_writes": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "same_signing_certificate": true,
+  "debug_socket_host": "127.0.0.1",
+  "canonical_origin_unchanged": true,
+  "adb_reverse": "tcp:8000 -> normal Django tcp:8000",
+  "apk_updated_without_clearing_data": true,
+  "existing_clinical_files_unchanged": 11
+}

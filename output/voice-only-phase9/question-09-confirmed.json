@@ -1,0 +1,12 @@
+{
+  "question": 9,
+  "canonical_option": "B",
+  "confirmation_source": "user phone confirmation before inspection",
+  "complete_audio_user_attested": true,
+  "gateway_asr_and_interpretation_http": 200,
+  "prior_eight_unchanged": true,
+  "saved_count": 9,
+  "next_question": 10,
+  "proposal_directly_observed": false,
+  "agent_confirmations": 0
+}

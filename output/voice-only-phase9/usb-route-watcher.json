@@ -1,0 +1,8 @@
+{
+  "utc": "2026-10-31T11:48:55.288221+00:00",
+  "event": "stopped_after_phase9_completion",
+  "serial": "6dea27cd",
+  "guarded_backend_pid": 23712,
+  "port": 8000,
+  "live_services_left_running": true
+}

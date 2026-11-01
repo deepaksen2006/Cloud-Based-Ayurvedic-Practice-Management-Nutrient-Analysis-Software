@@ -1,0 +1,65 @@
+{
+  "question": 42,
+  "component": "vikriti",
+  "question_id": "K7",
+  "candidate": "very_often",
+  "saved_count": 42,
+  "confirmation_tapped_by_agent_in_original_command": true,
+  "additional_confirmation_during_recovery": false,
+  "complete_audio_user_attested": true,
+  "receipt_count": 2,
+  "retained_canonical_choices": 42,
+  "editable_vikriti_draft_cleared": true,
+  "prior_prakriti_result_unchanged": true,
+  "native_vikriti_result": {
+    "answers": {
+      "V1": "not_at_all",
+      "V2": "not_at_all",
+      "V3": "not_at_all",
+      "V4": "not_at_all",
+      "V5": "not_at_all",
+      "V6": "very_often",
+      "V7": "not_at_all",
+      "P1": "not_at_all",
+      "P2": "somewhat",
+      "P3": "not_at_all",
+      "P4": "not_at_all",
+      "P5": "not_at_all",
+      "P6": "somewhat",
+      "P7": "somewhat",
+      "K1": "somewhat",
+      "K2": "not_at_all",
+      "K3": "not_at_all",
+      "K4": "not_at_all",
+      "K5": "not_at_all",
+      "K6": "not_at_all",
+      "K7": "very_often"
+    },
+    "scores": {
+      "Vata": 11,
+      "Pitta": 13,
+      "Kapha": 13
+    },
+    "severities": {
+      "Vata": "Low",
+      "Pitta": "Low",
+      "Kapha": "Low"
+    },
+    "percentages": {
+      "Vata": 14.3,
+      "Pitta": 21.4,
+      "Kapha": 21.4
+    },
+    "dominantDosha": "Kapha",
+    "completedAtMillis": 1793441220482,
+    "prakritiType": "Pitta-Vata"
+  },
+  "next_question": 43,
+  "next_component": "agni",
+  "next_question_id": "1",
+  "next_english_prompt": "Which option best describes how well you digest food?",
+  "next_question_opened": true,
+  "scoring_parity": "pending",
+  "navigation_note": "Extra scroll revealed correct next header and 42/53; no app fix or duplicate confirmation",
+  "raw_transcript_exported": false
+}

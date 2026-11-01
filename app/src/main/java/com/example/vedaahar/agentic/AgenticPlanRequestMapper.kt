@@ -8,6 +8,7 @@ import com.example.vedaahar.network.dto.AgenticPlanRequest
 import com.example.vedaahar.network.dto.CanonicalAssessmentDto
 import com.example.vedaahar.profile.PatientProfileStore
 import com.example.vedaahar.profile.StoredPatientProfile
+import com.example.vedaahar.profile.normalizePatientGender
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -54,7 +55,7 @@ object AgenticPlanRequestMapper {
         profile: StoredPatientProfile
     ): AgenticRequestMappingResult {
         val missing = mutableListOf<String>()
-        val gender = profile.gender.trim().lowercase()
+        val gender = normalizePatientGender(profile.gender)
         val dietaryPreference = profile.dietaryPreference.trim().lowercase()
         val age = profile.age.trim().toIntOrNull()
         val heightCm = profile.heightCm.trim().toFloatOrNull()

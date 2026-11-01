@@ -1,0 +1,16 @@
+{
+  "main_apk_same_signing_identity": true,
+  "updated_without_data_clear": true,
+  "hindi_prompt_matches_catalog": true,
+  "all_three_hindi_options_match_catalog": true,
+  "hindi_play_button_visible": true,
+  "unreviewed_preview_banner_visible": true,
+  "english_switch_restores_exact_native_prompt": true,
+  "progress_after_switch": 1,
+  "progress_after_force_stop_and_reopen": 1,
+  "existing_clinical_file_hashes_unchanged": 15,
+  "new_recordings": 0,
+  "new_confirmations": 0,
+  "human_audio_review": "pending",
+  "diagnostic_note": "Earlier inline PowerShell-to-Python Hindi literal assertion was corrected to use UTF-8 JSON wording and ASCII control suffix; no application change was needed."
+}

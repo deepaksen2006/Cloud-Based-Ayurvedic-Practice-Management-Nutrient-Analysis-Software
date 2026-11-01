@@ -1,0 +1,89 @@
+{
+  "before_fix": false,
+  "public_questions_only": true,
+  "audio_saved": false,
+  "results": [
+    {
+      "fixture": "short_question",
+      "characters": 31,
+      "text_sha256": "6b34a16546cbe7a36a449d7cfde9ef921512289aa2e5431ed6303f81312595b4",
+      "success": true,
+      "wav_bytes": 86928,
+      "sample_rate": 22050,
+      "duration_seconds": 1.9701133786848073,
+      "seconds": 0.2453
+    },
+    {
+      "fixture": "actual_question_and_options",
+      "characters": 213,
+      "text_sha256": "317e442d3361f65336c0d773275634ea707b47216929c0ea8a1b9f1e78ddd03e",
+      "success": true,
+      "wav_bytes": 689542,
+      "sample_rate": 22050,
+      "duration_seconds": 15.634829931972789,
+      "seconds": 0.6881
+    },
+    {
+      "fixture": "longest_native_question_and_options",
+      "characters": 350,
+      "text_sha256": "cd31367b0924b44fe5a2fd5d67d983e9f3703a4060bee76eb3b42d228081b16e",
+      "success": true,
+      "wav_bytes": 990654,
+      "sample_rate": 22050,
+      "duration_seconds": 22.4627664399093,
+      "seconds": 0.928
+    },
+    {
+      "fixture": "repeated_actual_question",
+      "characters": 213,
+      "text_sha256": "317e442d3361f65336c0d773275634ea707b47216929c0ea8a1b9f1e78ddd03e",
+      "success": true,
+      "wav_bytes": 689542,
+      "sample_rate": 22050,
+      "duration_seconds": 15.634829931972789,
+      "seconds": 0.6576
+    }
+  ],
+  "subprocess_diagnostics": [
+    {
+      "executable": "windows_speech_host.exe",
+      "shell": false,
+      "encoded_command": false,
+      "timeout": 15,
+      "returncode": 0,
+      "stdout_bytes": 86928,
+      "stderr_bytes": 0,
+      "seconds": 0.196
+    },
+    {
+      "executable": "windows_speech_host.exe",
+      "shell": false,
+      "encoded_command": false,
+      "timeout": 15,
+      "returncode": 0,
+      "stdout_bytes": 689542,
+      "stderr_bytes": 0,
+      "seconds": 0.2198
+    },
+    {
+      "executable": "windows_speech_host.exe",
+      "shell": false,
+      "encoded_command": false,
+      "timeout": 15,
+      "returncode": 0,
+      "stdout_bytes": 990654,
+      "stderr_bytes": 0,
+      "seconds": 0.2656
+    },
+    {
+      "executable": "windows_speech_host.exe",
+      "shell": false,
+      "encoded_command": false,
+      "timeout": 15,
+      "returncode": 0,
+      "stdout_bytes": 689542,
+      "stderr_bytes": 0,
+      "seconds": 0.238
+    }
+  ]
+}

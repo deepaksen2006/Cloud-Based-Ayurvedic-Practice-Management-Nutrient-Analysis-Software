@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "physically_spoken_and_confirmed": 42,
+  "typed_answers": 0,
+  "complete_audio_user_attestations": 42,
+  "retained_answers": 42,
+  "receipt_count": 2,
+  "native_scoring_parity": {
+    "prakriti": true,
+    "vikriti": true
+  },
+  "native_vikriti_result": {
+    "answers": {
+      "V1": "not_at_all",
+      "V2": "not_at_all",
+      "V3": "not_at_all",
+      "V4": "not_at_all",
+      "V5": "not_at_all",
+      "V6": "very_often",
+      "V7": "not_at_all",
+      "P1": "not_at_all",
+      "P2": "somewhat",
+      "P3": "not_at_all",
+      "P4": "not_at_all",
+      "P5": "not_at_all",
+      "P6": "somewhat",
+      "P7": "somewhat",
+      "K1": "somewhat",
+      "K2": "not_at_all",
+      "K3": "not_at_all",
+      "K4": "not_at_all",
+      "K5": "not_at_all",
+      "K6": "not_at_all",
+      "K7": "very_often"
+    },
+    "scores": {
+      "Vata": 11,
+      "Pitta": 13,
+      "Kapha": 13
+    },
+    "severities": {
+      "Vata": "Low",
+      "Pitta": "Low",
+      "Kapha": "Low"
+    },
+    "percentages": {
+      "Vata": 14.3,
+      "Pitta": 21.4,
+      "Kapha": 21.4
+    },
+    "dominantDosha": "Kapha",
+    "completedAtMillis": 1793441220482,
+    "prakritiType": "Pitta-Vata"
+  },
+  "prior_prakriti_unchanged": true,
+  "earlier_clinical_preference_hashes_preserved": 13,
+  "next_question": 43,
+  "next_component": "agni",
+  "next_question_id": "1",
+  "agni_answers_saved": 0,
+  "navigation_header_verified_after_extra_scroll": true,
+  "additional_confirmation_in_recovery": false,
+  "app_restart_at_this_checkpoint": false,
+  "earlier_actual_restart_passed_at_checkpoint": 21,
+  "evidence": [
+    "checkpoint-42-native.json",
+    "checkpoint-42-scoring-parity.json",
+    "checkpoint-42-preservation.json",
+    "checkpoint-42-header-observation.json"
+  ]
+}

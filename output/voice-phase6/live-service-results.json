@@ -1,0 +1,158 @@
+{
+  "started_utc": "2026-10-29T10:06:34.260695+00:00",
+  "stage": "ready-for-device",
+  "live_database_used": false,
+  "stores_audio_or_transcripts": false,
+  "checks": {
+    "authenticated_django_to_real_service": true,
+    "en_synthetic_real_models": {
+      "profile": "whisper_en",
+      "transcribed": true,
+      "transcript_matches_fixture": true,
+      "interpret_status": "matched",
+      "option_id": "B",
+      "requires_confirmation": true,
+      "synthetic_audio": true,
+      "expected_candidate": true
+    },
+    "en_foreign_context_rejected": true,
+    "en_question_playback": "blocked_in_prior_run_by_Windows_Defender",
+    "hi_synthetic_real_models": {
+      "profile": "indicconformer_hi",
+      "transcribed": true,
+      "transcript_matches_fixture": false,
+      "interpret_status": "no_match",
+      "option_id": null,
+      "requires_confirmation": false,
+      "synthetic_audio": true,
+      "expected_candidate": false
+    },
+    "hi_foreign_context_rejected": true,
+    "hi_question_playback_status": 422
+  },
+  "timings_seconds": {
+    "voice_startup_all_four_profiles": 61.75,
+    "health": 0.0017,
+    "service_capabilities": 0.0023,
+    "private_auth_rejection": 0.0009,
+    "register_patient": 0.4157,
+    "login_patient": 0.3808,
+    "register_other": 0.3792,
+    "login_other": 0.4815,
+    "gateway_auth_rejection": 0.0018,
+    "gateway_capabilities": 0.0702,
+    "manifest": 0.0273,
+    "en_context": 0.03,
+    "en_synthetic_tts": 2.0332,
+    "en_gateway_transcribe": 0.5866,
+    "en_gateway_interpret": 0.0539,
+    "en_foreign_context": 0.1409,
+    "en_ambiguous": 0.0601,
+    "hi_context": 0.0353,
+    "hi_synthetic_tts": 0.451,
+    "hi_gateway_transcribe": 0.4337,
+    "hi_gateway_interpret": 0.4749,
+    "hi_foreign_context": 0.1792,
+    "hi_ambiguous": 0.3068,
+    "hi_gateway_playback": 0.0434
+  },
+  "run_directory": "build\\voice-phase6-30cae675d8a79c69",
+  "postgres_port": 63033,
+  "postgres_version": "18.6",
+  "health": {
+    "status": "live",
+    "api_version": "1"
+  },
+  "service_capabilities": {
+    "api_version": "1",
+    "languages": [
+      "hi",
+      "en"
+    ],
+    "profiles": [
+      {
+        "profile": "indicconformer_hi",
+        "model": "ai4bharat/indic-conformer-600m-multilingual",
+        "state": "ready"
+      },
+      {
+        "profile": "whisper_en",
+        "model": "base.en",
+        "state": "ready"
+      },
+      {
+        "profile": "whisper_hi",
+        "model": "medium",
+        "state": "disabled"
+      },
+      {
+        "profile": "mms_hi",
+        "model": "facebook/mms-tts-hin",
+        "state": "ready"
+      },
+      {
+        "profile": "system_speech_en",
+        "model": "Windows.System.Speech",
+        "state": "ready"
+      },
+      {
+        "profile": "ollama",
+        "model": "gemma3:4b",
+        "state": "disabled"
+      }
+    ],
+    "ready": true,
+    "audio": {
+      "mime_types": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "min_seconds": 1,
+      "max_seconds": 15,
+      "max_bytes": 524288
+    },
+    "interpretation": {
+      "deterministic": true,
+      "llm_answer_selection": false
+    },
+    "stores_audio": false
+  },
+  "gateway_capabilities": {
+    "request_id": "1f409eb7-5f0e-498b-b012-c978399833d6",
+    "protocol": "synchronous-v1",
+    "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+    "question_locales": [
+      "en"
+    ],
+    "input_locales": [
+      "hi",
+      "en"
+    ],
+    "stores_audio": false,
+    "asr": {
+      "hi": {
+        "profile": "indicconformer_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "whisper_en",
+        "state": "ready"
+      }
+    },
+    "tts": {
+      "hi": {
+        "profile": "mms_hi",
+        "state": "ready"
+      },
+      "en": {
+        "profile": "system_speech_en",
+        "state": "ready"
+      }
+    },
+    "question_help": false
+  },
+  "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b"
+}

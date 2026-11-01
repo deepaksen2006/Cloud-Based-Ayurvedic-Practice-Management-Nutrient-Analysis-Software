@@ -1,0 +1,81 @@
+{
+  "confirmed": 53,
+  "documented_attempts_lower_bound": 63,
+  "documented_repeats_lower_bound": 10,
+  "attempt_count_unknown_questions": [],
+  "repeat_count_unknown_questions": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+  ],
+  "repeat_rows": [
+    {
+      "question": 1,
+      "attempts": 2,
+      "repeats": 1,
+      "reason": "see earlier narrative"
+    },
+    {
+      "question": 2,
+      "attempts": 2,
+      "repeats": 1,
+      "reason": "Fresh recording required after approval-metadata refresh; earlier Hindi diagnostic also succeeded"
+    },
+    {
+      "question": 6,
+      "attempts": 4,
+      "repeats": 3,
+      "reason": "Deliberate negative/control recordings and clarification; physical ambiguity remained inconclusive, not proven ASR failures"
+    },
+    {
+      "question": 7,
+      "attempts": 3,
+      "repeats": 2,
+      "reason": "first silence attempt lost USB route; repeated silence false text rejected; actual final speech then confirmed"
+    },
+    {
+      "question": 31,
+      "attempts": 2,
+      "repeats": 1,
+      "reason": "Second physical capture observed after Retry; text-only interpretation probes excluded."
+    },
+    {
+      "question": 35,
+      "attempts": 2,
+      "repeats": 1,
+      "reason": "User explicitly reported one physical retry; two distinct live transcript observations recorded. RAM-only interpretation diagnostic excluded."
+    },
+    {
+      "question": 41,
+      "attempts": 2,
+      "repeats": 1,
+      "reason": "User explicitly reported one physical retry; two distinct live transcript observations recorded. RAM-only interpretation diagnostic excluded."
+    }
+  ],
+  "rows_explicitly_qualified_without_direct_proposal_evidence": [
+    9
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "date_local": "2026-10-30",
+  "workflow": "complete mixed-input 53-question assessment -> real sync -> Android agentic generation -> actual Downloads PDF -> human-confirmed opening",
+  "physical_spoken_answers": 2,
+  "physical_typed_fallback_answers": 51,
+  "all_53_spoken_answers_tested": false,
+  "jvm_tests": {
+    "passed": 270
+  },
+  "python_service_tests": {
+    "passed": 79
+  },
+  "django_tests": {
+    "run": 122,
+    "passed": 119,
+    "skipped": 3
+  },
+  "agent_engine_unittest": {
+    "passed": 51
+  },
+  "device_tests": {
+    "full_assessment": 1,
+    "storage_pdf_isolation": 17,
+    "total_passed": 18
+  },
+  "gateway_questions_validated": 53,
+  "previous_patient_clinical_files_byte_identical": true,
+  "preexisting_source_files_unchanged": {
+    "D:\\VedAmrit": {
+      "audited_original_files": 502,
+      "unchanged": 502,
+      "changed": [],
+      "missing": []
+    },
+    "D:\\vedamrit-voice-assistant": {
+      "audited_original_files": 95,
+      "unchanged": 95,
+      "changed": [],
+      "missing": []
+    }
+  },
+  "phone_pdf_still_exists_and_hash_matches": true,
+  "pdf_opening_evidence": "explicit human confirmation; no automated rendered-viewer screenshot",
+  "known_issue": "Male -> male normalization invalidates an existing plan profile version; stale-plan gate correctly withholds it",
+  "protected_backup_accessed": false,
+  "application_source_modified": false,
+  "packages_installed": false,
+  "subsequent_phase_started": false
+}

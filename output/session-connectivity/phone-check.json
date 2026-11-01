@@ -1,0 +1,8 @@
+{
+  "packages": [
+    "com.vedamrit"
+  ],
+  "home_visible": true,
+  "login_visible": false,
+  "error_labels": []
+}

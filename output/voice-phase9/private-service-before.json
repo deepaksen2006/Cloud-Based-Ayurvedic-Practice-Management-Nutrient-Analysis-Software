@@ -1,0 +1,62 @@
+{
+  "private_health": 200,
+  "unauthenticated_capabilities": 401,
+  "authenticated_capabilities": 200,
+  "capabilities": {
+    "api_version": "1",
+    "languages": [
+      "hi",
+      "en"
+    ],
+    "profiles": [
+      {
+        "profile": "indicconformer_hi",
+        "model": "ai4bharat/indic-conformer-600m-multilingual",
+        "state": "ready"
+      },
+      {
+        "profile": "whisper_en",
+        "model": "base.en",
+        "state": "ready"
+      },
+      {
+        "profile": "whisper_hi",
+        "model": "medium",
+        "state": "disabled"
+      },
+      {
+        "profile": "mms_hi",
+        "model": "facebook/mms-tts-hin",
+        "state": "ready"
+      },
+      {
+        "profile": "system_speech_en",
+        "model": "Windows.System.Speech",
+        "state": "ready"
+      },
+      {
+        "profile": "ollama",
+        "model": "gemma3:4b",
+        "state": "disabled"
+      }
+    ],
+    "ready": true,
+    "audio": {
+      "mime_types": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "min_seconds": 1,
+      "max_seconds": 15,
+      "max_bytes": 524288
+    },
+    "interpretation": {
+      "deterministic": true,
+      "llm_answer_selection": false
+    },
+    "stores_audio": false
+  }
+}

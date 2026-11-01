@@ -1,0 +1,21 @@
+{
+  "utc": "2026-10-31T08:47:30.279838+00:00",
+  "question": 18,
+  "user_intended_option": "C",
+  "candidate": "C",
+  "candidate_matches_intent": true,
+  "canonical_option_3_label": "You need consistent effort, and weight loss is slower.",
+  "transcript_present": true,
+  "transcript_characters": 22,
+  "confirm_enabled": true,
+  "saved_count": 17,
+  "question_18_already_saved": null,
+  "earlier_17_unchanged": true,
+  "recording": false,
+  "playing": false,
+  "processing": false,
+  "confirmation_tapped": false,
+  "post_recording_approval_pending": true,
+  "raw_transcript_exported": false,
+  "confirm_button_visible": true
+}

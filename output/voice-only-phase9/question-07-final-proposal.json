@@ -1,0 +1,12 @@
+{
+  "question": 7,
+  "candidate": "A",
+  "transcript_present": true,
+  "transcript_characters": 20,
+  "confirm_enabled": true,
+  "saved_before": 6,
+  "errors": [],
+  "complete_audio_attestation": "pending; user said confirm only",
+  "raw_transcript_exported": false,
+  "confirmation_tapped": false
+}

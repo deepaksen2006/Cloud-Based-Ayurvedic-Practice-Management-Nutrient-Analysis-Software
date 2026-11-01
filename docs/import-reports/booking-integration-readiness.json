@@ -1,0 +1,323 @@
+{
+  "task": "4.5",
+  "review_date": "2026-10-28",
+  "timezone": "Asia/Kolkata",
+  "phases": {
+    "1_security": "BLOCKED",
+    "2_isolated_postgresql": "PASS",
+    "3_real_http": "PASS",
+    "4_oneplus_real_booking": "PASS",
+    "5_safety_and_regression": "PASS",
+    "6_deployment_plan": "PASS"
+  },
+  "live_rollout": "BLOCKED",
+  "isolated_run": "build\\booking-readiness-b7d3fa15bd98",
+  "integration": {
+    "started_at_utc": "2026-10-27T20:02:12.188840+00:00",
+    "isolated_cluster": true,
+    "database": "booking_e2e_d6cfda09179b2603dfcd49f368bf4699",
+    "pg_port": 54333,
+    "http_port": 54334,
+    "marker": "d6cfda09179b2603dfcd49f368bf4699",
+    "uses_live_credentials": false,
+    "checks": {
+      "migration_forward_reverse_forward": true,
+      "login_jwt_refresh": true,
+      "marker_required": true,
+      "stable_idempotency_single_audit": true,
+      "patient_object_and_staff_scope": true,
+      "confirm_revision_conflict_cancel_audit": true,
+      "real_http_concurrent_single_capacity": [
+        201,
+        409
+      ],
+      "booking_disabled": true,
+      "draft_hospital": true,
+      "inactive_hospital": true,
+      "unverified_doctor": true,
+      "inactive_doctor": true,
+      "inactive_affiliation": true,
+      "missing_affiliation": true,
+      "concurrent_idempotency": [
+        201,
+        200
+      ]
+    },
+    "stage": "stopped",
+    "constraints": [
+      [
+        "booking_appointment_interval",
+        "c"
+      ],
+      [
+        "booking_doctor_slot_no_overlap",
+        "x"
+      ],
+      [
+        "booking_one_audit_per_revision",
+        "u"
+      ],
+      [
+        "booking_patient_idempotency",
+        "u"
+      ],
+      [
+        "booking_patient_no_overlap",
+        "x"
+      ],
+      [
+        "booking_slot_capacity_one",
+        "c"
+      ],
+      [
+        "booking_slot_duration",
+        "c"
+      ],
+      [
+        "booking_valid_status",
+        "c"
+      ]
+    ],
+    "indexes": [
+      "booking_doctor_slot_no_overlap",
+      "booking_one_audit_per_revision",
+      "booking_patient_idempotency",
+      "booking_patient_no_overlap",
+      "booking_patient_time_idx",
+      "booking_single_active_slot",
+      "booking_slot_search_idx"
+    ],
+    "postgresql_version": "18.6",
+    "system_check_exit": 0,
+    "deploy_check_exit": 0,
+    "postgres_test_exit": 0,
+    "device_user_id": 7,
+    "device_appointments": [
+      {
+        "id": 7,
+        "slot_id": 3,
+        "status": "CANCELLED",
+        "revision": 2
+      },
+      {
+        "id": 5,
+        "slot_id": 2,
+        "status": "CANCELLED",
+        "revision": 2
+      }
+    ],
+    "device_audits": [
+      {
+        "appointment_id": 5,
+        "previous_status": "",
+        "new_status": "REQUESTED",
+        "reason": "REQUESTED",
+        "revision": 1
+      },
+      {
+        "appointment_id": 5,
+        "previous_status": "REQUESTED",
+        "new_status": "CANCELLED",
+        "reason": "PATIENT_REQUEST",
+        "revision": 2
+      },
+      {
+        "appointment_id": 7,
+        "previous_status": "",
+        "new_status": "REQUESTED",
+        "reason": "REQUESTED",
+        "revision": 1
+      },
+      {
+        "appointment_id": 7,
+        "previous_status": "REQUESTED",
+        "new_status": "CANCELLED",
+        "reason": "PATIENT_REQUEST",
+        "revision": 2
+      }
+    ],
+    "cluster_stop_exit": 0,
+    "finished_at_utc": "2026-10-27T20:06:03.416727+00:00",
+    "test_reverse_removed": true
+  },
+  "full_postgresql_regression": {
+    "log": "build\\booking-readiness-6b162b1c0a4c\\regression.log",
+    "modules": [
+      "apps.community_care.test_doctor_directory",
+      "apps.community_care.test_exact_location_review",
+      "apps.community_care.test_first_hospital_workflow",
+      "apps.community_care.test_geocoding",
+      "apps.community_care.test_hospital_import",
+      "apps.community_care.test_migrations",
+      "apps.community_care.tests",
+      "apps.consultations.test_booking",
+      "apps.consultations.test_booking_postgres",
+      "apps.authentication.tests",
+      "apps.agentic_reports.tests",
+      "apps.agentic_reports.test_assessment_sync",
+      "apps.agentic_reports.test_draft_generation",
+      "apps.agentic_reports.test_draft_pdf"
+    ],
+    "tests": 265,
+    "passed": 262,
+    "skipped": 3,
+    "failures": 0
+  },
+  "android_unit_tests": {
+    "tests": 204,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "oneplus_existing_regressions": {
+    "tests": 20,
+    "passed": 20,
+    "booking": 11,
+    "doctor": 5,
+    "hospital_map": 4,
+    "positive_paths": "MockWebServer fixtures; anonymous live empty checks"
+  },
+  "oneplus_real_postgresql": {
+    "real_postgresql_device_test_passed": true,
+    "usb_offline_exercised": true,
+    "usb_forward_restored": true,
+    "application_id": "com.vedamrit.bookingtest",
+    "synthetic_only": true
+  },
+  "apk": {
+    "built_apk_sha256": "7db6c9c468fe5b4fa4db6bf7a49030943171c5ed54c11d5b578639855be95ce5",
+    "installed_apk_sha256": "7db6c9c468fe5b4fa4db6bf7a49030943171c5ed54c11d5b578639855be95ce5",
+    "installed_matches_build": true,
+    "application_id": "com.vedamrit.bookingtest"
+  },
+  "tested_versions": {
+    "Django": "5.2.18",
+    "djangorestframework": "3.18.3",
+    "djangorestframework-simplejwt": "5.5.1",
+    "psycopg2-binary": "2.9.13",
+    "PyJWT": "2.15.1",
+    "Pillow": "13.0.0",
+    "python-dotenv": "1.2.2",
+    "asgiref": "3.13.0",
+    "sqlparse": "0.6.0",
+    "certifi": "2026.10.23",
+    "filelock": "4.2.4",
+    "aiohttp": "3.14.4",
+    "pypdf": "6.21.2",
+    "setuptools": "84.1.0",
+    "pip": "26.2.2",
+    "chromadb": "1.5.9",
+    "oauthlib": "3.3.1",
+    "opentelemetry-api": "1.44.0"
+  },
+  "open_advisories": [
+    {
+      "package": "chromadb",
+      "version": "1.5.9",
+      "advisories": [
+        {
+          "id": "PYSEC-2026-311",
+          "fix_versions": []
+        },
+        {
+          "id": "PYSEC-2026-311",
+          "fix_versions": []
+        },
+        {
+          "id": "PYSEC-2026-3814",
+          "fix_versions": []
+        },
+        {
+          "id": "PYSEC-2026-3815",
+          "fix_versions": []
+        },
+        {
+          "id": "PYSEC-2026-3813",
+          "fix_versions": []
+        }
+      ]
+    },
+    {
+      "package": "oauthlib",
+      "version": "3.3.1",
+      "advisories": [
+        {
+          "id": "PYSEC-2026-4114",
+          "fix_versions": [
+            "4.0.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-4114",
+          "fix_versions": [
+            "4.0.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-49272",
+          "fix_versions": [
+            "4.0.0"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "opentelemetry-api",
+      "version": "1.44.0",
+      "advisories": [
+        {
+          "id": "CVE-2026-114603",
+          "fix_versions": [
+            "1.45.1"
+          ]
+        }
+      ]
+    }
+  ],
+  "lint": {
+    "errors": 3,
+    "warnings": 115,
+    "hints": 1,
+    "new_findings": 0
+  },
+  "live_preservation": {
+    "directory_digests": true,
+    "private_metadata": true,
+    "target": {
+      "verification_status": "DRAFT",
+      "revision": 3,
+      "booking_enabled": false,
+      "location_status": "APPROVED",
+      "approved_location_id": 61,
+      "latitude": "24.588336",
+      "longitude": "73.679142"
+    },
+    "enabled_hospital_count": 0,
+    "migration_history_sha256": true,
+    "changed_directory_models": [],
+    "changed_private_metadata_models": [],
+    "protected_model_count": 10
+  },
+  "limitations": [
+    "ML packages reused through a .pth fallback; not a clean deployment install",
+    "Python 3.13.14 tested; documented deployment Python 3.12 not available here",
+    "HTTP loopback USB test is not production TLS validation",
+    "Native libraries and full OS/container scan not completed",
+    "No backup/restore rehearsal or load test claimed",
+    "Private preservation uses counts and timestamp maxima only"
+  ],
+  "live_public_readonly": {
+    "hospitals": {
+      "status": 200,
+      "count": 0
+    },
+    "doctors": {
+      "status": 200,
+      "count": 0
+    },
+    "availability": {
+      "status": 200,
+      "count": 0
+    }
+  }
+}

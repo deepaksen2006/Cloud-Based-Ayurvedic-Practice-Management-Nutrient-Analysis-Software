@@ -1,0 +1,57 @@
+{
+  "question": 44,
+  "saved_count": 43,
+  "current_header_verified": false,
+  "checks": [
+    {
+      "attempt": 0,
+      "prompt_visible": false,
+      "progress_visible": false,
+      "recording": false,
+      "home_visible": false
+    },
+    {
+      "attempt": 1,
+      "prompt_visible": false,
+      "progress_visible": false,
+      "recording": false,
+      "home_visible": false
+    },
+    {
+      "attempt": 2,
+      "prompt_visible": false,
+      "progress_visible": false,
+      "recording": false,
+      "home_visible": false
+    },
+    {
+      "attempt": 3,
+      "prompt_visible": false,
+      "progress_visible": false,
+      "recording": false,
+      "home_visible": false
+    },
+    {
+      "attempt": 4,
+      "prompt_visible": false,
+      "progress_visible": false,
+      "recording": false,
+      "home_visible": false
+    },
+    {
+      "attempt": 5,
+      "prompt_visible": false,
+      "progress_visible": false,
+      "recording": false,
+      "home_visible": false
+    },
+    {
+      "attempt": 6,
+      "prompt_visible": false,
+      "progress_visible": false,
+      "recording": false,
+      "home_visible": false
+    }
+  ],
+  "confirmation_tapped": false
+}

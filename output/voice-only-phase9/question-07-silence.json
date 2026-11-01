@@ -1,0 +1,20 @@
+{
+  "question": 7,
+  "control": "user reported two seconds of physical silence",
+  "transcript_present": true,
+  "transcript_characters": 10,
+  "matches_user_reported_thank_you": true,
+  "canonical_candidates": [],
+  "confirm_control_observed": true,
+  "confirm_enabled": false,
+  "messages": [
+    "No answer selected. Replay the question, retry or use Type Instead."
+  ],
+  "saved_count": 6,
+  "prior_six_choices_unchanged": true,
+  "silence_classified_as_no_speech": false,
+  "unintended_answer_prevented": true,
+  "raw_recording_or_transcript_exported": false,
+  "agent_confirmations": 0,
+  "usb_reverse_present": true
+}

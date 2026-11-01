@@ -1,0 +1,34 @@
+{
+  "screen_size": {
+    "width": 1080,
+    "height": 2400
+  },
+  "checks": [
+    {
+      "attempt": 0,
+      "progress": [],
+      "expected_agni_1_visible": false,
+      "voice_title_visible": false,
+      "recording": false,
+      "transcript_heading_visible": true,
+      "scrollable_bounds": [
+        "[0,107][1080,2268]"
+      ]
+    },
+    {
+      "attempt": 1,
+      "progress": [
+        "42 of 53 answers confirmed"
+      ],
+      "expected_agni_1_visible": true,
+      "voice_title_visible": true,
+      "recording": false,
+      "transcript_heading_visible": false,
+      "scrollable_bounds": [
+        "[0,107][1080,2268]"
+      ]
+    }
+  ],
+  "confirmation_tapped": false,
+  "raw_transcript_exported": false
+}

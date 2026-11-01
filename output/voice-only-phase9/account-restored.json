@@ -1,0 +1,10 @@
+{
+  "normal_ui_logout_and_login": true,
+  "dedicated_patient_verified": true,
+  "stored_answers_match_ledger": true,
+  "confirmed_count": 15,
+  "current_question": 16,
+  "question_opened": true,
+  "no_new_answer_confirmed": true,
+  "app_data_cleared": false
+}

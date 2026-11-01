@@ -2,6 +2,7 @@ package com.example.vedaahar.network
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.util.UUID
 
 interface TokenStorage {
     fun getAccessToken(): String?
@@ -34,12 +35,28 @@ class AuthTokenStore internal constructor(private val preferences: SharedPrefere
     }
 
     override fun clear() {
-        preferences.edit().clear().apply()
+        preferences.edit().clear().putString(SessionEpoch, UUID.randomUUID().toString()).apply()
+    }
+
+    /** Stable across access-token refresh, replaced even on same-user logout. */
+    fun sessionEpoch(): String = synchronized(EpochLock) {
+        preferences.getString(SessionEpoch, null) ?: UUID.randomUUID().toString().also {
+            check(preferences.edit().putString(SessionEpoch, it).commit()) { "Session storage unavailable." }
+        }
+    }
+
+    /** Observe invalidation without exposing token values to feature UI state. */
+    fun observeChanges(onChange: () -> Unit): () -> Unit {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> onChange() }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        return { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
     }
 
     companion object {
         private const val PrefName = "vedaahar_django_jwt"
         private const val AccessToken = "access_token"
         private const val RefreshToken = "refresh_token"
+        private const val SessionEpoch = "medical_document_session_epoch"
+        private val EpochLock = Any()
     }
 }

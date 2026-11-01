@@ -1,0 +1,75 @@
+{
+  "report_finalized_local_date": "2026-10-30",
+  "live_validation_local_date": "2026-10-29",
+  "python_sources_ast_validated": 8,
+  "android_jvm": {
+    "tests": 268,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python_model_free_passed": 79,
+  "django_gateway_passed": 38,
+  "selected_oneplus_instrumentation_passed": 9,
+  "clinical_upgrade_hashes_equal": true,
+  "clinical_controlled_logout_login_final_hashes_equal": true,
+  "completed_prakriti_result_preserved": true,
+  "original_six_raw_answers_individually_reverified": false,
+  "reason": "Component was already completed before Phase 7; newer assessment progress was retained.",
+  "main_app_restarts": [
+    {
+      "restart": 1,
+      "home": true,
+      "consent": false,
+      "profile": false,
+      "seconds": 5.129
+    },
+    {
+      "restart": 2,
+      "home": true,
+      "consent": false,
+      "profile": false,
+      "seconds": 3.678
+    },
+    {
+      "restart": 3,
+      "home": true,
+      "consent": false,
+      "profile": false,
+      "seconds": 4.055
+    }
+  ],
+  "isolated_live_onboarding": {
+    "new_synthetic_accounts": 2,
+    "existing_patient_records_modified": false,
+    "assessment_started": false,
+    "checks": {
+      "fresh_ui_completion": true,
+      "force_stop_restore": true,
+      "same_account_relogin_skips_onboarding": true,
+      "second_account_does_not_inherit_completion": true,
+      "second_account_ui_completion": true,
+      "first_account_restored_after_switch": true,
+      "patient_name_isolated": true
+    },
+    "seconds": 166.79
+  },
+  "android_playback": {
+    "executed": true,
+    "user_confirmed_complete_question_and_options": true,
+    "http_status": 200,
+    "server_seconds": 0.8424,
+    "sample_rate": 22050,
+    "duration_seconds": 22.4628,
+    "source": "Earlier physical OnePlus test and explicit human confirmation in this conversation"
+  },
+  "final_device_status": "not connected",
+  "final_listeners_8000_8765_8766": "absent",
+  "final_apk_sha256": "49dee570014a2aeca0fc3064921b21cf0e44348845a9f1d02793ae183402fbfb",
+  "audio_saved": false,
+  "credentials_in_report": false,
+  "protected_backup_accessed": false,
+  "scope": "Phase 7 only",
+  "defender_event_metadata": "defender-events.json",
+  "final_checks_are_evidence_review_not_new_live_inference": true
+}

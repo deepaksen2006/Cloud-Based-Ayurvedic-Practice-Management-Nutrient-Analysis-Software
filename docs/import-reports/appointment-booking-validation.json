@@ -1,0 +1,72 @@
+{
+  "review_date_local": "2026-10-28",
+  "timezone": "Asia/Kolkata",
+  "scope": "Read-only directory digests and private aggregate counts/timestamps; no patient values or identifiers exported",
+  "before_read_at_utc": "2026-10-27T06:13:49.419932+00:00",
+  "after_read_at_utc": "2026-10-27T18:55:14.891523+00:00",
+  "protected_directory_models_compared": 10,
+  "changed_protected_models": [],
+  "changed_existing_private_count_or_timestamp_metadata": [],
+  "live_migration_history_unchanged": true,
+  "enabled_live_hospitals": 0,
+  "udr_001": {
+    "verification_status": "DRAFT",
+    "revision": 3,
+    "booking_enabled": false,
+    "location_status": "APPROVED",
+    "approved_location_id": 61,
+    "latitude": "24.588336",
+    "longitude": "73.679142"
+  },
+  "booking_tables_applied_to_live": false,
+  "postgres_test_run": {
+    "started_at_utc": "2026-10-27T18:53:47.618943+00:00",
+    "isolated_cluster": true,
+    "loopback_only": true,
+    "uses_live_credentials": false,
+    "test_database_prefix": "test_booking_",
+    "log_directory": "build\\booking-pg-bfb43aeaa12c",
+    "test_exit_code": 0,
+    "cluster_stop_exit_code": 0,
+    "finished_at_utc": "2026-10-27T18:54:12.968113+00:00"
+  },
+  "test_results": {
+    "postgresql": {
+      "run": 29,
+      "passed": 29,
+      "skipped": 0
+    },
+    "broad_sqlite": {
+      "run": 265,
+      "passed": 255,
+      "skipped": 10
+    },
+    "final_sqlite_booking": {
+      "run": 19,
+      "passed": 19
+    },
+    "schema_check": "No changes detected"
+  },
+  "limitations": [
+    "Live private preservation checks compare only counts/timestamp maxima, not health contents",
+    "No live migrations or new booking data",
+    "Android unchanged; no Android build or UI tests in 4.4A"
+  ],
+  "live_booking_api_enabled": false,
+  "public_smoke": {
+    "/api/booking/availability/": {
+      "status": 200,
+      "count": 0
+    },
+    "/api/booking/appointments/": {
+      "status": 401
+    },
+    "/api/booking/manage/appointments/": {
+      "status": 401
+    },
+    "/api/booking/manage/slots/": {
+      "status": 401
+    }
+  },
+  "live_always_disabled_constraint_retained": true
+}

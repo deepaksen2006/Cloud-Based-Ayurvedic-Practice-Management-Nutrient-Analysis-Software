@@ -1,0 +1,12 @@
+{
+  "question": 21,
+  "candidate": "A",
+  "transcript_present": true,
+  "transcript_characters": 11,
+  "recording_indicator_observed": true,
+  "complete_audio_user_attested": true,
+  "post_recording_approval_pending": true,
+  "saved_count": 20,
+  "confirmation_tapped": false,
+  "raw_transcript_exported": false
+}

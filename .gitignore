@@ -28,6 +28,13 @@ backend/reports/
 backend/agent_engine/rag/vectorstore/
 backend/db.sqlite3
 backend/db.sqlite3-*
+backend/.cache/
+backend/hospital_images/manifest.json
+backend/hospital_images/udaipur/*
+!backend/hospital_images/udaipur/.gitkeep
+backend/hospital_images/jaipur/*
+!backend/hospital_images/jaipur/.gitkeep
+backend/hospital_images/permissions/
 
 # Firebase Admin credentials are backend-only secrets.
 firebase-adminsdk*.json

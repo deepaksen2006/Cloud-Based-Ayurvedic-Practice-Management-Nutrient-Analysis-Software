@@ -1,0 +1,21 @@
+{
+  "question": 23,
+  "component": "vikriti",
+  "question_id": "V2",
+  "candidate": "not_at_all",
+  "confirmation_tapped_by_agent": true,
+  "proposal_directly_observed": true,
+  "saved_count": 23,
+  "stored_vikriti": {
+    "V1": "not_at_all",
+    "V2": "not_at_all"
+  },
+  "prior_prakriti_choices_retained": 21,
+  "prior_prakriti_result_unchanged": true,
+  "complete_audio_user_attested": true,
+  "audio_attestation_pending": false,
+  "next_question": 24,
+  "next_question_id": "V3",
+  "next_english_prompt": "Recently, have you noticed dryness in your skin, lips, hair, throat, or stools?",
+  "raw_transcript_exported": false
+}

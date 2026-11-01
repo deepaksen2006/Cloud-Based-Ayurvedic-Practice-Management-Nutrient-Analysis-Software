@@ -1,0 +1,14 @@
+{
+  "question": 17,
+  "intended_option": "A",
+  "locale": "en",
+  "microphone_button_enabled_before_tap": true,
+  "microphone_button_tapped": true,
+  "recording_indicator_observed": true,
+  "processing_observed": false,
+  "english_playback_wait_seconds": 27.54,
+  "started_utc": "2026-10-31T08:43:13.155695+00:00",
+  "confirmation_tapped_by_agent": false,
+  "audio_injected": false,
+  "audio_exported": false
+}

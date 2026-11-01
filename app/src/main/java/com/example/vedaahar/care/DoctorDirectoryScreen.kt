@@ -20,10 +20,18 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.vedaahar.BackButton
 import com.example.vedaahar.network.dto.CareDoctorDto
 import com.example.vedaahar.ui.theme.ForestGreen
+import com.example.vedaahar.booking.BookingViewModel
+import com.example.vedaahar.booking.DoctorBookingEntry
 
 @Composable
-fun DoctorDirectoryScreen(onBack: () -> Unit, modifier: Modifier = Modifier, model: DoctorDirectoryViewModel = viewModel()) {
+fun DoctorDirectoryScreen(onBack: () -> Unit, modifier: Modifier = Modifier, model: DoctorDirectoryViewModel = viewModel(),
+                          bookingModel: BookingViewModel? = null, onSignIn: () -> Unit = {}) {
     val state by model.state.collectAsState()
+    LaunchedEffect(Unit) { if (state.selectedId != null) model.refresh() }
+    // Availability must load with the profile, even if its footer is off screen.
+    LaunchedEffect(state.profile?.id, state.profile?.updatedAt, bookingModel) {
+        state.profile?.let { bookingModel?.prepareDoctor(it) }
+    }
     var text by rememberSaveable { mutableStateOf(state.search.text) }
     var specialty by rememberSaveable { mutableStateOf(state.search.specialty) }
     val focus = LocalFocusManager.current
@@ -48,7 +56,9 @@ fun DoctorDirectoryScreen(onBack: () -> Unit, modifier: Modifier = Modifier, mod
             item {
                 Text(if (state.selectedId == null) "Verified Ayurvedic doctors" else "Doctor profile",
                     style = MaterialTheme.typography.headlineMedium, color = ForestGreen, modifier = Modifier.semantics { heading() })
-                Text("Credentials reviewed by an authorized verifier. Booking is unavailable.")
+                Text(if (bookingModel == null) "Credentials reviewed by an authorized verifier. Booking is unavailable."
+                    else "Credentials reviewed by an authorized verifier. Appointments require eligible available times.")
+                if (bookingModel != null) OutlinedButton(onClick = { bookingModel.openMine() }) { Text("My Appointments") }
             }
             if (state.selectedId == null) {
                 item {
@@ -88,6 +98,7 @@ fun DoctorDirectoryScreen(onBack: () -> Unit, modifier: Modifier = Modifier, mod
                 state.profile?.let { doctor -> item { DoctorInformation(doctor) { id, name ->
                     dismissInput(); text = ""; specialty = ""; model.search(DoctorSearch(hospitalId = id, hospitalName = name))
                 } } }
+                if (bookingModel != null) state.profile?.let { doctor -> item { DoctorBookingEntry(doctor, bookingModel, onSignIn) } }
             }
             item { Spacer(Modifier.height(90.dp)) }
         }

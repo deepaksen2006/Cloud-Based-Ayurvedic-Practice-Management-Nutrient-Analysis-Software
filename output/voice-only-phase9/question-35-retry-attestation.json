@@ -1,0 +1,7 @@
+{
+  "question": 35,
+  "user_reported_retries": 1,
+  "physical_microphone_attempts": 2,
+  "current_option_approved": "somewhat",
+  "diagnostic_interpretation_excluded_from_microphone_counts": true
+}

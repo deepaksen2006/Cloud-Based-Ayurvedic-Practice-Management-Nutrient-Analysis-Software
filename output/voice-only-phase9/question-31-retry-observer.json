@@ -1,0 +1,36 @@
+{
+  "question": 31,
+  "observations": [
+    {
+      "utc": "2026-10-31T09:37:21.858192+00:00",
+      "question": 31,
+      "saved_total": 30,
+      "stored_P3": null,
+      "recording": false,
+      "processing": false,
+      "transcript_present": true,
+      "transcript_characters": 11,
+      "candidate_ids": [
+        "not_at_all"
+      ],
+      "confirmation_tapped_by_agent": false,
+      "raw_transcript_exported": false
+    }
+  ],
+  "last": {
+    "utc": "2026-10-31T09:37:21.858192+00:00",
+    "question": 31,
+    "saved_total": 30,
+    "stored_P3": null,
+    "recording": false,
+    "processing": false,
+    "transcript_present": true,
+    "transcript_characters": 11,
+    "candidate_ids": [
+      "not_at_all"
+    ],
+    "confirmation_tapped_by_agent": false,
+    "raw_transcript_exported": false
+  },
+  "audio_exported": false
+}

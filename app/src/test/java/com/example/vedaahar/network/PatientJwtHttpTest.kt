@@ -2,6 +2,7 @@ package com.example.vedaahar.network
 
 import com.example.vedaahar.auth.AuthRepository
 import com.example.vedaahar.agentic.AgenticApiResult
+import com.example.vedaahar.agentic.AgenticApiErrorType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -10,6 +11,7 @@ import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
+import okhttp3.mockwebserver.SocketPolicy
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -172,6 +174,61 @@ class PatientJwtHttpTest {
         assertEquals(401, profileApi().profile().code())
         assertEquals(1, server.requestCount)
         assertEquals("other-patient-access", store.getAccessToken())
+    }
+
+    @Test fun startupRefreshDoesNotFollowRedirectsOrTransmitCredentialsToAnotherOrigin() = runTest {
+        MockWebServer().use { other ->
+            other.start()
+            store.saveTokens("old-access", "refresh-one")
+            server.enqueue(MockResponse().setResponseCode(307).setHeader("Location", other.url("/steal")))
+            val repo = AuthRepository(ApiClient.createAuthApi(server.url("/").toString()), store)
+            assertTrue(repo.refreshSession() is AgenticApiResult.Error)
+            assertEquals(1, server.requestCount)
+            assertEquals(0, other.requestCount)
+            assertEquals("refresh-one", store.getRefreshToken())
+        }
+    }
+
+    @Test fun stalledStartupRequestIsBoundedAndKeepsSessionForExplicitRetry() = runTest {
+        store.saveTokens("old-access", "refresh-one")
+        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
+        val repo = AuthRepository(ApiClient.createAuthApi(server.url("/").toString()), store)
+        val started = System.nanoTime()
+        val result = repo.refreshSession()
+        val elapsed = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started)
+        assertTrue(result is AgenticApiResult.Error)
+        assertTrue("Startup must have one bounded attempt ($elapsed ms)", elapsed < 20000)
+        assertEquals(1, server.requestCount)
+        assertEquals("old-access", store.getAccessToken())
+        assertEquals("refresh-one", store.getRefreshToken())
+    }
+
+    @Test fun lateStartupResponseCannotResurrectALogout() = runTest {
+        store.saveTokens("old-access", "refresh-one")
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                store.clear()
+                return json("""{"access":"late-access"}""")
+            }
+        }
+        val repo = AuthRepository(ApiClient.createAuthApi(server.url("/").toString()), store)
+        val result = repo.refreshSession() as AgenticApiResult.Error
+        assertEquals(AgenticApiErrorType.AuthenticationRequired, result.type)
+        assertFalse(store.hasTokens())
+    }
+
+    @Test fun lateRejectedStartupResponseCannotEraseAnotherAccount() = runTest {
+        store.saveTokens("old-access", "refresh-one")
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                store.saveTokens("other-access", "other-refresh")
+                return json("{}",401)
+            }
+        }
+        val repo = AuthRepository(ApiClient.createAuthApi(server.url("/").toString()), store)
+        assertTrue(repo.refreshSession() is AgenticApiResult.Error)
+        assertEquals("other-access",store.getAccessToken())
+        assertEquals("other-refresh",store.getRefreshToken())
     }
 
     private class MemoryTokens : TokenStorage {

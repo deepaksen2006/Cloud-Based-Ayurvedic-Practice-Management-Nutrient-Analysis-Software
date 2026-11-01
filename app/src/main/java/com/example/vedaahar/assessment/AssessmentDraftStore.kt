@@ -5,6 +5,10 @@ import com.example.vedaahar.network.PatientSession
 import org.json.JSONObject
 
 object AssessmentDraftStore {
+    fun firstUnanswered(context: Context, component: String, ids: List<String>, owner: String?): Int {
+        val saved = answers(context, component, owner)
+        return ids.indexOfFirst { it !in saved }.takeIf { it >= 0 } ?: ids.lastIndex.coerceAtLeast(0)
+    }
     fun answers(context: Context, component: String, owner: String?): Map<String, String> {
         val raw = PatientSession.preferences(context, "vedaahar_assessment_drafts", owner)?.getString(component, null) ?: return emptyMap()
         return runCatching { JSONObject(raw).let { json -> json.keys().asSequence().associateWith { json.getString(it) } } }.getOrDefault(emptyMap())

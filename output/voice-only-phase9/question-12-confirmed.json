@@ -1,0 +1,28 @@
+{
+  "question": 12,
+  "candidate": "B",
+  "transcript_present": true,
+  "transcript_characters": 11,
+  "confirm_enabled": true,
+  "complete_audio_user_attested": true,
+  "saved_before": 11,
+  "confirmation_tapped": true,
+  "raw_transcript_exported": false,
+  "saved_count": 12,
+  "stored_prakriti": {
+    "1": "A",
+    "2": "B",
+    "3": "B",
+    "4": "A",
+    "5": "C",
+    "6": "A",
+    "7": "A",
+    "8": "C",
+    "9": "B",
+    "10": "A",
+    "11": "B",
+    "12": "B"
+  },
+  "next_question": 13,
+  "next_english_prompt": "How do you usually begin a task or piece of work?"
+}

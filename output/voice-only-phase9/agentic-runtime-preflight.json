@@ -1,0 +1,10 @@
+{
+  "normal_django_pid": 13604,
+  "server_running": true,
+  "runtime_hf_hub_offline": false,
+  "runtime_transformers_offline": false,
+  "embedding_model_cache_present": true,
+  "embedding_snapshot_count": 1,
+  "model_execution_performed": false,
+  "packages_or_models_downloaded": false
+}

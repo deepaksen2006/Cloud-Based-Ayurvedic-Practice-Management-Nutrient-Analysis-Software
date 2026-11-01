@@ -1,0 +1,9 @@
+# Validated in the isolated Task 4.5 environment, 2026-10-28.
+# These constraints do not install optional packages or alter existing venvs.
+# Outstanding Chroma/OAuthLib/OpenTelemetry findings remain rollout blockers.
+PyJWT==2.15.1
+certifi==2026.10.23
+filelock==4.2.4
+aiohttp==3.14.4
+pypdf==6.21.2
+setuptools==84.1.0

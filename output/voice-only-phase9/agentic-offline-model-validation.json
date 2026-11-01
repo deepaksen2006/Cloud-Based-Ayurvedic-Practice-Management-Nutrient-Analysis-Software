@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 7.414,
+  "model_execution": "real_existing_local_embedding_model",
+  "patient_record_writes": false,
+  "models_downloaded": false,
+  "local_embedding_load_passed": true,
+  "embedding_dimension": 384,
+  "rag_available": true,
+  "embedding_count": 1532,
+  "offline_required": true
+}

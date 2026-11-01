@@ -1,0 +1,63 @@
+{
+  "renderer": "Existing PyMuPDF; Poppler unavailable, no installation",
+  "rendered_pages": 9,
+  "page_bounds_checks": [
+    {
+      "page": 1,
+      "out_of_page_text_words": 0,
+      "page_width": 595.2755737304688,
+      "page_height": 841.8897705078125
+    },
+    {
+      "page": 2,
+      "out_of_page_text_words": 0,
+      "page_width": 595.2755737304688,
+      "page_height": 841.8897705078125
+    },
+    {
+      "page": 3,
+      "out_of_page_text_words": 0,
+      "page_width": 595.2755737304688,
+      "page_height": 841.8897705078125
+    },
+    {
+      "page": 4,
+      "out_of_page_text_words": 0,
+      "page_width": 595.2755737304688,
+      "page_height": 841.8897705078125
+    },
+    {
+      "page": 5,
+      "out_of_page_text_words": 0,
+      "page_width": 595.2755737304688,
+      "page_height": 841.8897705078125
+    },
+    {
+      "page": 6,
+      "out_of_page_text_words": 0,
+      "page_width": 595.2755737304688,
+      "page_height": 841.8897705078125
+    },
+    {
+      "page": 7,
+      "out_of_page_text_words": 0,
+      "page_width": 595.2755737304688,
+      "page_height": 841.8897705078125
+    },
+    {
+      "page": 8,
+      "out_of_page_text_words": 0,
+      "page_width": 595.2755737304688,
+      "page_height": 841.8897705078125
+    },
+    {
+      "page": 9,
+      "out_of_page_text_words": 0,
+      "page_width": 595.2755737304688,
+      "page_height": 841.8897705078125
+    }
+  ],
+  "all_words_within_page": true,
+  "render_directory": "D:\\VedAmrit\\tmp\\pdfs\\phase9",
+  "visual_human_agent_review": "All 9 pages inspected in contact sheet; cover, day-1 table and lifestyle page additionally inspected at full render size. No visible overlap/clipping; all extracted words within page bounds."
+}

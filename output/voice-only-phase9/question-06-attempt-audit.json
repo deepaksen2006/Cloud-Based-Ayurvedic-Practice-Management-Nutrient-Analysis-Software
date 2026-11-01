@@ -1,0 +1,11 @@
+{
+  "physical_transcription_requests_after_question_5": 4,
+  "request_statuses": [
+    200,
+    200,
+    200,
+    200
+  ],
+  "new_transcription_after_english_control_inspection": true,
+  "counts_mode": "gateway request metadata; no raw audio/transcripts"
+}

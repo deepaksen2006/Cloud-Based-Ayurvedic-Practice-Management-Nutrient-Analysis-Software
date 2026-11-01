@@ -1,0 +1,7 @@
+{
+  "embedding_config_is_existing_local_directory": false,
+  "model_directory_name": null,
+  "remote_model_identifier": "sentence-transformers/all-MiniLM-L6-v2",
+  "existing_vector_database": true,
+  "config_only_no_model_load": true
+}

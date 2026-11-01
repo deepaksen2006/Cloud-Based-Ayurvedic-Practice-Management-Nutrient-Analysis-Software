@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "physically_spoken_and_confirmed": 21,
+  "typed_answers": 0,
+  "complete_audio_user_attestations": 21,
+  "retained_answers": 21,
+  "receipt_count": 1,
+  "native_scoring_parity": true,
+  "native_prakriti_result": {
+    "scores": {
+      "Vata": 7,
+      "Pitta": 9,
+      "Kapha": 5
+    },
+    "percentages": {
+      "Vata": 33.3,
+      "Pitta": 42.9,
+      "Kapha": 23.8
+    },
+    "primaryDosha": "Pitta",
+    "secondaryDosha": "Vata",
+    "prakritiType": "Pitta-Vata",
+    "borderline": false,
+    "questionsAnswered": 21
+  },
+  "actual_device_restart_recovery": true,
+  "earlier_clinical_preference_hashes_preserved": 13,
+  "next_question": 22,
+  "next_component": "vikriti",
+  "next_question_id": "V1",
+  "next_question_unanswered_at_checkpoint": true,
+  "evidence": [
+    "checkpoint-21-native.json",
+    "checkpoint-21-scoring-parity.json",
+    "checkpoint-21-restart-and-preservation.json"
+  ]
+}

@@ -56,6 +56,7 @@ object CareDirectoryClient {
     fun create(baseUrl: String = BuildConfig.AGENTIC_API_BASE_URL): CareDirectoryApi = Retrofit.Builder()
         .baseUrl(baseUrl)
         .client(OkHttpClient.Builder()
+            .withBookingIsolation()
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)

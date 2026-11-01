@@ -1,0 +1,15 @@
+{
+  "question": 17,
+  "candidate": "A",
+  "transcript_present": true,
+  "transcript_characters": 11,
+  "saved_before": 16,
+  "confirmation_tapped": false,
+  "recording_indicator_observed": true,
+  "microphone_capture_language": "en",
+  "intended_option_matches": true,
+  "post_recording_user_approval_pending": true,
+  "raw_transcript_exported": false,
+  "audio_exported": false,
+  "observer_evidence": "question-17-assisted-observer.json"
+}

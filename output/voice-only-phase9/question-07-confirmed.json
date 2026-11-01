@@ -1,0 +1,24 @@
+{
+  "question": 7,
+  "candidate": "A",
+  "transcript_present": true,
+  "transcript_characters": 20,
+  "confirm_enabled": true,
+  "saved_before": 6,
+  "errors": [],
+  "complete_audio_attestation": "pending; user said confirm only",
+  "raw_transcript_exported": false,
+  "confirmation_tapped": true,
+  "saved_count": 7,
+  "stored_prakriti": {
+    "1": "A",
+    "2": "B",
+    "3": "B",
+    "4": "A",
+    "5": "C",
+    "6": "A",
+    "7": "A"
+  },
+  "next_question": 8,
+  "next_english_prompt": "How often do you feel thirsty?"
+}

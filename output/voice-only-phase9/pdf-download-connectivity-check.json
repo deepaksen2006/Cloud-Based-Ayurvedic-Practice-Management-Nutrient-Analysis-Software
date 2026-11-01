@@ -1,0 +1,42 @@
+{
+  "listeners": [
+    {
+      "port": 5432,
+      "address": "0.0.0.0",
+      "pid": 7848,
+      "name": "postgres.exe",
+      "is_django_runserver": null
+    },
+    {
+      "port": 8000,
+      "address": "0.0.0.0",
+      "pid": 23712,
+      "name": "python3.13.exe",
+      "is_django_runserver": true
+    },
+    {
+      "port": 5432,
+      "address": "::",
+      "pid": 7848,
+      "name": "postgres.exe",
+      "is_django_runserver": null
+    },
+    {
+      "port": 8765,
+      "address": "127.0.0.1",
+      "pid": 17764,
+      "name": "python.exe",
+      "is_django_runserver": null
+    }
+  ],
+  "checks": [
+    {
+      "port": 8000,
+      "http": 401
+    },
+    {
+      "port": 8765,
+      "http": 200
+    }
+  ]
+}

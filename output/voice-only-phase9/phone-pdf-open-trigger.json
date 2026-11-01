@@ -1,0 +1,10 @@
+{
+  "open_button_tapped": true,
+  "plan_id": 5,
+  "actual_public_download_reference_used": true,
+  "visible_packages_after_tap": [
+    "android"
+  ],
+  "human_open_verification": "pending",
+  "raw_pdf_contents_not_logged": true
+}

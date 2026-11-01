@@ -14,6 +14,9 @@ urlpatterns = [
     path("api/profile/", PatientProfileView.as_view(), name="patient-profile"),
     path("api/agentic/", include("apps.agentic_reports.urls")),
     path("api/care/", include("apps.community_care.urls")),
+    path("api/booking/", include("apps.consultations.booking_urls")),
+    path("api/voice/", include("apps.voice_gateway.urls")),
+    path("api/medical-documents/", include("apps.medical_documents.urls")),
 ]
 
 if settings.DEBUG:

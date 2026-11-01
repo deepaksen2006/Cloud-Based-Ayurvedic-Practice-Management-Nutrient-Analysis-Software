@@ -1,0 +1,16 @@
+{
+  "question": 35,
+  "transcript_available": true,
+  "transcript_characters": 11,
+  "canonical_proposal_visible": true,
+  "new_microphone_attempts": 0,
+  "confirmation_tapped": false,
+  "raw_transcript_exported": false,
+  "received_text_local_status": "matched",
+  "received_text_local_reason": "explicit_option_command",
+  "received_text_local_candidates": [
+    "somewhat"
+  ],
+  "public_short_phrase_status": "matched",
+  "public_short_phrase_option": "somewhat"
+}

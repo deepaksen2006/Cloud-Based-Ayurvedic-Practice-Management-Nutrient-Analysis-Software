@@ -1,0 +1,23 @@
+[
+  {
+    "restart": 1,
+    "home": true,
+    "consent": false,
+    "profile": false,
+    "seconds": 5.129
+  },
+  {
+    "restart": 2,
+    "home": true,
+    "consent": false,
+    "profile": false,
+    "seconds": 3.678
+  },
+  {
+    "restart": 3,
+    "home": true,
+    "consent": false,
+    "profile": false,
+    "seconds": 4.055
+  }
+]

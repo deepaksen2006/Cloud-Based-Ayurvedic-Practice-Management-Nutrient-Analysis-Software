@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-10-30T17:40:19.723411+00:00",
+  "gateway_capabilities_authenticated": 200,
+  "gateway_capabilities_unauthenticated": 401,
+  "fresh_patient_counts": {
+    "assessments": 0,
+    "plans": 0
+  }
+}

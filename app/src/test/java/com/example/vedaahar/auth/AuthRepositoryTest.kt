@@ -174,6 +174,15 @@ class AuthRepositoryTest {
         assertNull(store.savedAccessToken)
     }
 
+    @Test fun malformedRefreshDoesNotDiscardPreviouslySavedCredentials() = runTest {
+        val store = FakeTokenStore("old-access", "refresh")
+        val api = FakeAuthApi(refreshResponse = Response.success(TokenRefreshResponse("")))
+        val result = AuthRepository(api, store).refreshSession() as AgenticApiResult.Error
+        assertEquals(AgenticApiErrorType.Parse, result.type)
+        assertEquals("old-access", store.savedAccessToken)
+        assertEquals("refresh", store.savedRefreshToken)
+    }
+
     private fun authResponse() = AuthResponse(
         access = "access-token",
         refresh = "refresh-token",

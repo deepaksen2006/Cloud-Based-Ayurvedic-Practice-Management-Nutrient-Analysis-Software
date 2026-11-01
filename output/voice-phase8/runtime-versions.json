@@ -1,0 +1,28 @@
+{
+  "django": {
+    "python": "3.13.14",
+    "Django": "5.1.4",
+    "djangorestframework": "3.15.2",
+    "djangorestframework-simplejwt": "5.3.1",
+    "psycopg2-binary": "2.9.10",
+    "reportlab": "5.0.1",
+    "pypdf": "6.21.2",
+    "langgraph": "1.2.12",
+    "langchain-chroma": "1.1.0",
+    "sentence-transformers": "6.1.0"
+  },
+  "voice_http": {
+    "python": "3.11.9",
+    "fastapi": "0.148.0",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1"
+  },
+  "speech_workers": {
+    "python": "3.14.3",
+    "torch": "2.14.1",
+    "torchaudio": "2.11.0",
+    "transformers": "5.20.1",
+    "faster-whisper": "1.2.1",
+    "numpy": "2.5.4"
+  }
+}

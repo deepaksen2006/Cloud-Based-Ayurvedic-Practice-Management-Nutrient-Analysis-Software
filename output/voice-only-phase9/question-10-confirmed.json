@@ -1,0 +1,11 @@
+{
+  "question": 10,
+  "canonical_option": "A",
+  "agent_confirmation_tapped_once": true,
+  "saved_count": 10,
+  "prior_nine_unchanged": true,
+  "next_question": 11,
+  "next_english_prompt": "What is your sleep usually like?",
+  "complete_audio_user_attested": true,
+  "raw_transcript_exported": false
+}

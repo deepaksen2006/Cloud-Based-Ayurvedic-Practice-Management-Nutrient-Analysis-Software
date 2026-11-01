@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-30",
+  "android_jvm": {
+    "passed": 275,
+    "failed": 0,
+    "skipped": 0
+  },
+  "django": {
+    "run": 138,
+    "passed": 135,
+    "skipped": 3,
+    "failed": 0
+  },
+  "agent_engine": {
+    "passed": 54
+  },
+  "new_regressions": {
+    "android": 5,
+    "django": 16,
+    "agent_engine": 3
+  },
+  "debug_build": "passed",
+  "pre_fix_reproduction": "one synthetic test failed as expected",
+  "physical_device_tests": false,
+  "live_database_modified": false,
+  "plans_regenerated": false,
+  "migration_added": false,
+  "voice_assistant_modified": false,
+  "backup_accessed": false,
+  "subsequent_phase_started": false
+}

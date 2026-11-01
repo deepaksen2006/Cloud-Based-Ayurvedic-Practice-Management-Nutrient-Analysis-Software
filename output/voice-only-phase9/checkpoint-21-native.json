@@ -1,0 +1,48 @@
+{
+  "answers": {
+    "prakriti": {
+      "1": "A",
+      "2": "B",
+      "3": "B",
+      "4": "A",
+      "5": "C",
+      "6": "A",
+      "7": "A",
+      "8": "C",
+      "9": "B",
+      "10": "A",
+      "11": "B",
+      "12": "B",
+      "13": "B",
+      "14": "B",
+      "15": "B",
+      "16": "B",
+      "17": "A",
+      "18": "C",
+      "19": "C",
+      "20": "C",
+      "21": "A"
+    }
+  },
+  "device_results": {
+    "prakriti": {
+      "scores": {
+        "Vata": 7,
+        "Pitta": 9,
+        "Kapha": 5
+      },
+      "percentages": {
+        "Vata": 33.3,
+        "Pitta": 42.9,
+        "Kapha": 23.8
+      },
+      "primaryDosha": "Pitta",
+      "secondaryDosha": "Vata",
+      "prakritiType": "Pitta-Vata",
+      "borderline": false,
+      "questionsAnswered": 21
+    }
+  },
+  "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+  "receipt_count": 1
+}

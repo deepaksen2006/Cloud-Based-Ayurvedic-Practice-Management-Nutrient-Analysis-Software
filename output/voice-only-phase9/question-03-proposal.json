@@ -1,0 +1,15 @@
+{
+  "question": 3,
+  "canonical_candidates": [
+    "B"
+  ],
+  "transcript_present": true,
+  "transcript_characters": 9,
+  "devanagari_present": true,
+  "confirm_enabled": false,
+  "saved_before": 2,
+  "audio_complete_user_attested": false,
+  "errors": [],
+  "confirmation_tapped": false,
+  "raw_transcript_exported": false
+}

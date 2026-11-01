@@ -1,0 +1,199 @@
+---
+title: VedAmrit — Complete Application Flow
+config:
+  layout: dagre
+  theme: base
+  look: classic
+  htmlLabels: false
+  fontFamily: Segoe UI, Arial, sans-serif
+  themeVariables:
+    fontSize: 19px
+    primaryTextColor: '#203D35'
+    lineColor: '#515B58'
+    clusterBkg: '#FAFCFB'
+    clusterBorder: '#91ADA1'
+    titleColor: '#183F32'
+    edgeLabelBackground: '#FFFFFF'
+  flowchart:
+    curve: linear
+    wrappingWidth: 380
+    minNodeWidth: 0
+    nodeSpacing: 35
+    rankSpacing: 35
+    padding: 18
+  elk:
+    mergeEdges: false
+    preset: modelOrder
+    straightenEdges: true
+    lineHops: gap
+    orientFeedbackEdges: true
+    keepEntryNodeOnTop: true
+---
+flowchart TB
+  subgraph ENTRY["1 · User Entry & Authentication"]
+    direction LR
+    START(["START · Open VedAmrit"])
+    LOAD("Loading route<br/>Read saved JWT session")
+    SESSION{"JWT session<br/>restored?"}
+    LOGIN("Welcome → Login / Register<br/>Registration returns to sign-in")
+    ONBOARD{"Consent + profile<br/>complete?"}
+    PROFILE("Consent → Patient Profile<br/>Save profile to Django")
+    START --> LOAD --> SESSION
+    SESSION -->|No saved session / refresh fails| LOGIN
+    LOGIN -->|Login succeeds · JWT access + refresh| ONBOARD
+    SESSION -->|Yes · restore patient onboarding| ONBOARD
+    ONBOARD -->|No · complete missing steps| PROFILE
+  end
+
+  subgraph HOMEGROUP["2 · Android Home Dashboard"]
+    direction LR
+    HOME("PATIENT HOME<br/>Home · Wellness · Shopping · Consult · Profile")
+    OTHER("Other local screens<br/>Symptoms · Yoga · Reminders<br/>Ingredient Book · Shopping / cart")
+    DOCTORDEMO("Doctor module · DEMO<br/>Local account / sample consultations<br/>No live review API connection")
+    HOME --> OTHER
+  end
+  ONBOARD -->|Yes| HOME
+  PROFILE -->|Profile saved| HOME
+  LOGIN -->|Join as Doctor from Welcome| DOCTORDEMO
+  HOME -.->|Logout · clear JWTs| LOGIN
+
+  subgraph ASSESS["3 · Dosha Assessment"]
+    direction TB
+    MODE{"Assessment mode<br/>Text or voice?"}
+    TEXT("Text questionnaire<br/>Prakriti → Vikriti → Agni")
+    VOICE("Voice assessment · OPT-IN<br/>Record / play question · Hindi / English")
+    CONFIRM("Review transcript / candidate option<br/>User confirms answer<br/>Retry or type instead")
+    SCORE("SHARED NATIVE KOTLIN SCORERS<br/>Prakriti · Vikriti · Agni<br/>Three independent scoring algorithms")
+    LOCALRESULTS("Save patient-scoped results / drafts<br/>Assessment summary<br/>Return from voice to assessment / diet")
+    MODE -->|Text| TEXT
+    MODE -->|Voice| VOICE
+    TEXT --> SCORE
+    CONFIRM --> SCORE
+    SCORE --> LOCALRESULTS
+  end
+  HOME -->|Dosha Test| MODE
+
+  subgraph DOCUMENTS["4 · Medical Document Processing"]
+    direction TB
+    UPLOAD("Select file / camera photo<br/>PDF / JPG / PNG · Upload Document screen")
+    DOCVALID{"Valid type<br/>and ≤10 MiB?"}
+    DOCSTORE[("LOCAL ONLY · App files + metadata<br/>Simulated upload progress<br/>No Django upload / OCR / AI connection")]
+    DOCHISTORY("My Medical Documents<br/>Search · sort · rename · delete<br/>Demo clinical viewer; share/download simulated")
+    UPLOAD --> DOCVALID
+    DOCVALID -->|Yes| DOCSTORE --> DOCHISTORY
+    DOCVALID -->|No · select another file| UPLOAD
+  end
+  HOME -->|Upload / My Medical Documents| UPLOAD
+  HOME -->|Profile · saved document list| DOCHISTORY
+
+  subgraph BACKEND["5 · Backend & Agentic AI"]
+    direction LR
+    AUTHAPI("Django JWT authentication<br/>POST /api/auth/login/ · register/<br/>POST /api/auth/token/refresh/")
+    PROFILEAPI("Patient profile API<br/>GET / PUT / PATCH /api/profile/")
+    SYNCAPI("Assessment sync / restore API<br/>POST /api/agentic/assessments/<br/>GET assessments/latest/ · retry on failure")
+    VOICEAPI("Django voice gateway · OPT-IN<br/>/api/voice/* · JWT + signed context")
+    VOICESERVICE("Separate loopback FastAPI voice_service<br/>Hindi IndicConformer / English Whisper<br/>TTS + deterministic answer interpretation")
+    PLANAPI("Plan generation API<br/>POST /api/agentic/plans/<br/>Saved profile + synced assessment versions")
+    RUN("Idempotent AgentRun<br/>Input-version checks · synchronous LangGraph<br/>Generation status / recovery API")
+    AGENT1("AGENT 1 · Assessment summary role<br/>Normalize canonical results; no rescoring<br/>Generate assessment PDF on server disk")
+    AGENT2("AGENT 2 · Personalized diet pipeline<br/>Nutrition → condition context → CSV food ranking<br/>Meal planning → presentation → safety<br/>Deterministic portions; validate / replan ≤3 attempts")
+    SAFETY{"PASS /<br/>REVIEW_REQUIRED?"}
+    AGENT3("AGENT 3 · Lifestyle recommendations<br/>Ayurvedic RAG retrieval + patient context<br/>Conservative fallback when unavailable")
+    RESPONSE("Final response<br/>Doctor verification required")
+    BLOCKED("Review response<br/>Safety blocked; skip lifestyle generation")
+    PENDING("Pending doctor review<br/>Terminal graph state; no automatic approval")
+    SYNCAPI -->|User chooses Generate after sync| PLANAPI
+    PLANAPI --> RUN --> AGENT1 --> AGENT2 --> SAFETY
+    SAFETY -->|Yes| AGENT3 --> RESPONSE --> PENDING
+    SAFETY -->|No| BLOCKED --> PENDING
+    VOICEAPI <-->|Private token · no patient JWT forwarded| VOICESERVICE
+  end
+  LOGIN -.->|Real authentication requests| AUTHAPI
+  SESSION -.->|Refresh token| AUTHAPI
+  PROFILE --> PROFILEAPI
+  PROFILEAPI -.->|Saved patient context| PLANAPI
+  LOCALRESULTS -->|Sync / restore in assessment or diet screen| SYNCAPI
+  HOME -->|Personalized Diet · Generate / Refresh / Restore| PLANAPI
+  VOICE -->|Mic WAV / question playback| VOICEAPI
+  VOICEAPI -->|Transcript + candidate option| CONFIRM
+
+  subgraph STORAGE["6 · Knowledge Base & Data Storage"]
+    direction LR
+    POSTGRES[("PostgreSQL · Django ORM<br/>Users · PatientProfile · AssessmentResult<br/>AgentRun · WellnessPlan · DoctorReview<br/>FinalReport · Care directory · Appointments")]
+    CSV[("Food dataset<br/>agent_engine/data/demo_foods.csv")]
+    BOOKS[("Ayurvedic source PDFs<br/>agent_engine/rag/books")]
+    INGEST("Offline RAG ingestion<br/>LangChain PDF loader → chunks<br/>HuggingFace MiniLM embeddings")
+    CHROMA[("Persistent local ChromaDB<br/>ayurveda_sources collection<br/>Lifestyle similarity search · top 5")]
+    BOOKS --> INGEST --> CHROMA
+  end
+  BACKEND -.->|Django ORM · users / profiles / assessments / runs| POSTGRES
+  CSV --> AGENT2
+  CHROMA -->|Retrieved passages + source metadata| AGENT3
+
+  subgraph REPORTS["7 · Personalized Reports"]
+    direction LR
+    SAVEDPLAN[("Saved WellnessPlan · validation retained<br/>Assessment summary + diet + lifestyle<br/>Doctor status initially PENDING")]
+    PATIENTVIEW("Personalized Diet screen<br/>Generate · Refresh · Restore saved plan<br/>Content shown if valid and approved / dev preview")
+    DOCTORREVIEW("BACKEND ONLY · Assigned verified doctor<br/>Queue / detail / approve / request-changes / reject<br/>Admin manages active doctor assignments")
+    REVIEWDECISION{"Doctor<br/>decision?"}
+    REVISION("Changes requested<br/>Create a new plan version, PENDING<br/>No automatic agent rerun")
+    METADATA("Approved final report API<br/>GET /plans/{id}/report/ → JSON metadata<br/>No final PDF byte-stream endpoint")
+    REJECTED("Rejected / unapproved<br/>Final report unavailable")
+    PDFGATE{"Eligible<br/>draft PDF?"}
+    DRAFTPDF("Personalized DRAFT PDF<br/>GET /plans/{id}/draft-pdf/<br/>ReportLab renders persisted data")
+    DOWNLOAD("Android PDF save / open / share<br/>Private patient copy → Downloads<br/>MediaStore or system Save As picker")
+    NOEXPORT("PDF export unavailable<br/>Show validation / eligibility reasons")
+    EXAMPLES("Separate bundled example PDFs<br/>Example assessment / diet documents<br/>Not the patient's generated report")
+    SAVEDPLAN -->|GET list / detail / status| PATIENTVIEW
+    SAVEDPLAN -.->|Active assignment + verified doctor| DOCTORREVIEW
+    DOCTORREVIEW --> REVIEWDECISION
+    REVIEWDECISION -->|Approved| METADATA
+    REVIEWDECISION -->|Changes requested| REVISION
+    REVIEWDECISION -->|Rejected| REJECTED
+    REVISION -->|New version| SAVEDPLAN
+    PATIENTVIEW --> PDFGATE
+    PDFGATE -->|Yes| DRAFTPDF --> DOWNLOAD
+    PDFGATE -->|No| NOEXPORT
+    PATIENTVIEW -->|General guidance / examples| EXAMPLES
+    METADATA -->|View Final Report · metadata only| PATIENTVIEW
+  end
+  PENDING -->|Persist output + validation| SAVEDPLAN
+  SAVEDPLAN -.->|Stored using ORM| POSTGRES
+
+  subgraph CARE["8 · Community Care"]
+    direction LR
+    CAREHOME("Community Care<br/>Consult tab / community_care route")
+    FINDHOSP("Find Hospitals<br/>City lookup using MapTiler")
+    DISCOVERY("Hospital discovery API<br/>GET /api/care/discovery/hospitals/<br/>Overpass / OSM; not verified directory data")
+    DIRECTIONS("Hospital result details<br/>Open directions in maps / browser")
+    HOSPDIR("BACKEND DIRECTORY CAPABILITY<br/>GET /api/care/hospitals/ and detail<br/>Verified active records; separate from discovery")
+    DOCTORS("Verified doctor directory / profile<br/>GET /api/care/doctors/ and detail<br/>Search · specialty · verified affiliations")
+    SLOTS{"Booking<br/>eligible?"}
+    APPOINTMENT("Request appointment · JWT<br/>POST /api/booking/appointments/<br/>Idempotency + conflict checks")
+    MYAPPTS("My Appointments<br/>GET appointments / detail<br/>View status / cancel; no video consultation")
+    UNAVAILABLE("Booking unavailable<br/>No eligible time shown")
+    CAREHOME --> FINDHOSP --> DISCOVERY --> DIRECTIONS
+    CAREHOME --> DOCTORS --> SLOTS
+    CAREHOME -->|Appointments| MYAPPTS
+    CAREHOME -.->|Existing API; no current finder navigation| HOSPDIR
+    SLOTS -->|Yes · select available slot| APPOINTMENT --> MYAPPTS
+    SLOTS -->|No| UNAVAILABLE
+  end
+  HOME -->|Consult| CAREHOME
+  CARE -.->|Verified directory / booking records only| POSTGRES
+
+  classDef android fill:#E7F5E9,stroke:#42845B,color:#203D35,stroke-width:1.6px,rx:10,ry:10;
+  classDef backend fill:#E6F1FC,stroke:#527FA4,color:#233D50,stroke-width:1.6px,rx:10,ry:10;
+  classDef ai fill:#F0E8FA,stroke:#8B6BA6,color:#463151,stroke-width:1.6px,rx:10,ry:10;
+  classDef data fill:#FFF0DB,stroke:#BF8C47,color:#68461E,stroke-width:1.6px;
+  classDef report fill:#E0F4F1,stroke:#4E9690,color:#214C48,stroke-width:1.6px,rx:10,ry:10;
+  classDef decision fill:#FFF7CF,stroke:#B39A46,color:#51471F,stroke-width:1.6px;
+  classDef limitation fill:#F0F2F2,stroke:#8C9692,color:#4A5550,stroke-width:1.3px,rx:10,ry:10;
+  class START,LOAD,LOGIN,PROFILE,HOME,OTHER,TEXT,VOICE,CONFIRM,SCORE,LOCALRESULTS,UPLOAD,CAREHOME,FINDHOSP,DIRECTIONS,DOCTORS,MYAPPTS android;
+  class AUTHAPI,PROFILEAPI,SYNCAPI,VOICEAPI,VOICESERVICE,PLANAPI,RUN,DOCTORREVIEW,DISCOVERY,HOSPDIR,APPOINTMENT backend;
+  class AGENT1,AGENT2,AGENT3,RESPONSE,PENDING,INGEST ai;
+  class DOCSTORE,POSTGRES,CSV,BOOKS,CHROMA,SAVEDPLAN data;
+  class PATIENTVIEW,REVISION,METADATA,DRAFTPDF,DOWNLOAD report;
+  class SESSION,ONBOARD,MODE,DOCVALID,SAFETY,REVIEWDECISION,PDFGATE,SLOTS decision;
+  class DOCTORDEMO,DOCHISTORY,BLOCKED,REJECTED,NOEXPORT,EXAMPLES,UNAVAILABLE limitation;
+  linkStyle default stroke:#515B58,stroke-width:1.6px;

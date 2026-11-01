@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-10-30T17:40:18.030370+00:00",
+  "device": "OnePlus CPH2619",
+  "android_api": "35",
+  "serial": "6dea27cd",
+  "session_restored_after_force_stop": true,
+  "returned_to_voice_screen": true,
+  "current_question_matches_manifest": true,
+  "confirmed_answers": 0,
+  "draft_answer_count": 0,
+  "existing_clinical_files_checked": 11,
+  "existing_clinical_files_unchanged": true,
+  "raw_audio_exported": false,
+  "playback_started": false,
+  "recording_started": false
+}

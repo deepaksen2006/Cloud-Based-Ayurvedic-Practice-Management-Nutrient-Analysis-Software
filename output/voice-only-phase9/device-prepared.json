@@ -1,0 +1,10 @@
+{
+  "dedicated_test_account_signed_in": true,
+  "onboarding_completed_normally": true,
+  "voice_screen_open": true,
+  "progress": [
+    "0 of 53 answers confirmed"
+  ],
+  "no_transcript_or_candidate": true,
+  "answers_confirmed_by_preparation": 0
+}

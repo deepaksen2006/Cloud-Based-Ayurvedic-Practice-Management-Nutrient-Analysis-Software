@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-31",
+  "translation_version": "6d802888bc579650aafef5b2088c898b0012157fde76e149be9506e167076bc1",
+  "review_status": "human_reviewed",
+  "approved": true,
+  "preview": false,
+  "catalog_http": 200,
+  "unauthenticated_catalog_http": 401,
+  "capabilities_http": 200,
+  "context_preview": false,
+  "reviewed_hindi_question_synthesis_http": 200,
+  "wav_sample_rate": 16000,
+  "wav_seconds": 25.056,
+  "synthesis_request_seconds": 4.4529,
+  "wav_saved": false,
+  "services_reused": true,
+  "assessment_answer_writes": 0
+}

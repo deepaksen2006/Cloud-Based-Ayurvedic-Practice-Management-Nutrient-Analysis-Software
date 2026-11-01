@@ -1,0 +1,12 @@
+{
+  "fresh_account_logged_in_normally": true,
+  "active_account_identity_verified": true,
+  "onboarding_completed": true,
+  "progress": 0,
+  "question": 1,
+  "first_prompt_matches_manifest": true,
+  "existing_clinical_files_unchanged": 13,
+  "recording_started": false,
+  "answer_confirmed": false,
+  "transient_ui_dump_failure_recovered": true
+}

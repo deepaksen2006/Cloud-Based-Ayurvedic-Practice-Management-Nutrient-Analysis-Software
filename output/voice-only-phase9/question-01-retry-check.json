@@ -1,0 +1,17 @@
+{
+  "question": 1,
+  "user_intended_option_number": 1,
+  "canonical_expected": "A",
+  "active_fixture_verified": true,
+  "transcript_present": true,
+  "transcript_characters": 20,
+  "recognized_expected_control_phrase": true,
+  "canonical_candidates": [
+    "A"
+  ],
+  "confirm_enabled": true,
+  "progress_visible": [],
+  "saved_answer_count": 0,
+  "messages": [],
+  "raw_transcript_exported": false
+}

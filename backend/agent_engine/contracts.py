@@ -3,6 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any, Mapping
+from agent_engine.gender import SUPPORTED_GENDERS, normalize_gender
 
 
 SUPPORTED_DIETARY_PREFERENCES = {
@@ -16,8 +17,6 @@ SUPPORTED_DIETARY_PREFERENCES = {
     "non-veg": "non-vegetarian",
     "nonveg": "non-vegetarian",
 }
-
-SUPPORTED_GENDERS = {"male", "female", "other"}
 
 CORE_PATIENT_FIELDS = (
     "name",
@@ -143,8 +142,8 @@ def _normalize_patient_profile(profile: Mapping[str, Any]) -> dict[str, Any]:
     height_cm = _number(raw["height_cm"], "patient_profile.height_cm", 50, 250)
     weight_kg = _number(raw["weight_kg"], "patient_profile.weight_kg", 10, 300)
 
-    gender = str(raw["gender"]).strip().lower()
-    if gender not in SUPPORTED_GENDERS:
+    gender = normalize_gender(raw["gender"])
+    if not isinstance(gender, str) or gender not in SUPPORTED_GENDERS:
         raise AgentEngineInputError(
             "unsupported_gender",
             "patient_profile.gender must be Male, Female, or Other.",

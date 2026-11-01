@@ -1,0 +1,16 @@
+{
+  "question": 3,
+  "canonical_option": "B",
+  "confirmed_count": 3,
+  "stored_prakriti": {
+    "1": "A",
+    "2": "B",
+    "3": "B"
+  },
+  "agent_tapped_confirm_once": true,
+  "next_question": 4,
+  "next_prompt": "आप शारीरिक गतिविधि कितनी देर तक जारी रख पाते हैं?",
+  "question_3_audio_attestation": "pending",
+  "raw_transcript_exported": false,
+  "note": "Confirm control was initially below viewport; scrolling exposed enabled button."
+}

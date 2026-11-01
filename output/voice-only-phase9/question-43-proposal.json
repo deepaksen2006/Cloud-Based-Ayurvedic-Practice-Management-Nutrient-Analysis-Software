@@ -1,0 +1,15 @@
+{
+  "question": 43,
+  "component": "agni",
+  "question_id": "1",
+  "candidate": "vishamagni",
+  "approved_option": "vishamagni",
+  "approved_option_number": 2,
+  "transcript_present": true,
+  "transcript_characters": 11,
+  "confirm_enabled": true,
+  "saved_before": 42,
+  "confirmation_tapped": false,
+  "complete_audio_user_attested": true,
+  "raw_transcript_exported": false
+}

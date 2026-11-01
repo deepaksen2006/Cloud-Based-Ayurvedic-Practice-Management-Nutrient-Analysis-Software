@@ -1,0 +1,15 @@
+{
+  "question": 36,
+  "component": "vikriti",
+  "question_id": "K1",
+  "candidate": "somewhat",
+  "approved_option": "somewhat",
+  "transcript_present": true,
+  "transcript_characters": 11,
+  "confirm_enabled": true,
+  "saved_before": 35,
+  "confirmation_tapped": false,
+  "complete_audio_user_attested": true,
+  "audio_attestation_pending": false,
+  "raw_transcript_exported": false
+}

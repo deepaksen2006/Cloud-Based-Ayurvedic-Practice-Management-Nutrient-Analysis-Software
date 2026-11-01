@@ -1,0 +1,57 @@
+{
+  "question": 21,
+  "candidate": "A",
+  "saved_count": 21,
+  "confirmation_tapped_by_agent": true,
+  "physically_spoken_user_attested": true,
+  "complete_audio_user_attested": true,
+  "retained_prakriti": {
+    "1": "A",
+    "2": "B",
+    "3": "B",
+    "4": "A",
+    "5": "C",
+    "6": "A",
+    "7": "A",
+    "8": "C",
+    "9": "B",
+    "10": "A",
+    "11": "B",
+    "12": "B",
+    "13": "B",
+    "14": "B",
+    "15": "B",
+    "16": "B",
+    "17": "A",
+    "18": "C",
+    "19": "C",
+    "20": "C",
+    "21": "A"
+  },
+  "receipt_count": 1,
+  "receipt_id": "e5fa09d8a2a0377dad13a13e9f864e9c91989100179f0230c64c4525d8f8bb03",
+  "editable_prakriti_draft_cleared": true,
+  "native_prakriti_result": {
+    "scores": {
+      "Vata": 7,
+      "Pitta": 9,
+      "Kapha": 5
+    },
+    "percentages": {
+      "Vata": 33.3,
+      "Pitta": 42.9,
+      "Kapha": 23.8
+    },
+    "primaryDosha": "Pitta",
+    "secondaryDosha": "Vata",
+    "prakritiType": "Pitta-Vata",
+    "borderline": false,
+    "questionsAnswered": 21
+  },
+  "next_question": 22,
+  "next_component": "vikriti",
+  "next_question_id": "V1",
+  "next_english_prompt": "Recently, have you felt unusually restless, anxious, worried, or unable to settle your thoughts?",
+  "scoring_parity": "pending",
+  "raw_transcript_exported": false
+}

@@ -1,0 +1,28 @@
+{
+  "android_jvm": {
+    "tests": 286,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "oneplus_instrumentation_passed": 6,
+  "hindi_real_question_wavs": 53,
+  "english_real_question_wav": {
+    "http": 200,
+    "sample_rate": 22050,
+    "audio_seconds": 17.918,
+    "valid_wav": true
+  },
+  "hindi_request_seconds_min": 1.8531,
+  "hindi_request_seconds_median": 3.6097,
+  "hindi_request_seconds_max": 13.9323,
+  "hindi_audio_seconds_min": 9.52,
+  "hindi_audio_seconds_max": 27.264,
+  "human_review": "user approved all 53 questions and 169 options for exact hash",
+  "physical_oneplus_hindi_question_2_audio": "complete question and all three options heard; user attested",
+  "physical_oneplus_hindi_asr": "requested phrase matched; canonical B proposal verified; unconfirmed",
+  "voice_only_confirmed_count": 1,
+  "approval_recorded_at_utc": "2026-10-31T04:59:43+00:00",
+  "approved_android_jvm_tests": 287,
+  "approved_django_tests": 53
+}

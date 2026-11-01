@@ -164,6 +164,20 @@ class PatientProfileSerializer(serializers.ModelSerializer):
     def get_profile_version(self, obj):
         from .generation import profile_version
         return profile_version(obj)
+
+    def validate_gender(self, value):
+        from agent_engine.gender import normalize_gender, SUPPORTED_GENDERS
+        canonical = normalize_gender(value)
+        # Blank remains an unfinished profile, never an implicit "other".
+        if canonical != "" and canonical not in SUPPORTED_GENDERS:
+            raise serializers.ValidationError("Use male, female or other; leave blank when unanswered.")
+        return canonical
+
+    def to_representation(self, instance):
+        from agent_engine.gender import normalize_gender
+        data = super().to_representation(instance)
+        data["gender"] = normalize_gender(data["gender"])
+        return data
     user_id = serializers.IntegerField(source="user.id", read_only=True)
     food_intolerances = serializers.ListField(
         child=serializers.CharField(),
@@ -328,7 +342,8 @@ class WellnessPlanSerializer(serializers.ModelSerializer):
     draft_label = serializers.SerializerMethodField()
 
     def get_profile_version(self, obj):
-        return (obj.agent_run.request_payload.get("runtime") or {}).get("profile_version") if obj.agent_run_id else None
+        from .generation import compatible_profile_version
+        return compatible_profile_version(obj.agent_run) if obj.agent_run_id else None
 
     def get_generation_id(self, obj):
         return (obj.agent_run.request_payload.get("runtime") or {}).get("generation_id") if obj.agent_run_id else None
@@ -420,7 +435,8 @@ class WellnessPlanListSerializer(serializers.ModelSerializer):
     assessment_version = serializers.SerializerMethodField()
 
     def get_profile_version(self, obj):
-        return (obj.agent_run.request_payload.get("runtime") or {}).get("profile_version") if obj.agent_run_id else None
+        from .generation import compatible_profile_version
+        return compatible_profile_version(obj.agent_run) if obj.agent_run_id else None
 
     def get_assessment_version(self, obj):
         from .assessment_sync import assessment_version

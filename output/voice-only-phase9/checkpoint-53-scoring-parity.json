@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+  "kotlin_version": "2.3.0",
+  "cached_gson_version": "2.11.0",
+  "components": [
+    "prakriti",
+    "vikriti",
+    "agni"
+  ],
+  "native_result_matches_device": {
+    "prakriti": true,
+    "vikriti": true,
+    "agni": true
+  },
+  "native_results": {
+    "prakriti": {
+      "scores": {
+        "Vata": 7,
+        "Pitta": 9,
+        "Kapha": 5
+      },
+      "percentages": {
+        "Vata": 33.3,
+        "Pitta": 42.9,
+        "Kapha": 23.8
+      },
+      "primaryDosha": "Pitta",
+      "secondaryDosha": "Vata",
+      "prakritiType": "Pitta-Vata",
+      "borderline": false,
+      "questionsAnswered": 21
+    },
+    "vikriti": {
+      "answers": {
+        "V1": "not_at_all",
+        "V2": "not_at_all",
+        "V3": "not_at_all",
+        "V4": "not_at_all",
+        "V5": "not_at_all",
+        "V6": "very_often",
+        "V7": "not_at_all",
+        "P1": "not_at_all",
+        "P2": "somewhat",
+        "P3": "not_at_all",
+        "P4": "not_at_all",
+        "P5": "not_at_all",
+        "P6": "somewhat",
+        "P7": "somewhat",
+        "K1": "somewhat",
+        "K2": "not_at_all",
+        "K3": "not_at_all",
+        "K4": "not_at_all",
+        "K5": "not_at_all",
+        "K6": "not_at_all",
+        "K7": "very_often"
+      },
+      "scores": {
+        "Vata": 11,
+        "Pitta": 13,
+        "Kapha": 13
+      },
+      "severities": {
+        "Vata": "Low",
+        "Pitta": "Low",
+        "Kapha": "Low"
+      },
+      "percentages": {
+        "Vata": 14.3,
+        "Pitta": 21.4,
+        "Kapha": 21.4
+      },
+      "dominantDosha": "Kapha",
+      "completedAtMillis": 1793441220482,
+      "prakritiType": "Pitta-Vata"
+    },
+    "agni": {
+      "answers": {
+        "1": "vishamagni",
+        "2": "mandagni",
+        "3": "vishamagni",
+        "4": "mandagni",
+        "5": "vishamagni",
+        "6": "samagni",
+        "7": "mandagni",
+        "8": "samagni",
+        "9": "mandagni",
+        "10": "vishamagni",
+        "11": "mandagni"
+      },
+      "scores": {
+        "Mandagni": 5,
+        "Vishamagni": 4,
+        "Samagni": 2,
+        "Tikshnagni": 0
+      },
+      "dominantAgni": "Mandagni",
+      "mixedAgniTypes": [],
+      "isMixed": false,
+      "completedAtMillis": 1793444710496
+    }
+  },
+  "engine_source_sha256": {
+    "app/src/main/java/com/example/vedaahar/prakriti/PrakritiAssessmentEngine.kt": "5f003a5d3edd918caa3064ba3d2dadca46bca32fb1979a3f7bd708a59b07ce07",
+    "app/src/main/java/com/example/vedaahar/vikriti/VikritiAssessmentEngine.kt": "2a277874d6a5bd107274f7c7d7b63df1673df925c8bf5f2ceed18541d8af6cd2",
+    "app/src/main/java/com/example/vedaahar/agni/AgniAssessmentEngine.kt": "2fdcac5de3ac57fd76939fe5d688247a29494300901deee62d6b6d4fd468e496"
+  },
+  "negative_controls": {
+    "changed_choice_detected_against_original_result": true,
+    "invalid_option_rejected_by_native_engine": true
+  },
+  "completion_time_metadata": "Supplied unchanged to existing optional Kotlin engine parameters; not an independent clock check",
+  "physical_speech_test": false,
+  "app_or_database_writes": false,
+  "packages_or_models_downloaded": false
+}

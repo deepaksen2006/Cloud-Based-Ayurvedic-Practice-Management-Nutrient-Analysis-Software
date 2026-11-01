@@ -1,0 +1,46 @@
+{
+  "suites": [
+    {
+      "suite": "final-python-voice-regressions",
+      "exit_code": 0,
+      "run": 79,
+      "runner_seconds": 4.252,
+      "wall_seconds": 5.75,
+      "skipped": 0,
+      "live_models_executed": false,
+      "physical_device_test": false,
+      "live_database_used": false,
+      "packages_or_models_downloaded": false,
+      "passed": 79
+    },
+    {
+      "suite": "final-django-regressions",
+      "exit_code": 0,
+      "run": 144,
+      "runner_seconds": 6.776,
+      "wall_seconds": 17.192,
+      "skipped": 3,
+      "live_models_executed": false,
+      "physical_device_test": false,
+      "live_database_used": false,
+      "packages_or_models_downloaded": false,
+      "passed": 141
+    },
+    {
+      "suite": "final-agent-engine-regressions",
+      "exit_code": 0,
+      "run": 54,
+      "runner_seconds": 0.558,
+      "wall_seconds": 83.736,
+      "skipped": 0,
+      "live_models_executed": false,
+      "physical_device_test": false,
+      "live_database_used": false,
+      "packages_or_models_downloaded": false,
+      "passed": 54
+    }
+  ],
+  "all_passed": true,
+  "tests_mocked_or_model_free": true,
+  "normal_running_services_unchanged": true
+}

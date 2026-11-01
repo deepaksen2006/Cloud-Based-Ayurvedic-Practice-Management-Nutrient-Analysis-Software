@@ -1,0 +1,418 @@
+{
+  "task": "4.2G local Android debug candidate preview",
+  "date": "2026-10-28",
+  "timezone": "Asia/Kolkata",
+  "status": "PASS: LOCAL DEBUG PREVIEW; PUBLIC/RELEASE PHOTO APPROVAL STILL BLOCKED",
+  "preview_property": "-PlocalHospitalPhotoPreview=true",
+  "preview_default": false,
+  "mapping": "Exact OSM type + numeric ID only; no name matching, listing creation or DTO approval changes",
+  "candidate_labels": {
+    "osm:node:6734493685": "Debug photo preview",
+    "osm:node:7686699318": "Unverified photo"
+  },
+  "asset_source": "Only two existing owner-supplied JPEGs from backend/hospital_images/udaipur; copied into generated debug assets",
+  "source_images_changed": false,
+  "upscaling_performed": false,
+  "rendering": "Coil Size.ORIGINAL + ContentScale.Inside; original bytes and dimensions retained",
+  "debug_apk": {
+    "debug_apk_sha256": "cf3d7b148648830c7a163059e0bba3c689497afad00095eb3788382d5662c695",
+    "assets": [
+      {
+        "osm_identity": "osm:node:6734493685",
+        "asset": "assets/hospital-candidates/node_6734493685.jpg",
+        "sha256": "a66f23ae23b30cefb11f7a25d6547d98195cb5a7a037714984a3008faaadf591",
+        "matches_source": true,
+        "dimensions": [
+          515,
+          388
+        ]
+      },
+      {
+        "osm_identity": "osm:node:7686699318",
+        "asset": "assets/hospital-candidates/node_7686699318.jpg",
+        "sha256": "d567430efd8f5e1748940a652bdca22fbcf7ade9d85c3389a0a267f134eec9a1",
+        "matches_source": true,
+        "dimensions": [
+          194,
+          259
+        ]
+      }
+    ],
+    "unit_tests": {
+      "tests": 226,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "installed_apk": {
+    "serial": "6dea27cd",
+    "app_install": "Success",
+    "test_apk_install": "Success",
+    "app_data_retained": true,
+    "sha256": "cf3d7b148648830c7a163059e0bba3c689497afad00095eb3788382d5662c695",
+    "installed_sha256": "cf3d7b148648830c7a163059e0bba3c689497afad00095eb3788382d5662c695",
+    "installed_matches_build": true
+  },
+  "public_api": {
+    "health": {
+      "service": "public-hospital-discovery-preview",
+      "database_access": "disabled"
+    },
+    "candidate_image_get_statuses": [
+      {
+        "id": "osm:node:6734493685",
+        "status": 404
+      },
+      {
+        "id": "osm:node:7686699318",
+        "status": 404
+      }
+    ],
+    "all_manifest_entries_draft": true,
+    "manifest_sha256": "7ffdf4283cae83ee370076817b5f3667f84c5ca533d6cfea9e8648e2e1511988"
+  },
+  "manifest_approval_count": 0,
+  "manifest_unchanged_by_preview_task": true,
+  "release": {
+    "candidate_implementation": "Always returns null; no OSM mapping in release source",
+    "candidate_assets_absent": true,
+    "release_test": {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "global_preview_property_during_release_check": true,
+    "release_installed": false,
+    "release_test_url": "https://example.invalid/"
+  },
+  "tests": {
+    "django_photo_and_discovery": {
+      "passed": 47,
+      "failed": 0,
+      "database": "isolated in-memory SQLite"
+    },
+    "debug_unit": {
+      "tests": 226,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "debug_preview_disabled": {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "release_preview_disabled": {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "oneplus": {
+      "passed": 28,
+      "skipped": 2,
+      "failed": 0,
+      "cases": [
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "loadingAndActualTransportOfflineHaveClearFeedback",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "finderUsesOnlyExternalEndpointAndCorrectDirectionsThenClear",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "approvedLocalPhotoFixtureLoadsThroughCoilWithAttribution",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "hospitalAndAppointmentsCardsOpenExistingScreens",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "providerErrorRetryEmptyAndInvalidCityRemainDistinct",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "referenceLandingWithFiveDestinationsAndConsultHighlighted",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "debugCandidatesUseOnlyLocalAssetsAndNeverClaimApproval",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "exactlyThreeLandingActionsFitSmallWidthAndInvokeTheirCallbacks",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "directionsFallsBackFromGoogleMapsAndHandlesMissingApps",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "compactLongCardsFitSmallWidthAndLastDirectionsClearsBottomNavigation",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "draftLocalAndLegacyRemotePhotosDoNotReplaceThePlaceholder",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.CommunityCareScreenTest",
+          "test": "missingImageBytesUseNeutralIconAndRetainAttribution",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "communityCareCanBrowseDoctorsAndReturnToLanding",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "fixtureProfileCredentialsHospitalFilterAndHiddenDraft",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "loadingSearchEmptyBackendErrorRetryAndRevokedDetail",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "offlineIsVisibleWithoutCachedCredentialsOrSecrets",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.DoctorDirectoryScreenTest",
+          "test": "liveDirectoryRemainsEmptyUntilGenuineHumanVerification",
+          "result": "SKIP"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "liveBookingIsUnavailableAndNeverOffersBookOrConfirmation",
+          "result": "SKIP"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "profileEntryHospitalDateSlotReviewAndDuplicateTapFlow",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "tokenObserverClearsStateWithoutTouchingProductionPatientSession",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "uncertainSubmissionRetryUsesSameUuidAndOneAppointmentIntent",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "pendingMetadataPersistsInNoBackupStorageAndIsPartitionedByOwner",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "conflictRefreshesUnavailableSlotsAndOffersNoConfirmation",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "emptyServerErrorRetryAndUnauthorizedStatesNeverShowCachedAppointments",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "myAppointmentsGroupsHistoryAndCancellationRequiresConfirmation",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "verifiedProfileEmptyOrUnavailableBackendNeverOffersNewBooking",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "cancellationConflictReloadsRevisionWithoutAutomaticSecondPost",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.booking.AppointmentScreenTest",
+          "test": "offlineAndAccountSwitchClearPrivateDetails",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.LiveHospitalFinderTest",
+          "test": "jaipurRealProviderOutcome",
+          "result": "PASS"
+        },
+        {
+          "class": "com.example.vedaahar.care.LiveHospitalFinderTest",
+          "test": "udaipurRealProviderOutcome",
+          "result": "PASS"
+        }
+      ],
+      "skip_reason": "Opt-in live doctor-directory and live booking checks were not enabled. Their fixture regressions passed."
+    },
+    "synthetic_listing_test": "MockWebServer listing JSON with exact candidate IDs; images loaded from local APK assets; no image HTTP requests",
+    "real_listing_tests": "Two real city searches through existing MapTiler + Django/NextGIS API; provider cache respected, not synthetic listings",
+    "lint": "Not rerun; prior Stage A known 3 errors remain documented, no lint fixes claimed"
+  },
+  "oneplus_real_search_evidence": [
+    {
+      "query": "Udaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 2,
+      "error": null,
+      "provider_positive_path": true,
+      "display_verified": true,
+      "results": [
+        {
+          "osm_id": "osm:node:6734493685",
+          "name": "Madan Mohan Malvia Government Ayurveda College and Hospital, Udaipur",
+          "address": "Ambamata Scheme - A Rd,Udaipur",
+          "latitude": 24.588557,
+          "longitude": 73.6795457,
+          "distance_km": 1.2871,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=24.5885570,73.6795457",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7686699318",
+          "name": "Dr. Yogeshwar Ayurvedic Clinic",
+          "address": "Shri Nagar Colony, Udaipur",
+          "latitude": 24.5632449,
+          "longitude": 73.7055814,
+          "distance_km": 2.6039,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=24.5632449,73.7055814",
+          "licensed_photo_reference_present": false
+        }
+      ],
+      "stage_a_no_local_photos": false,
+      "local_debug_candidate_preview": true,
+      "candidate_photos_displayed": [
+        "osm:node:6734493685",
+        "osm:node:7686699318"
+      ],
+      "last_directions_above_bottom_nav": true,
+      "displayed_result_count": 2,
+      "directions": {
+        "action": "android.intent.action.VIEW",
+        "package": "com.google.android.apps.maps",
+        "osm_id": "osm:node:6734493685",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=24.5885570,73.6795457",
+        "opened": true
+      }
+    },
+    {
+      "query": "Jaipur, Rajasthan",
+      "fixture": false,
+      "result_count": 5,
+      "error": null,
+      "provider_positive_path": true,
+      "display_verified": true,
+      "results": [
+        {
+          "osm_id": "osm:node:7698578011",
+          "name": "Chakrapani Ayurveda Clinic & Research Centre",
+          "address": "Shanti Path",
+          "latitude": 26.890818,
+          "longitude": 75.8176907,
+          "distance_km": 2.7428,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8908180,75.8176907",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7698409990",
+          "name": "Ayurvedic Hospital",
+          "address": "Krishna Puri, Jamuna Nagar, Sodala",
+          "latitude": 26.9092879,
+          "longitude": 75.7706864,
+          "distance_km": 4.8375,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.9092879,75.7706864",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7694995659",
+          "name": "Aayurved Clinic",
+          "address": "Shrinath Vihar, Baldeogarh",
+          "latitude": 26.8985199,
+          "longitude": 75.885527,
+          "distance_km": 6.862,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8985199,75.8855270",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7698135327",
+          "name": "Anurag Ayurveda Clinic",
+          "address": "Near Mansarovar Metro Station",
+          "latitude": 26.8779972,
+          "longitude": 75.7414491,
+          "distance_km": 8.7445,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8779972,75.7414491",
+          "licensed_photo_reference_present": false
+        },
+        {
+          "osm_id": "osm:node:7695123049",
+          "name": "Bhagwati Ayurveda & Panchkarma Research Centre",
+          "address": "Jagatpura",
+          "latitude": 26.8097423,
+          "longitude": 75.8672891,
+          "distance_km": 12.6942,
+          "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.8097423,75.8672891",
+          "licensed_photo_reference_present": false
+        }
+      ],
+      "stage_a_no_local_photos": false,
+      "local_debug_candidate_preview": true,
+      "candidate_photos_displayed": [],
+      "last_directions_above_bottom_nav": true,
+      "displayed_result_count": 5,
+      "directions": {
+        "action": "android.intent.action.VIEW",
+        "package": "com.google.android.apps.maps",
+        "osm_id": "osm:node:7698578011",
+        "uri": "https://www.google.com/maps/dir/?api=1&destination=26.8908180,75.8176907",
+        "opened": true
+      }
+    }
+  ],
+  "preservation": {
+    "transaction_read_only": "on",
+    "protected_models_compared": 10,
+    "changed_protected_models": [],
+    "changed_private_count_timestamp_models": [],
+    "private_field_contents_compared": false,
+    "target_unchanged": true,
+    "target": {
+      "verification_status": "DRAFT",
+      "revision": 3,
+      "booking_enabled": false,
+      "location_status": "APPROVED",
+      "approved_location_id": 61,
+      "latitude": "24.588336",
+      "longitude": "73.679142"
+    },
+    "enabled_hospital_count": 0,
+    "migration_history_unchanged": true
+  },
+  "live_business_or_schema_writes_performed": false,
+  "migrations_applied": false,
+  "commit_or_push_performed": false,
+  "outstanding_publication_blocker": "Image-specific rights and identity approval remain incomplete; second dispensary identity unconfirmed and below release minimum width. Public/release keep placeholders until normal approval."
+}

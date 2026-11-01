@@ -18,6 +18,7 @@ sealed class AuthUiState {
     data object Authenticated : AuthUiState()
     data object AccountCreated : AuthUiState()
     data class Error(val message: String) : AuthUiState()
+    data class RestoreUnavailable(val message: String) : AuthUiState()
 }
 
 class AuthViewModel(
@@ -45,8 +46,14 @@ class AuthViewModel(
                     onAuthenticated()
                 }
                 is AgenticApiResult.Error -> {
-                    _uiState.value = AuthUiState.Error(result.message)
-                    onUnauthenticated()
+                    if (repository.isSessionAvailable()) {
+                        // Offline/server failures must not send the patient into
+                        // a login loop or grant access without verification.
+                        _uiState.value = AuthUiState.RestoreUnavailable(result.message)
+                    } else {
+                        _uiState.value = AuthUiState.Error(result.message)
+                        onUnauthenticated()
+                    }
                 }
             }
         }
@@ -63,6 +70,10 @@ class AuthViewModel(
     fun logout() {
         repository.logout()
         _uiState.value = AuthUiState.Idle
+    }
+
+    fun dismissRestoreFailure() {
+        if (_uiState.value is AuthUiState.RestoreUnavailable) _uiState.value = AuthUiState.Idle
     }
 
     private fun authenticate(

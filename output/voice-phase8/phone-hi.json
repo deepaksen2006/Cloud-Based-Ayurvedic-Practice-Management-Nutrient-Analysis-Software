@@ -1,0 +1,11 @@
+{
+  "locale": "hi",
+  "physical_microphone": true,
+  "transcript_matches_requested_phrase": true,
+  "transcript_characters": 9,
+  "candidate_present": true,
+  "confirmed_draft_count_before": 1,
+  "confirmed_draft_count_after": 2,
+  "canonical_option": "B",
+  "only_explicit_confirmation_advanced": true
+}

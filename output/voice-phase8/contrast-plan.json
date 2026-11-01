@@ -1,0 +1,50 @@
+{
+  "mode": "contrast",
+  "generation_mocked": false,
+  "existing_patient_records_modified": false,
+  "checks": {
+    "sync_idempotent_201_then_200": true,
+    "other_patient_plan_404": true,
+    "unapproved_final_report_409": true,
+    "generation_status_restoration": true,
+    "persisted_nonempty_diet_and_lifestyle": true,
+    "draft_label_on_every_pdf_page": true,
+    "patient_name_in_pdf": true,
+    "seven_days_in_pdf": true
+  },
+  "assessment_id": 1,
+  "assessment_version": "31e3b7e9dbc4838211219e27ff7fba71a572fd7dea1737b9e76a380d8df922bc",
+  "profile_version": "5c83458d32a0433d94a88696b8daafa7f14ad9b8eaea6007c2dfe58dbabc1311",
+  "generation_status": 201,
+  "generation_seconds": 9.672,
+  "plan_id": 1,
+  "doctor_status": "PENDING",
+  "validation_status": "REVIEW_REQUIRED",
+  "draft_pdf_available": true,
+  "draft_pdf_block_reasons": [],
+  "inputs_current": true,
+  "draft_label": "AI-Generated Draft \u2014 Not Doctor Reviewed",
+  "rag_status": {
+    "available": true,
+    "status": "retrieved",
+    "embedding_count": 1532,
+    "fallback": false,
+    "evidence_count": 5
+  },
+  "diet_top_level_fields": [
+    "duration_days",
+    "daily_target",
+    "days"
+  ],
+  "lifestyle_top_level_fields": [
+    "recommendations",
+    "safety_flags",
+    "draft_status",
+    "retrieval"
+  ],
+  "pdf_http_status": 200,
+  "pdf_seconds": 0.104,
+  "pdf_bytes": 56079,
+  "pdf_pages": 9,
+  "pdf_sha256": "4025d8ea149aeb2e8bbf9079697777ff2b9e9c01918dbbdd556a52763f9c3f4d"
+}

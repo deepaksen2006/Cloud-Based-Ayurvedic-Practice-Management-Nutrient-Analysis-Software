@@ -1,0 +1,15 @@
+{
+  "question": 21,
+  "static_controls_and_messages": [
+    "English input",
+    "Hindi input",
+    "Questions, options and playback are in English.",
+    "Play English question",
+    "Record answer",
+    "Confirm answer"
+  ],
+  "microphone_enabled": true,
+  "transcript_heading_visible": false,
+  "candidate_visible": false,
+  "confirmation_tapped": false
+}

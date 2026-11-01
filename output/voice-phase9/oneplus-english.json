@@ -1,0 +1,13 @@
+{
+  "physical_microphone": true,
+  "locale": "en",
+  "requested_phrase_match": true,
+  "question": {
+    "component": "prakriti",
+    "question_id": "2",
+    "option_id": "B"
+  },
+  "unconfirmed": true,
+  "progress_remained": 1,
+  "root_cause_error_absent": true
+}

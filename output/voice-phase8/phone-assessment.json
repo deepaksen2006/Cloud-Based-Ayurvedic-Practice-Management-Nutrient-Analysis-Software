@@ -1,0 +1,94 @@
+{
+  "questions": 53,
+  "initial_confirmed": 2,
+  "typed_fallback_confirmations_in_this_test": 51,
+  "recognition_for_remaining_questions": "not exercised: Type Instead",
+  "native_scoring_parity": true,
+  "canonical": {
+    "prakriti_result": {
+      "scores": {
+        "Vata": 0,
+        "Pitta": 21,
+        "Kapha": 0
+      },
+      "percentages": {
+        "Vata": 0,
+        "Pitta": 100,
+        "Kapha": 0
+      },
+      "primaryDosha": "Pitta",
+      "prakritiType": "Pitta",
+      "borderline": false,
+      "questionsAnswered": 21
+    },
+    "vikriti_result": {
+      "answers": {
+        "V1": "not_at_all",
+        "V2": "not_at_all",
+        "V3": "not_at_all",
+        "V4": "not_at_all",
+        "V5": "not_at_all",
+        "V6": "not_at_all",
+        "V7": "not_at_all",
+        "P1": "not_at_all",
+        "P2": "not_at_all",
+        "P3": "not_at_all",
+        "P4": "not_at_all",
+        "P5": "not_at_all",
+        "P6": "not_at_all",
+        "P7": "not_at_all",
+        "K1": "not_at_all",
+        "K2": "not_at_all",
+        "K3": "not_at_all",
+        "K4": "not_at_all",
+        "K5": "not_at_all",
+        "K6": "not_at_all",
+        "K7": "not_at_all"
+      },
+      "scores": {
+        "Vata": 7,
+        "Pitta": 7,
+        "Kapha": 7
+      },
+      "severities": {
+        "Vata": "Low",
+        "Pitta": "Low",
+        "Kapha": "Low"
+      },
+      "percentages": {
+        "Vata": 0,
+        "Pitta": 0,
+        "Kapha": 0
+      },
+      "dominantDosha": "Kapha",
+      "completedAtMillis": 1793361857465,
+      "prakritiType": "Pitta"
+    },
+    "agni_result": {
+      "answers": {
+        "1": "samagni",
+        "2": "samagni",
+        "3": "samagni",
+        "4": "samagni",
+        "5": "samagni",
+        "6": "samagni",
+        "7": "samagni",
+        "8": "samagni",
+        "9": "samagni",
+        "10": "samagni",
+        "11": "samagni"
+      },
+      "scores": {
+        "Mandagni": 0,
+        "Vishamagni": 0,
+        "Samagni": 11,
+        "Tikshnagni": 0
+      },
+      "dominantAgni": "Samagni",
+      "mixedAgniTypes": [],
+      "isMixed": false,
+      "completedAtMillis": 1793361864004
+    }
+  },
+  "submission_id": "76916487-86b6-4b89-b31c-60de5c482363"
+}

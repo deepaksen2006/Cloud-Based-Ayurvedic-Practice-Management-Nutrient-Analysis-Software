@@ -1,0 +1,13 @@
+{
+  "question": 1,
+  "component": "prakriti",
+  "active_fixture_verified": true,
+  "transcript_present": true,
+  "transcript_characters": 21,
+  "canonical_candidates": [],
+  "confirm_button_enabled": false,
+  "progress_visible": [],
+  "saved_answer_count": 0,
+  "hindi_notice_visible": false,
+  "ambiguity_or_errors": []
+}

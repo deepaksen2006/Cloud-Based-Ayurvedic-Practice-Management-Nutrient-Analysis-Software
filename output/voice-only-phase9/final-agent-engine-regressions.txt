@@ -1,0 +1,258 @@
+
+==============================
+FINAL REPLANNED DIET
+==============================
+
+Replanned: True
+Overall valid: False
+
+BREAKFAST
+Target calories: 443.1
+Actual calories: 445.2
+Difference: 2.1
+ - Dosa | 265 g | 445.2 kcal
+Valid: True
+Issues: None
+
+LUNCH
+Target calories: 620.3
+Actual calories: 635.5
+Difference: 15.2
+ - Rice with Dal Tadka | 250 g | 325.0 kcal
+ - Vegetable Sambar | 345 g | 310.5 kcal
+Valid: True
+Issues: None
+
+SNACK
+Target calories: 177.2
+Actual calories: 182.0
+Difference: 4.8
+ - Coconut Date Balls | 65 g | 182.0 kcal
+Valid: True
+Issues: None
+
+DINNER
+Target calories: 531.7
+Actual calories: 590.5
+Difference: 58.8
+ - Rice with Dal Tadka | 250 g | 325.0 kcal
+ - Vegetable Sambar | 295 g | 265.5 kcal
+Valid: False
+Issues:
+ - Calorie target exceeded by 58.8 kcal
+
+==============================
+DIET VALIDATION
+==============================
+
+Overall valid: False
+
+BREAKFAST
+Target calories: 443.1
+Actual calories: 589.0
+Calorie difference: 145.9
+Valid: False
+Issues:
+ - Calorie target exceeded by 145.9 kcal
+
+LUNCH
+Target calories: 620.3
+Actual calories: 635.5
+Calorie difference: 15.2
+Valid: True
+Issues: None
+
+SNACK
+Target calories: 177.2
+Actual calories: 200.0
+Calorie difference: 22.8
+Valid: False
+Issues:
+ - Calorie target exceeded by 22.8 kcal
+
+DINNER
+Target calories: 531.7
+Actual calories: 600.0
+Calorie difference: 68.3
+Valid: False
+Issues:
+ - Calorie target exceeded by 68.3 kcal
+
+===================================
+AYURGENIX - AGENT 3
+===================================
+
+Agent: Personalized Lifestyle RAG Agent
+Status: AI-GENERATED - DOCTOR REVIEW REQUIRED
+
+--- Lifestyle Plan ---
+
+
+### RECOMMENDATIONS
+- {'category': 'daily_routine', 'personalized_recommendation': 'Use a stable wake, meal, and wind-down schedule that fits your current daily commitments.', 'patient_specific_reason': 'This is tailored to Vata and the recorded goal of general wellness.', 'ayurvedic_basis': {'source': '10Personalized+Ahara+and+Vihara_+Aligning(66-69).pdf', 'page': '66', 'support': 'Retrieved Ayurvedic passage for doctor verification; retrieval does not verify this recommendation.', 'verified': False}, 'wellness_basis': 'Not provided: no independently verified wellness source supplied.', 'safety_consideration': 'Adjust for work, caregiving, symptoms, and doctor instructions; do not use this as treatment.', 'ai_generated_status': 'AI-GENERATED � DOCTOR REVIEW REQUIRED', 'doctor_review_status': 'REVIEW REQUIRED'}
+- {'category': 'meal_timing', 'personalized_recommendation': 'Use the existing Agent 2 meal schedule as an anchor and record skipped meals and digestive discomfort for doctor review; avoid compensatory fasting.', 'patient_specific_reason': 'Agni is recorded as Vishamagni, so timing guidance requires clinical review if symptoms persist.', 'ayurvedic_basis': {'source': '10Personalized+Ahara+and+Vihara_+Aligning(66-69).pdf', 'page': '66', 'support': 'Retrieved Ayurvedic passage for doctor verification; retrieval does not verify this recommendation.', 'verified': False}, 'wellness_basis': 'Not provided: no independently verified wellness source supplied.', 'safety_consideration': 'This is not a diet plan and does not override Agent 2, allergies, conditions, or doctor restrictions.', 'ai_generated_status': 'AI-GENERATED � DOCTOR REVIEW REQUIRED', 'doctor_review_status': 'REVIEW REQUIRED'}
+- {'category': 'sleep', 'personalized_recommendation': 'Set a consistent, low-stimulation pre-sleep routine and record whether sleep quality changes over the next review period.', 'patient_specific_reason': 'Sleep information is not provided; Vata/Pitta-related assessment factors also make regular wind-down especially relevant.', 'ayurvedic_basis': {'source': '10Personalized+Ahara+and+Vihara_+Aligning(66-69).pdf', 'page': '66', 'support': 'Retrieved Ayurvedic passage for doctor verification; retrieval does not verify this recommendation.', 'verified': False}, 'wellness_basis': 'Not provided: no independently verified wellness source supplied.', 'safety_consideration': 'Seek clinical assessment for severe, persistent, or safety-critical sleep problems.', 'ai_generated_status': 'AI-GENERATED � DOCTOR REVIEW REQUIRED', 'doctor_review_status': 'REVIEW REQUIRED'}
+- {'category': 'stress_management', 'personalized_recommendation': 'Schedule a brief, non-strenuous calming practice you already tolerate, such as quiet breathing or reflection, and note its effect on routine and sleep.', 'patient_specific_reason': 'Stress is not provided; this is adapted to the current Vata assessment rather than offered as a cure.', 'ayurvedic_basis': {'source': '10Personalized+Ahara+and+Vihara_+Aligning(66-69).pdf', 'page': '66', 'support': 'Retrieved Ayurvedic passage for doctor verification; retrieval does not verify this recommendation.', 'verified': False}, 'wellness_basis': 'Not provided: no independently verified wellness source supplied.', 'safety_consideration': 'Do not use this in place of mental-health, emergency, or medical care.', 'ai_generated_status': 'AI-GENERATED � DOCTOR REVIEW REQUIRED', 'doctor_review_status': 'REVIEW REQUIRED'}
+
+### SAFETY_FLAGS
+- REVIEW REQUIRED: allergy, intolerance, avoided-food, or condition information is incomplete.
+
+### DRAFT_STATUS
+- A
+- I
+- -
+- G
+- e
+- n
+- e
+- r
+- a
+- t
+- e
+- d
+-  
+- D
+- r
+- a
+- f
+- t
+-  
+- �
+-  
+- N
+- o
+- t
+-  
+- D
+- o
+- c
+- t
+- o
+- r
+-  
+- R
+- e
+- v
+- i
+- e
+- w
+- e
+- d
+
+### RETRIEVAL
+- available
+- evidence_count
+- status
+- fallback
+
+--- RAG EVIDENCE ---
+
+==============================
+FINAL PORTION PLAN
+==============================
+
+BREAKFAST
+Target calories: 443.1
+ - Idli | Portion: 150 g | Calories: 219.0
+ - Bajra Porridge | Portion: 100 g | Calories: 370.0
+
+LUNCH
+Target calories: 620.3
+ - Rice with Dal Tadka | Portion: 250 g | Calories: 325.0
+ - Vegetable Sambar | Portion: 345 g | Calories: 310.5
+
+SNACK
+Target calories: 177.2
+ - Mung Bean Soup | Portion: 200 g | Calories: 200.0
+
+DINNER
+Target calories: 531.7
+ - Mung Dal Curry | Portion: 250 g | Calories: 275.0
+ - Rice with Dal Tadka | Portion: 250 g | Calories: 325.0
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 4488.08it/s]
+test_canonical_agni_passes_through_unchanged (test_assessment_adapter.CanonicalAssessmentAdapterTests.test_canonical_agni_passes_through_unchanged) ... ok
+test_canonical_prakriti_passes_through_unchanged (test_assessment_adapter.CanonicalAssessmentAdapterTests.test_canonical_prakriti_passes_through_unchanged) ... ok
+test_canonical_vikriti_passes_through_unchanged (test_assessment_adapter.CanonicalAssessmentAdapterTests.test_canonical_vikriti_passes_through_unchanged) ... ok
+test_malformed_canonical_assessment_data_is_rejected (test_assessment_adapter.CanonicalAssessmentAdapterTests.test_malformed_canonical_assessment_data_is_rejected) ... ok
+test_missing_required_assessment_fields_are_rejected (test_assessment_adapter.CanonicalAssessmentAdapterTests.test_missing_required_assessment_fields_are_rejected) ... ok
+test_python_does_not_rescore_questionnaire_answers (test_assessment_adapter.CanonicalAssessmentAdapterTests.test_python_does_not_rescore_questionnaire_answers) ... ok
+test_actual_ingredients_override_incorrect_vegan_csv_label (test_draft_validation.DraftValidationTests.test_actual_ingredients_override_incorrect_vegan_csv_label) ... ok
+test_final_review_does_not_hide_nutrition_failure (test_draft_validation.DraftValidationTests.test_final_review_does_not_hide_nutrition_failure) ... ok
+test_lifestyle_real_retrieval_metadata_and_fallback_are_truthful (test_draft_validation.DraftValidationTests.test_lifestyle_real_retrieval_metadata_and_fallback_are_truthful) ... ok
+test_serving_metadata_and_residual_calories_remain_valid (test_draft_validation.DraftValidationTests.test_serving_metadata_and_residual_calories_remain_valid) ... ok
+test_missing_gender_stays_a_missing_input_error (test_gender_normalization.GenderNormalizationTests.test_missing_gender_stays_a_missing_input_error) ... ok
+test_supported_spelling_variants_reach_engine_as_canonical_values (test_gender_normalization.GenderNormalizationTests.test_supported_spelling_variants_reach_engine_as_canonical_values) ... ok
+test_unknown_values_are_never_mapped_to_other (test_gender_normalization.GenderNormalizationTests.test_unknown_values_are_never_mapped_to_other) ... ok
+test_android_assessment_profile_shape_is_accepted (test_integration_service.IntegrationServiceContractTests.test_android_assessment_profile_shape_is_accepted) ... ok
+test_canonical_assessment_results_pass_through_unchanged (test_integration_service.IntegrationServiceContractTests.test_canonical_assessment_results_pass_through_unchanged) ... ok
+test_dietary_filter_inputs_are_preserved_for_agent_state (test_integration_service.IntegrationServiceContractTests.test_dietary_filter_inputs_are_preserved_for_agent_state) ... ok
+test_malformed_canonical_assessment_data_is_rejected (test_integration_service.IntegrationServiceContractTests.test_malformed_canonical_assessment_data_is_rejected) ... ok
+test_missing_required_assessment_fields_are_rejected (test_integration_service.IntegrationServiceContractTests.test_missing_required_assessment_fields_are_rejected) ... ok
+test_missing_required_patient_data_is_rejected (test_integration_service.IntegrationServiceContractTests.test_missing_required_patient_data_is_rejected) ... ok
+test_output_contract_has_stable_top_level_sections (test_integration_service.IntegrationServiceContractTests.test_output_contract_has_stable_top_level_sections) ... ok
+test_python_does_not_rescore_questionnaire_answers (test_integration_service.IntegrationServiceContractTests.test_python_does_not_rescore_questionnaire_answers) ... ok
+test_rag_unavailable_is_explicit_not_silent (test_integration_service.IntegrationServiceContractTests.test_rag_unavailable_is_explicit_not_silent) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:2253: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A1429331F0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:2253: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A142933B50>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:2253: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A142933C40>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:2253: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A142933F10>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:2253: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A1429E8310>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:2253: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A1429E88B0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:2253: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A1429E89A0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:2253: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A1429E8A90>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_recommendations_are_factor_specific_and_safety_labeled (test_lifestyle_personalization.LifestylePersonalizationTests.test_recommendations_are_factor_specific_and_safety_labeled) ... ok
+test_agent3_unavailable_rag_uses_controlled_fallback (test_rag_ingestion.RagIngestionTests.test_agent3_unavailable_rag_uses_controlled_fallback) ... ok
+test_agent3_uses_available_rag_evidence (test_rag_ingestion.RagIngestionTests.test_agent3_uses_available_rag_evidence) ... ok
+test_chunk_creation_preserves_metadata_and_chunk_id (test_rag_ingestion.RagIngestionTests.test_chunk_creation_preserves_metadata_and_chunk_id) ... ok
+test_missing_vectorstore_reports_unavailable (test_rag_ingestion.RagIngestionTests.test_missing_vectorstore_reports_unavailable) ... ok
+test_pdf_loading_preserves_source_and_page_metadata (test_rag_ingestion.RagIngestionTests.test_pdf_loading_preserves_source_and_page_metadata) ... <frozen importlib._bootstrap_external>:781: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A142933B50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_retrieval_returns_actual_chunks_with_source_metadata (test_rag_ingestion.RagIngestionTests.test_retrieval_returns_actual_chunks_with_source_metadata) ... ok
+test_source_discovery_finds_actual_pdfs (test_rag_ingestion.RagIngestionTests.test_source_discovery_finds_actual_pdfs) ... ok
+test_vectorstore_creation_and_repeat_ingestion_are_idempotent (test_rag_ingestion.RagIngestionTests.test_vectorstore_creation_and_repeat_ingestion_are_idempotent) ... ok
+test_agni_changes_recommendation_and_context_reaches_retrieval (test_report_security.ReportSecurityTests.test_agni_changes_recommendation_and_context_reaches_retrieval) ... ok
+test_doctor_edited_diet_is_validated_and_original_is_untouched (test_report_security.ReportSecurityTests.test_doctor_edited_diet_is_validated_and_original_is_untouched) ... ok
+test_long_tables_and_english_gate (test_report_security.ReportSecurityTests.test_long_tables_and_english_gate) ... ok
+test_medicine_edits_require_reapproval_and_allergy_conflicts_block (test_report_security.ReportSecurityTests.test_medicine_edits_require_reapproval_and_allergy_conflicts_block) ... ok
+test_named_meal_missing_macros_are_unknown (test_report_security.ReportSecurityTests.test_named_meal_missing_macros_are_unknown) ... ok
+test_no_doctor_information_leaks_into_assessment_profile (test_report_security.ReportSecurityTests.test_no_doctor_information_leaks_into_assessment_profile) ... ok
+test_regeneration_reuses_identity_and_edits_require_new_version (test_report_security.ReportSecurityTests.test_regeneration_reuses_identity_and_edits_require_new_version) ... ok
+test_stored_final_content_tampering_revokes_approval (test_report_security.ReportSecurityTests.test_stored_final_content_tampering_revokes_approval) ... ok
+test_string_booleans_and_blank_signature_rejected (test_report_security.ReportSecurityTests.test_string_booleans_and_blank_signature_rejected) ... ok
+test_version_tampering_and_rejection_block_export (test_report_security.ReportSecurityTests.test_version_tampering_and_rejection_block_export) ... ok
+test_weekly_totals_and_negative_nutrition (test_report_security.ReportSecurityTests.test_weekly_totals_and_negative_nutrition) ... ok
+test_assessment_report_has_no_diet_or_doctor_data (test_two_report_workflow.TwoReportWorkflowTests.test_assessment_report_has_no_diet_or_doctor_data) ... ok
+test_content_change_invalidates_approval (test_two_report_workflow.TwoReportWorkflowTests.test_content_change_invalidates_approval) ... ok
+test_final_report_is_blocked_without_explicit_approval (test_two_report_workflow.TwoReportWorkflowTests.test_final_report_is_blocked_without_explicit_approval) ... ok
+test_final_report_is_version_bound_after_approval (test_two_report_workflow.TwoReportWorkflowTests.test_final_report_is_version_bound_after_approval) ... ok
+test_does_not_rescore_canonical_assessment_results (test_report_validation.ReportValidationTests.test_does_not_rescore_canonical_assessment_results) ... ok
+test_incomplete_canonical_assessments_are_rejected (test_report_validation.ReportValidationTests.test_incomplete_canonical_assessments_are_rejected) ... ok
+test_recalculates_plan_total_from_displayed_foods (test_report_validation.ReportValidationTests.test_recalculates_plan_total_from_displayed_foods) ... ok
+test_rejects_restricted_ingredient_not_just_food_name (test_report_validation.ReportValidationTests.test_rejects_restricted_ingredient_not_just_food_name) ... ok
+test_assessment_report_has_no_diet_or_doctor_data (test_two_report_workflow.TwoReportWorkflowTests.test_assessment_report_has_no_diet_or_doctor_data) ... ok
+test_content_change_invalidates_approval (test_two_report_workflow.TwoReportWorkflowTests.test_content_change_invalidates_approval) ... ok
+test_final_report_is_blocked_without_explicit_approval (test_two_report_workflow.TwoReportWorkflowTests.test_final_report_is_blocked_without_explicit_approval) ... ok
+test_final_report_is_version_bound_after_approval (test_two_report_workflow.TwoReportWorkflowTests.test_final_report_is_version_bound_after_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.558s
+
+OK

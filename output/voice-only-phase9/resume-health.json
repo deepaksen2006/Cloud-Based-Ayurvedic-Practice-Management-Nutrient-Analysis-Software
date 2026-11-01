@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-31",
+  "gateway_authenticated": 200,
+  "gateway_unauthenticated": 401,
+  "manifest_matches": true,
+  "services_started_with_existing_environments": true,
+  "physical_spoken_answers_observed": 0
+}

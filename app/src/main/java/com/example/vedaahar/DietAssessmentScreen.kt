@@ -811,18 +811,19 @@ fun DoshaTestHubScreen(
 fun SequentialDoshaTestScreen(
     onBack: () -> Unit,
     onGeneratePersonalizedDiet: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onVoiceAssessment: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val assessmentOwner = remember { PatientSession.currentKey(context) }
     val coroutineScope = rememberCoroutineScope()
-    var currentQuestionIndex by remember { mutableIntStateOf(AssessmentDraftStore.intAnswers(context, "prakriti", assessmentOwner).size.coerceAtMost(prakritiQuestions.lastIndex)) }
+    var currentQuestionIndex by remember { mutableIntStateOf(AssessmentDraftStore.firstUnanswered(context, "prakriti", prakritiQuestions.map { it.id.toString() }, assessmentOwner)) }
     var answers by remember { mutableStateOf(AssessmentDraftStore.intAnswers(context, "prakriti", assessmentOwner)) }
     var prakritiResult by remember { mutableStateOf(PrakritiResultStore.current(context, assessmentOwner)) }
-    var vikritiQuestionIndex by remember { mutableIntStateOf(AssessmentDraftStore.answers(context, "vikriti", assessmentOwner).size.coerceAtMost(vikritiQuestions.lastIndex)) }
+    var vikritiQuestionIndex by remember { mutableIntStateOf(AssessmentDraftStore.firstUnanswered(context, "vikriti", vikritiQuestions.map { it.id }, assessmentOwner)) }
     var vikritiAnswers by remember { mutableStateOf(AssessmentDraftStore.answers(context, "vikriti", assessmentOwner)) }
     var vikritiResult by remember { mutableStateOf(VikritiResultStore.current(context, assessmentOwner)) }
-    var agniQuestionIndex by remember { mutableIntStateOf(AssessmentDraftStore.intAnswers(context, "agni", assessmentOwner).size.coerceAtMost(agniQuestions.lastIndex)) }
+    var agniQuestionIndex by remember { mutableIntStateOf(AssessmentDraftStore.firstUnanswered(context, "agni", agniQuestions.map { it.id.toString() }, assessmentOwner)) }
     var agniAnswers by remember { mutableStateOf(AssessmentDraftStore.intAnswers(context, "agni", assessmentOwner)) }
     var agniResult by remember { mutableStateOf(AgniResultStore.current(context, assessmentOwner)) }
     var autoAdvanceLocked by remember { mutableStateOf(false) }
@@ -927,6 +928,9 @@ fun SequentialDoshaTestScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     AssessmentSyncSection(assessmentSync)
+                    onVoiceAssessment?.let { switch ->
+                        OutlinedButton(onClick = switch, enabled = !autoAdvanceLocked) { Text("Switch to voice assessment") }
+                    }
                     when (currentStep) {
                         DoshaSequentialStep.PrakritiQuestions -> {
                             if (prakritiResult == null) {
@@ -938,6 +942,8 @@ fun SequentialDoshaTestScreen(
                                         val selectedIndex = currentQuestionIndex
                                         val updatedAnswers = answers + (questionId to optionId)
                                         answers = updatedAnswers
+                                        if (PatientSession.currentKey(context) == assessmentOwner)
+                                            AssessmentDraftStore.save(context, "prakriti", updatedAnswers.mapKeys { it.key.toString() }, assessmentOwner)
                                         if (selectedIndex < prakritiQuestions.lastIndex && !autoAdvanceLocked) {
                                             autoAdvanceLocked = true
                                             coroutineScope.launch {
@@ -999,6 +1005,8 @@ fun SequentialDoshaTestScreen(
                                             val selectedIndex = vikritiQuestionIndex
                                             val updatedAnswers = vikritiAnswers + (questionId to optionId)
                                             vikritiAnswers = updatedAnswers
+                                            if (PatientSession.currentKey(context) == assessmentOwner)
+                                                AssessmentDraftStore.save(context, "vikriti", updatedAnswers, assessmentOwner)
                                             if (selectedIndex < vikritiQuestions.lastIndex && !autoAdvanceLocked) {
                                                 autoAdvanceLocked = true
                                                 coroutineScope.launch {
@@ -1064,6 +1072,8 @@ fun SequentialDoshaTestScreen(
                                             val selectedIndex = agniQuestionIndex
                                             val updatedAnswers = agniAnswers + (questionId to optionId)
                                             agniAnswers = updatedAnswers
+                                            if (PatientSession.currentKey(context) == assessmentOwner)
+                                                AssessmentDraftStore.save(context, "agni", updatedAnswers.mapKeys { it.key.toString() }, assessmentOwner)
                                             if (selectedIndex < agniQuestions.lastIndex && !autoAdvanceLocked) {
                                                 autoAdvanceLocked = true
                                                 coroutineScope.launch {

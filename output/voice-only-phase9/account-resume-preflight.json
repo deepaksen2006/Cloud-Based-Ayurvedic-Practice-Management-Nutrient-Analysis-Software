@@ -1,0 +1,8 @@
+{
+  "dedicated_account_login": 200,
+  "django_capabilities": 200,
+  "private_service_health": 200,
+  "dedicated_saved_answers": 15,
+  "dedicated_answers_match_ledger": true,
+  "no_answers_modified": true
+}

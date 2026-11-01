@@ -1,0 +1,20 @@
+{
+  "D:\\VedAmrit": {
+    "original_files": 507,
+    "unchanged": 502,
+    "changed": [
+      "app\\src\\main\\java\\com\\example\\vedaahar\\agentic\\AgenticPlanRequestMapper.kt",
+      "app\\src\\main\\java\\com\\example\\vedaahar\\profile\\PatientProfileRepository.kt",
+      "backend\\agent_engine\\contracts.py",
+      "backend\\apps\\agentic_reports\\generation.py",
+      "backend\\apps\\agentic_reports\\serializers.py"
+    ],
+    "missing": []
+  },
+  "D:\\vedamrit-voice-assistant": {
+    "original_files": 95,
+    "unchanged": 95,
+    "changed": [],
+    "missing": []
+  }
+}

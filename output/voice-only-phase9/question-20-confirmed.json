@@ -1,0 +1,33 @@
+{
+  "question": 20,
+  "candidate": "C",
+  "saved_count": 20,
+  "stored_prakriti": {
+    "1": "A",
+    "2": "B",
+    "3": "B",
+    "4": "A",
+    "5": "C",
+    "6": "A",
+    "7": "A",
+    "8": "C",
+    "9": "B",
+    "10": "A",
+    "11": "B",
+    "12": "B",
+    "13": "B",
+    "14": "B",
+    "15": "B",
+    "16": "B",
+    "17": "A",
+    "18": "C",
+    "19": "C",
+    "20": "C"
+  },
+  "confirmation_tapped_by_agent": true,
+  "complete_audio_user_attested": false,
+  "audio_attestation_pending": true,
+  "next_question": 21,
+  "next_english_prompt": "What tastes and types of food do you usually prefer?",
+  "raw_transcript_exported": false
+}

@@ -1,0 +1,14 @@
+{
+  "utc": "2026-10-31T11:18:32.709388+00:00",
+  "trigger": "Android Generate button",
+  "trigger_count": 1,
+  "assessment_id": 5,
+  "assessment_version": "4c69ed8d2e6673cfb32bf1dcb9c41d66d22edefde766429bfde6ab87fa9acebf",
+  "profile_version": "79824c529b5f18f474c6d6bb9f7a4964c79326e167c304bf14031190ee5f9178",
+  "previous_plan_count": 0,
+  "synthetic_test_account": true,
+  "existing_plans_overwritten": false,
+  "generation_mocked": false,
+  "models_offline_required": true,
+  "tap_status": "tapped_once"
+}

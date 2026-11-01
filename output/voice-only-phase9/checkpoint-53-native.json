@@ -1,0 +1,152 @@
+{
+  "answers": {
+    "prakriti": {
+      "1": "A",
+      "2": "B",
+      "3": "B",
+      "4": "A",
+      "5": "C",
+      "6": "A",
+      "7": "A",
+      "8": "C",
+      "9": "B",
+      "10": "A",
+      "11": "B",
+      "12": "B",
+      "13": "B",
+      "14": "B",
+      "15": "B",
+      "16": "B",
+      "17": "A",
+      "18": "C",
+      "19": "C",
+      "20": "C",
+      "21": "A"
+    },
+    "vikriti": {
+      "V1": "not_at_all",
+      "V2": "not_at_all",
+      "V3": "not_at_all",
+      "V4": "not_at_all",
+      "V5": "not_at_all",
+      "V6": "very_often",
+      "V7": "not_at_all",
+      "P1": "not_at_all",
+      "P2": "somewhat",
+      "P3": "not_at_all",
+      "P4": "not_at_all",
+      "P5": "not_at_all",
+      "P6": "somewhat",
+      "P7": "somewhat",
+      "K1": "somewhat",
+      "K2": "not_at_all",
+      "K3": "not_at_all",
+      "K4": "not_at_all",
+      "K5": "not_at_all",
+      "K6": "not_at_all",
+      "K7": "very_often"
+    },
+    "agni": {
+      "1": "vishamagni",
+      "2": "mandagni",
+      "3": "vishamagni",
+      "4": "mandagni",
+      "5": "vishamagni",
+      "6": "samagni",
+      "7": "mandagni",
+      "8": "samagni",
+      "9": "mandagni",
+      "10": "vishamagni",
+      "11": "mandagni"
+    }
+  },
+  "device_results": {
+    "prakriti": {
+      "scores": {
+        "Vata": 7,
+        "Pitta": 9,
+        "Kapha": 5
+      },
+      "percentages": {
+        "Vata": 33.3,
+        "Pitta": 42.9,
+        "Kapha": 23.8
+      },
+      "primaryDosha": "Pitta",
+      "secondaryDosha": "Vata",
+      "prakritiType": "Pitta-Vata",
+      "borderline": false,
+      "questionsAnswered": 21
+    },
+    "vikriti": {
+      "answers": {
+        "V1": "not_at_all",
+        "V2": "not_at_all",
+        "V3": "not_at_all",
+        "V4": "not_at_all",
+        "V5": "not_at_all",
+        "V6": "very_often",
+        "V7": "not_at_all",
+        "P1": "not_at_all",
+        "P2": "somewhat",
+        "P3": "not_at_all",
+        "P4": "not_at_all",
+        "P5": "not_at_all",
+        "P6": "somewhat",
+        "P7": "somewhat",
+        "K1": "somewhat",
+        "K2": "not_at_all",
+        "K3": "not_at_all",
+        "K4": "not_at_all",
+        "K5": "not_at_all",
+        "K6": "not_at_all",
+        "K7": "very_often"
+      },
+      "scores": {
+        "Vata": 11,
+        "Pitta": 13,
+        "Kapha": 13
+      },
+      "severities": {
+        "Vata": "Low",
+        "Pitta": "Low",
+        "Kapha": "Low"
+      },
+      "percentages": {
+        "Vata": 14.3,
+        "Pitta": 21.4,
+        "Kapha": 21.4
+      },
+      "dominantDosha": "Kapha",
+      "completedAtMillis": 1793441220482,
+      "prakritiType": "Pitta-Vata"
+    },
+    "agni": {
+      "answers": {
+        "1": "vishamagni",
+        "2": "mandagni",
+        "3": "vishamagni",
+        "4": "mandagni",
+        "5": "vishamagni",
+        "6": "samagni",
+        "7": "mandagni",
+        "8": "samagni",
+        "9": "mandagni",
+        "10": "vishamagni",
+        "11": "mandagni"
+      },
+      "scores": {
+        "Mandagni": 5,
+        "Vishamagni": 4,
+        "Samagni": 2,
+        "Tikshnagni": 0
+      },
+      "dominantAgni": "Mandagni",
+      "mixedAgniTypes": [],
+      "isMixed": false,
+      "completedAtMillis": 1793444710496
+    }
+  },
+  "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+  "receipt_count": 3
+}

@@ -1,0 +1,18 @@
+{
+  "checkpoint": 21,
+  "actual_device_force_stop_and_reopen": true,
+  "jwt_patient_restored": true,
+  "confirmed_choices_retained": 21,
+  "receipt_count": 1,
+  "native_result_unchanged": true,
+  "completed_editable_draft_cleared_as_expected": true,
+  "next_question": 22,
+  "next_component": "vikriti",
+  "next_question_id": "V1",
+  "next_component_unanswered": true,
+  "prior_clinical_baseline_files": 13,
+  "prior_clinical_hashes_unchanged": 13,
+  "prior_clinical_files_changed": 0,
+  "prior_clinical_files_missing": 0,
+  "app_data_cleared": false
+}

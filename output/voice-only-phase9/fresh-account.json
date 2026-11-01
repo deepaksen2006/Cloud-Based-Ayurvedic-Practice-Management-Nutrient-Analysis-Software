@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-31",
+  "new_synthetic_account_created": true,
+  "new_profile": "Voice Only Fresh Test Patient",
+  "new_assessments": 0,
+  "new_plans": 0,
+  "previous_five_preserved": true,
+  "previous_five_excluded_from_fresh_voice_run": true,
+  "old_ledger_archive": "preserved-unverified-five-645998ef.json",
+  "authenticated_capabilities": 200,
+  "bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b"
+}

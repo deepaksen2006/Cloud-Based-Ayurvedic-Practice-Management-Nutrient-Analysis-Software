@@ -1,0 +1,9 @@
+{
+  "installed": true,
+  "data_cleared": false,
+  "clinical_and_auth_preference_files_unchanged": true,
+  "files_checked": 10,
+  "clinical_files_unchanged_after_session_restore": true,
+  "clinical_files_checked": 9,
+  "home_after_session_restore": true
+}

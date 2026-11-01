@@ -1,0 +1,19 @@
+{
+  "primary_account_restored_assessment": 2,
+  "primary_account_restored_plan": 2,
+  "primary_pdf_reference_restored": true,
+  "native_results_semantically_match_original_53_question_results": true,
+  "other_account_restored_assessment": 1,
+  "other_account_did_not_inherit_primary_pdf_reference": true,
+  "other_stale_plan_withheld": true,
+  "contrast_profile_normalization": {
+    "field": "gender",
+    "before": "Male",
+    "after": "male",
+    "old_plan_inputs_current": false
+  },
+  "ui_cycle_executed": true,
+  "onboarding_noninheritance_seen_on_first_cycle": true,
+  "initial_byte_comparison_rejected_json_reordering": true,
+  "semantic_recheck_passed": true
+}

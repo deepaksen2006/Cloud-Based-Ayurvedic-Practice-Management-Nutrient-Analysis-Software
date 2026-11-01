@@ -1,0 +1,28 @@
+{
+  "question": 30,
+  "component": "vikriti",
+  "question_id": "P2",
+  "candidate": "somewhat",
+  "confirmation_tapped_by_agent": true,
+  "proposal_directly_observed": true,
+  "saved_count": 30,
+  "stored_vikriti": {
+    "V1": "not_at_all",
+    "V2": "not_at_all",
+    "V3": "not_at_all",
+    "V4": "not_at_all",
+    "V5": "not_at_all",
+    "V6": "very_often",
+    "V7": "not_at_all",
+    "P1": "not_at_all",
+    "P2": "somewhat"
+  },
+  "prior_prakriti_choices_retained": 21,
+  "prior_prakriti_result_unchanged": true,
+  "complete_audio_user_attested": true,
+  "audio_attestation_pending": false,
+  "next_question": 31,
+  "next_question_id": "P3",
+  "next_english_prompt": "Recently, have you noticed increased sweating, strong body odor, heat rashes, redness, or skin sensitivity?",
+  "raw_transcript_exported": false
+}

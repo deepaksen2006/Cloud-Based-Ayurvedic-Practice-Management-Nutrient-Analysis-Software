@@ -1,0 +1,23 @@
+{
+  "question_1_option": "A",
+  "confirmed_count": 1,
+  "distinct_saved_questions": 1,
+  "next_question_number": 2,
+  "next_prompt_matches_manifest": true,
+  "next_prompt": "What is your hair usually like?",
+  "next_options": [
+    {
+      "id": "A",
+      "label": "Dry, brittle, or rough hair that may have split ends."
+    },
+    {
+      "id": "B",
+      "label": "Medium-density, straight or slightly wavy hair that may gray or thin early."
+    },
+    {
+      "id": "C",
+      "label": "Thick, smooth hair that may be straight, wavy, or curly, with an oily scalp."
+    }
+  ],
+  "complete_question_1_audio_user_attested": true
+}

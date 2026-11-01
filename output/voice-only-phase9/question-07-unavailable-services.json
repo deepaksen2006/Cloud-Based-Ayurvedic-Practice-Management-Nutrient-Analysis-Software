@@ -1,0 +1,79 @@
+{
+  "private_health": 200,
+  "private_capabilities": 200,
+  "profiles": [
+    {
+      "profile": "indicconformer_hi",
+      "state": "ready"
+    },
+    {
+      "profile": "whisper_en",
+      "state": "ready"
+    },
+    {
+      "profile": "whisper_hi",
+      "state": "disabled"
+    },
+    {
+      "profile": "mms_hi",
+      "state": "ready"
+    },
+    {
+      "profile": "system_speech_en",
+      "state": "ready"
+    },
+    {
+      "profile": "ollama",
+      "state": "disabled"
+    }
+  ],
+  "synthetic_login": 200,
+  "gateway_capabilities": 200,
+  "recent_gateway_events": [
+    {
+      "time": "31/Oct/2026 11:45:12",
+      "operation": "interpret-answer",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 11:47:58",
+      "operation": "contexts",
+      "http": 201
+    },
+    {
+      "time": "31/Oct/2026 11:47:59",
+      "operation": "synthesize",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 11:48:17",
+      "operation": "contexts",
+      "http": 201
+    },
+    {
+      "time": "31/Oct/2026 11:48:18",
+      "operation": "transcribe",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 11:48:18",
+      "operation": "interpret-answer",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 11:54:24",
+      "operation": "contexts",
+      "http": 201
+    },
+    {
+      "time": "31/Oct/2026 11:54:25",
+      "operation": "transcribe",
+      "http": 200
+    },
+    {
+      "time": "31/Oct/2026 11:54:25",
+      "operation": "interpret-answer",
+      "http": 200
+    }
+  ]
+}

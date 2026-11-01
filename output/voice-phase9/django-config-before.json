@@ -1,0 +1,1 @@
+{"gateway_enabled": false, "url": "http://127.0.0.1:8765", "token_configured": false, "context_key_configured": false, "jwt_key_not_public_fallback": true}

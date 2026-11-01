@@ -1,0 +1,43 @@
+{
+  "before_fix": true,
+  "public_questions_only": true,
+  "audio_saved": false,
+  "results": [
+    {
+      "fixture": "short_question",
+      "characters": 31,
+      "text_sha256": "6b34a16546cbe7a36a449d7cfde9ef921512289aa2e5431ed6303f81312595b4",
+      "success": false,
+      "error": "InferenceError",
+      "seconds": 0.013
+    },
+    {
+      "fixture": "actual_question_and_options",
+      "characters": 213,
+      "text_sha256": "317e442d3361f65336c0d773275634ea707b47216929c0ea8a1b9f1e78ddd03e",
+      "success": false,
+      "error": "InferenceError",
+      "seconds": 0.0349
+    }
+  ],
+  "subprocess_diagnostics": [
+    {
+      "executable": "powershell.exe",
+      "shell": false,
+      "encoded_command": true,
+      "timeout": 15,
+      "os_error": "PermissionError",
+      "winerror": 5,
+      "seconds": 0.0121
+    },
+    {
+      "executable": "powershell.exe",
+      "shell": false,
+      "encoded_command": true,
+      "timeout": 15,
+      "os_error": "PermissionError",
+      "winerror": 5,
+      "seconds": 0.0348
+    }
+  ]
+}

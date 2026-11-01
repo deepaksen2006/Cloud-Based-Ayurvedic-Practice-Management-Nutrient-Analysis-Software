@@ -1,0 +1,360 @@
+{
+  "summary": {
+    "tests": 258,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.example.vedaahar.agentic.AgenticPlanPresentationTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.179Z",
+      "hostname": "LAPTOP51",
+      "time": "0.037"
+    },
+    {
+      "name": "com.example.vedaahar.agentic.AgenticPlanRequestMapperTest",
+      "tests": "12",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.219Z",
+      "hostname": "LAPTOP51",
+      "time": "0.013"
+    },
+    {
+      "name": "com.example.vedaahar.agentic.AgenticPlanViewModelTest",
+      "tests": "13",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.239Z",
+      "hostname": "LAPTOP51",
+      "time": "0.116"
+    },
+    {
+      "name": "com.example.vedaahar.agentic.AgenticRepositoryTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.358Z",
+      "hostname": "LAPTOP51",
+      "time": "0.049"
+    },
+    {
+      "name": "com.example.vedaahar.agentic.DraftPdfRepositoryTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.409Z",
+      "hostname": "LAPTOP51",
+      "time": "0.149"
+    },
+    {
+      "name": "com.example.vedaahar.agentic.PdfExportTransactionTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.560Z",
+      "hostname": "LAPTOP51",
+      "time": "0.008"
+    },
+    {
+      "name": "com.example.vedaahar.agentic.ViewModelFactoryTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.569Z",
+      "hostname": "LAPTOP51",
+      "time": "0.005"
+    },
+    {
+      "name": "com.example.vedaahar.AgniAssessmentEngineTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.098Z",
+      "hostname": "LAPTOP51",
+      "time": "0.025"
+    },
+    {
+      "name": "com.example.vedaahar.assessment.AssessmentHttpTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.575Z",
+      "hostname": "LAPTOP51",
+      "time": "0.022"
+    },
+    {
+      "name": "com.example.vedaahar.assessment.AssessmentRepositoryTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.598Z",
+      "hostname": "LAPTOP51",
+      "time": "0.006"
+    },
+    {
+      "name": "com.example.vedaahar.assessment.AssessmentSyncCoordinatorTest",
+      "tests": "12",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.605Z",
+      "hostname": "LAPTOP51",
+      "time": "0.031"
+    },
+    {
+      "name": "com.example.vedaahar.auth.AuthRepositoryTest",
+      "tests": "14",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.637Z",
+      "hostname": "LAPTOP51",
+      "time": "0.016"
+    },
+    {
+      "name": "com.example.vedaahar.auth.AuthViewModelTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.655Z",
+      "hostname": "LAPTOP51",
+      "time": "0.004"
+    },
+    {
+      "name": "com.example.vedaahar.booking.BookingViewModelTest",
+      "tests": "19",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.663Z",
+      "hostname": "LAPTOP51",
+      "time": "0.059"
+    },
+    {
+      "name": "com.example.vedaahar.care.CandidateHospitalPhotosTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.724Z",
+      "hostname": "LAPTOP51",
+      "time": "0.001"
+    },
+    {
+      "name": "com.example.vedaahar.care.CareDirectoryViewModelTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.727Z",
+      "hostname": "LAPTOP51",
+      "time": "0.014"
+    },
+    {
+      "name": "com.example.vedaahar.care.DoctorDirectoryViewModelTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.742Z",
+      "hostname": "LAPTOP51",
+      "time": "0.013"
+    },
+    {
+      "name": "com.example.vedaahar.care.HospitalFinderTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.756Z",
+      "hostname": "LAPTOP51",
+      "time": "0.017"
+    },
+    {
+      "name": "com.example.vedaahar.care.LocalHospitalPhotosTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.774Z",
+      "hostname": "LAPTOP51",
+      "time": "0.006"
+    },
+    {
+      "name": "com.example.vedaahar.care.MapTilerCityResolverTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.781Z",
+      "hostname": "LAPTOP51",
+      "time": "0.004"
+    },
+    {
+      "name": "com.example.vedaahar.diet.PersonalizedDietDataTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.786Z",
+      "hostname": "LAPTOP51",
+      "time": "0.024"
+    },
+    {
+      "name": "com.example.vedaahar.ExampleUnitTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.124Z",
+      "hostname": "LAPTOP51",
+      "time": "0.0"
+    },
+    {
+      "name": "com.example.vedaahar.MedicalDocumentTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.126Z",
+      "hostname": "LAPTOP51",
+      "time": "0.031"
+    },
+    {
+      "name": "com.example.vedaahar.network.BookingHttpTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.812Z",
+      "hostname": "LAPTOP51",
+      "time": "0.048"
+    },
+    {
+      "name": "com.example.vedaahar.network.BookingIsolationGuardTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.862Z",
+      "hostname": "LAPTOP51",
+      "time": "0.014"
+    },
+    {
+      "name": "com.example.vedaahar.network.CareDirectoryApiTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.877Z",
+      "hostname": "LAPTOP51",
+      "time": "0.023"
+    },
+    {
+      "name": "com.example.vedaahar.network.PatientJwtHttpTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.902Z",
+      "hostname": "LAPTOP51",
+      "time": "0.072"
+    },
+    {
+      "name": "com.example.vedaahar.network.PatientSessionTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.975Z",
+      "hostname": "LAPTOP51",
+      "time": "0.001"
+    },
+    {
+      "name": "com.example.vedaahar.PrakritiAssessmentEngineTest",
+      "tests": "14",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.160Z",
+      "hostname": "LAPTOP51",
+      "time": "0.009"
+    },
+    {
+      "name": "com.example.vedaahar.profile.PatientProfileRepositoryTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.977Z",
+      "hostname": "LAPTOP51",
+      "time": "0.016"
+    },
+    {
+      "name": "com.example.vedaahar.SymptomsAnalysisEngineTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.170Z",
+      "hostname": "LAPTOP51",
+      "time": "0.002"
+    },
+    {
+      "name": "com.example.vedaahar.VikritiAssessmentEngineTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.174Z",
+      "hostname": "LAPTOP51",
+      "time": "0.002"
+    },
+    {
+      "name": "com.example.vedaahar.voice.VoiceAssessmentTest",
+      "tests": "18",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:51.997Z",
+      "hostname": "LAPTOP51",
+      "time": "0.029"
+    },
+    {
+      "name": "com.example.vedaahar.voice.VoiceGatewayHttpTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:52.029Z",
+      "hostname": "LAPTOP51",
+      "time": "0.127"
+    },
+    {
+      "name": "com.example.vedaahar.voice.VoiceWavTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-29T06:41:52.157Z",
+      "hostname": "LAPTOP51",
+      "time": "0.001"
+    }
+  ]
+}

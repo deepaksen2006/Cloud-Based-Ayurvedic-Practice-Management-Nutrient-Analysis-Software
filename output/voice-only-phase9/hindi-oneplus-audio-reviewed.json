@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-31",
+  "component": "prakriti",
+  "question_id": "2",
+  "source": "actual OnePlus playback; user attested complete Hindi question and three options",
+  "complete_question_and_three_options_heard": true,
+  "gateway_synthesis_statuses_tail": [
+    {
+      "server_log_time": "31/Oct/2026 10:13:37",
+      "http": 200,
+      "response_bytes": 696364
+    },
+    {
+      "server_log_time": "31/Oct/2026 10:13:38",
+      "http": 200,
+      "response_bytes": 790240
+    },
+    {
+      "server_log_time": "31/Oct/2026 10:21:44",
+      "http": 200,
+      "response_bytes": 812588
+    }
+  ],
+  "active_fixture_verified": true,
+  "saved_answer_count": 1,
+  "saved_question_1_option": "A",
+  "question_2_confirmed": false,
+  "new_recordings_observed": false,
+  "existing_clinical_files_unchanged": true,
+  "clinical_files_checked": 15,
+  "human_translation_approval": "pending; single audio sample is not full-catalog approval",
+  "progress_visible": [
+    "1 of 53 answers confirmed"
+  ]
+}

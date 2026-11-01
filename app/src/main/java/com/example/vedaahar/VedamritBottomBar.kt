@@ -387,7 +387,7 @@ fun VedamritBottomNavigationBar(
             BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(66.dp)
+                    .height(76.dp)
                     .padding(horizontal = 4.dp, vertical = 2.dp)
             ) {
                 val totalWidth = maxWidth

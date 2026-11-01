@@ -1,0 +1,9 @@
+{
+  "status": "human_reviewed",
+  "translation_sha256": "6d802888bc579650aafef5b2088c898b0012157fde76e149be9506e167076bc1",
+  "canonical_bank_version": "9585f34d5dd8313123e203a19d1e6d8215f8b31e8f0f2a3fd6b7af669909124b",
+  "reviewer": "User; explicit in-chat review and approval of all 53 questions and 169 options",
+  "reviewed_at": "2026-10-31T04:59:43+00:00",
+  "approval_basis": "I reviewed every item and approve this exact version",
+  "approval_scope": "Exact Hindi translation catalog and canonical option mapping; not an assessment-answer confirmation or doctor approval"
+}

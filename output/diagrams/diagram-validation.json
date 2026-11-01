@@ -1,0 +1,998 @@
+{
+  "audit_date": "2026-10-31",
+  "basis": "working-tree source inspection; not a live deployment certification",
+  "checks": [
+    "SVG XML parse",
+    "PNG decode",
+    "16:9 dimensions",
+    "unique node IDs",
+    "no card overlap",
+    "text width and canvas bounds"
+  ],
+  "diagrams": [
+    {
+      "file": "vedamrit-app-flow",
+      "viewbox": [
+        1920,
+        1080
+      ],
+      "png_size": [
+        3840,
+        2160
+      ],
+      "nodes": [
+        {
+          "id": "launch",
+          "box": [
+            48,
+            185,
+            205,
+            86
+          ],
+          "title": [
+            "Launch"
+          ],
+          "body": [
+            "Loading route"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "session",
+          "box": [
+            295,
+            185,
+            255,
+            86
+          ],
+          "title": [
+            "Session check"
+          ],
+          "body": [
+            "Refresh saved JWTs?"
+          ],
+          "stage": "back"
+        },
+        {
+          "id": "login",
+          "box": [
+            590,
+            185,
+            290,
+            86
+          ],
+          "title": [
+            "Welcome / Login"
+          ],
+          "body": [
+            "Register \u2192 sign in"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "consent",
+          "box": [
+            920,
+            185,
+            235,
+            86
+          ],
+          "title": [
+            "Consent"
+          ],
+          "body": [
+            "If not completed"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "profile",
+          "box": [
+            1195,
+            185,
+            280,
+            86
+          ],
+          "title": [
+            "Patient profile"
+          ],
+          "body": [
+            "Save to Django"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "home",
+          "box": [
+            1515,
+            185,
+            357,
+            86
+          ],
+          "title": [
+            "Patient Home"
+          ],
+          "body": [
+            "Home \u2022 Consult \u2022 Profile tabs"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "mode",
+          "box": [
+            208,
+            426,
+            310,
+            58
+          ],
+          "title": [
+            "Select text / voice"
+          ],
+          "body": [],
+          "stage": "front"
+        },
+        {
+          "id": "text",
+          "box": [
+            78,
+            518,
+            250,
+            65
+          ],
+          "title": [
+            "Text questions"
+          ],
+          "body": [
+            "Prakriti \u2192 Vikriti \u2192 Agni"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "voice",
+          "box": [
+            370,
+            518,
+            274,
+            65
+          ],
+          "title": [
+            "Voice questions*"
+          ],
+          "body": [
+            "Speak \u2192 review \u2192 confirm"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "scorers",
+          "box": [
+            152,
+            616,
+            422,
+            67
+          ],
+          "title": [
+            "Three scoring engines"
+          ],
+          "body": [
+            "Separate results \u2192 patient-scoped stores"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "sync",
+          "box": [
+            152,
+            716,
+            422,
+            65
+          ],
+          "title": [
+            "Summary / Django sync"
+          ],
+          "body": [
+            "Retry or restore latest; then generate"
+          ],
+          "stage": "back"
+        },
+        {
+          "id": "request",
+          "box": [
+            748,
+            418,
+            266,
+            72
+          ],
+          "title": [
+            "Generate plan"
+          ],
+          "body": [
+            "Synced input versions"
+          ],
+          "stage": "back"
+        },
+        {
+          "id": "graph",
+          "box": [
+            1060,
+            418,
+            266,
+            72
+          ],
+          "title": [
+            "LangGraph"
+          ],
+          "body": [
+            "Diet + safety + lifestyle"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "plan",
+          "box": [
+            748,
+            544,
+            266,
+            83
+          ],
+          "title": [
+            "Diet & lifestyle"
+          ],
+          "body": [
+            "Validated draft preview*",
+            "Restore saved plan"
+          ],
+          "stage": "out"
+        },
+        {
+          "id": "review",
+          "box": [
+            1060,
+            544,
+            266,
+            83
+          ],
+          "title": [
+            "Doctor review API"
+          ],
+          "body": [
+            "Approve / revise / reject",
+            "Android doctor UI is demo"
+          ],
+          "stage": "back"
+        },
+        {
+          "id": "pdf",
+          "box": [
+            748,
+            678,
+            266,
+            87
+          ],
+          "title": [
+            "Draft PDF export*"
+          ],
+          "body": [
+            "Eligible dev preview only",
+            "Save \u2192 open / share"
+          ],
+          "stage": "out"
+        },
+        {
+          "id": "final",
+          "box": [
+            1060,
+            678,
+            266,
+            87
+          ],
+          "title": [
+            "Approved report"
+          ],
+          "body": [
+            "API returns metadata",
+            "No final-PDF byte route"
+          ],
+          "stage": "out"
+        },
+        {
+          "id": "file",
+          "box": [
+            1404,
+            426,
+            440,
+            67
+          ],
+          "title": [
+            "Pick file / camera"
+          ],
+          "body": [
+            "PDF / JPG / PNG; \u226410 MiB"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "validate",
+          "box": [
+            1404,
+            516,
+            440,
+            67
+          ],
+          "title": [
+            "Validate & preview"
+          ],
+          "body": [
+            "File type / size; image preview"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "localstore",
+          "box": [
+            1404,
+            606,
+            440,
+            67
+          ],
+          "title": [
+            "Save locally"
+          ],
+          "body": [
+            "App files + shared-preference metadata"
+          ],
+          "stage": "data"
+        },
+        {
+          "id": "history",
+          "box": [
+            1404,
+            696,
+            440,
+            67
+          ],
+          "title": [
+            "My Medical Documents"
+          ],
+          "body": [
+            "Search / rename / delete; demo viewer"
+          ],
+          "stage": "local"
+        },
+        {
+          "id": "hospitals",
+          "box": [
+            78,
+            913,
+            240,
+            65
+          ],
+          "title": [
+            "Find Hospitals"
+          ],
+          "body": [
+            "City / OSM discovery"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "directions",
+          "box": [
+            353,
+            913,
+            230,
+            65
+          ],
+          "title": [
+            "Map / directions"
+          ],
+          "body": [
+            "Directory API exists"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "doctors",
+          "box": [
+            625,
+            913,
+            220,
+            65
+          ],
+          "title": [
+            "Doctor directory"
+          ],
+          "body": [
+            "Verified \u2192 profile"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "slot",
+          "box": [
+            883,
+            913,
+            190,
+            65
+          ],
+          "title": [
+            "Available slot*"
+          ],
+          "body": [
+            "Request a slot"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "appointment",
+          "box": [
+            1111,
+            913,
+            213,
+            65
+          ],
+          "title": [
+            "My Appointments"
+          ],
+          "body": [
+            "View status / cancel"
+          ],
+          "stage": "front"
+        }
+      ],
+      "connector_count": 51,
+      "text_count": 90
+    },
+    {
+      "file": "vedamrit-backend-ai-flow",
+      "viewbox": [
+        1920,
+        1080
+      ],
+      "png_size": [
+        3840,
+        2160
+      ],
+      "nodes": [
+        {
+          "id": "android",
+          "box": [
+            48,
+            202,
+            280,
+            111
+          ],
+          "title": [
+            "Android app"
+          ],
+          "body": [
+            "Retrofit / OkHttp + JWT",
+            "Native assessment scorers"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "api",
+          "box": [
+            375,
+            202,
+            300,
+            111
+          ],
+          "title": [
+            "Django REST API"
+          ],
+          "body": [
+            "Auth / profile / assessments",
+            "Plans / care / booking / voice"
+          ],
+          "stage": "back"
+        },
+        {
+          "id": "db",
+          "box": [
+            722,
+            202,
+            340,
+            111
+          ],
+          "title": [
+            "PostgreSQL ORM"
+          ],
+          "body": [
+            "Profile + AssessmentResult",
+            "SQLite is an explicit alternative"
+          ],
+          "stage": "data"
+        },
+        {
+          "id": "run",
+          "box": [
+            1109,
+            202,
+            355,
+            111
+          ],
+          "title": [
+            "Generation service"
+          ],
+          "body": [
+            "Version checks + idempotent run",
+            "Synchronous graph.invoke()"
+          ],
+          "stage": "back"
+        },
+        {
+          "id": "local",
+          "box": [
+            1511,
+            202,
+            361,
+            111
+          ],
+          "title": [
+            "Device-only files"
+          ],
+          "body": [
+            "Medical documents / demo history",
+            "No document API or OCR link"
+          ],
+          "stage": "local"
+        },
+        {
+          "id": "canonical",
+          "box": [
+            76,
+            475,
+            238,
+            74
+          ],
+          "title": [
+            "Canonical input"
+          ],
+          "body": [
+            "Normalize; no rescoring"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "assessment_report",
+          "box": [
+            350,
+            475,
+            238,
+            74
+          ],
+          "title": [
+            "Assessment report"
+          ],
+          "body": [
+            "ReportLab PDF on disk"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "nutrition",
+          "box": [
+            624,
+            475,
+            238,
+            74
+          ],
+          "title": [
+            "Nutrition context"
+          ],
+          "body": [
+            "Energy / nutrient targets"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "condition",
+          "box": [
+            898,
+            475,
+            238,
+            74
+          ],
+          "title": [
+            "Condition context"
+          ],
+          "body": [
+            "Explicit user data only"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "food",
+          "box": [
+            1172,
+            475,
+            238,
+            74
+          ],
+          "title": [
+            "Food retrieval"
+          ],
+          "body": [
+            "CSV filters + ranking"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "final_response",
+          "box": [
+            76,
+            605,
+            238,
+            74
+          ],
+          "title": [
+            "Final response"
+          ],
+          "body": [
+            "Assemble generated draft"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "lifestyle",
+          "box": [
+            350,
+            605,
+            238,
+            74
+          ],
+          "title": [
+            "Lifestyle agent"
+          ],
+          "body": [
+            "R: retrieval / fallback"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "safety",
+          "box": [
+            624,
+            605,
+            238,
+            74
+          ],
+          "title": [
+            "Safety checker"
+          ],
+          "body": [
+            "Pass / review required?"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "presentation",
+          "box": [
+            898,
+            605,
+            238,
+            74
+          ],
+          "title": [
+            "Diet presentation"
+          ],
+          "body": [
+            "Format Agent 2 output"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "diet",
+          "box": [
+            1172,
+            605,
+            238,
+            74
+          ],
+          "title": [
+            "Diet planning"
+          ],
+          "body": [
+            "Portions; validate / replan"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "pending",
+          "box": [
+            76,
+            735,
+            292,
+            64
+          ],
+          "title": [
+            "Pending doctor review"
+          ],
+          "body": [
+            "Terminal graph state"
+          ],
+          "stage": "out"
+        },
+        {
+          "id": "blocked",
+          "box": [
+            624,
+            735,
+            300,
+            64
+          ],
+          "title": [
+            "Review response"
+          ],
+          "body": [
+            "Blocked safety \u2192 no lifestyle node"
+          ],
+          "stage": "out"
+        },
+        {
+          "id": "saved",
+          "box": [
+            84,
+            867,
+            389,
+            126
+          ],
+          "title": [
+            "Persisted wellness plan"
+          ],
+          "body": [
+            "AgentRun + WellnessPlan JSON",
+            "Assessment summary / diet / lifestyle",
+            "GET list, detail, status \u2192 Android"
+          ],
+          "stage": "data"
+        },
+        {
+          "id": "doctor_api",
+          "box": [
+            526,
+            867,
+            379,
+            126
+          ],
+          "title": [
+            "Assigned doctor APIs"
+          ],
+          "body": [
+            "Verified + active assignment required",
+            "Approve / reject / create revision",
+            "DoctorReview rows; Android UI is demo"
+          ],
+          "stage": "back"
+        },
+        {
+          "id": "metadata",
+          "box": [
+            958,
+            867,
+            403,
+            126
+          ],
+          "title": [
+            "Approved report metadata"
+          ],
+          "body": [
+            "GET /plans/{id}/report/ after approval",
+            "FinalReport + agentic:// reference",
+            "JSON response; no final-PDF stream"
+          ],
+          "stage": "out"
+        },
+        {
+          "id": "draft_pdf",
+          "box": [
+            1414,
+            867,
+            458,
+            126
+          ],
+          "title": [
+            "Separate draft PDF \u2192 Android"
+          ],
+          "body": [
+            "GET /plans/{id}/draft-pdf/ + preview header",
+            "Dev flags + lineage / safety gates",
+            "Private copy \u2192 Downloads / open / share"
+          ],
+          "stage": "out"
+        }
+      ],
+      "connector_count": 27,
+      "text_count": 93
+    },
+    {
+      "file": "vedamrit-hackathon-flow",
+      "viewbox": [
+        1920,
+        1080
+      ],
+      "png_size": [
+        3840,
+        2160
+      ],
+      "nodes": [
+        {
+          "id": "launch",
+          "box": [
+            48,
+            235,
+            336,
+            143
+          ],
+          "title": [
+            "Launch"
+          ],
+          "body": [
+            "Restore saved JWT session"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "login",
+          "box": [
+            420,
+            235,
+            336,
+            143
+          ],
+          "title": [
+            "Login & onboarding"
+          ],
+          "body": [
+            "Register \u2192 sign in",
+            "Consent + health profile"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "home",
+          "box": [
+            792,
+            235,
+            336,
+            143
+          ],
+          "title": [
+            "Patient Home"
+          ],
+          "body": [
+            "Health, wellness and care"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "assessment",
+          "box": [
+            1164,
+            235,
+            336,
+            143
+          ],
+          "title": [
+            "Dosha assessment"
+          ],
+          "body": [
+            "Text or confirmed voice*",
+            "Prakriti \u2022 Vikriti \u2022 Agni"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "ai",
+          "box": [
+            1536,
+            235,
+            336,
+            143
+          ],
+          "title": [
+            "AI orchestration"
+          ],
+          "body": [
+            "Shared scores \u2192 Django",
+            "LangGraph + lifestyle RAG"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "documents",
+          "box": [
+            792,
+            438,
+            336,
+            122
+          ],
+          "title": [
+            "Medical documents"
+          ],
+          "body": [
+            "File / camera \u2192 local history",
+            "OCR is not connected"
+          ],
+          "stage": "local"
+        },
+        {
+          "id": "care",
+          "box": [
+            420,
+            646,
+            336,
+            156
+          ],
+          "title": [
+            "Community Care"
+          ],
+          "body": [
+            "Hospital discovery & doctors",
+            "Profile \u2192 available slot*",
+            "Request / manage appointment"
+          ],
+          "stage": "front"
+        },
+        {
+          "id": "personalized",
+          "box": [
+            1536,
+            646,
+            336,
+            156
+          ],
+          "title": [
+            "Personalized diet",
+            "& lifestyle"
+          ],
+          "body": [
+            "Validated draft preview*",
+            "Saved plan + source evidence"
+          ],
+          "stage": "ai"
+        },
+        {
+          "id": "reports",
+          "box": [
+            1164,
+            646,
+            336,
+            156
+          ],
+          "title": [
+            "Reports"
+          ],
+          "body": [
+            "Assessment + diet + lifestyle",
+            "Versioned saved plan",
+            "Bundled PDFs are examples"
+          ],
+          "stage": "out"
+        },
+        {
+          "id": "delivery",
+          "box": [
+            792,
+            646,
+            336,
+            156
+          ],
+          "title": [
+            "Review / PDF export"
+          ],
+          "body": [
+            "Doctor review: backend APIs",
+            "Approved report: metadata",
+            "Eligible draft PDF: dev only*"
+          ],
+          "stage": "out"
+        }
+      ],
+      "connector_count": 11,
+      "text_count": 49
+    }
+  ]
+}

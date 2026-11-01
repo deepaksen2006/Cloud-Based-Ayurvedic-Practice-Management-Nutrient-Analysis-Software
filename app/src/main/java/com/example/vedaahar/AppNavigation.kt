@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,6 +40,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.vedaahar.auth.AuthUiState
 import com.example.vedaahar.auth.AuthRepository
 import com.example.vedaahar.auth.AuthViewModel
+import com.example.vedaahar.auth.SessionRestoreUnavailableScreen
 import com.example.vedaahar.dosha.DoshaResultStore
 import com.example.vedaahar.dosha.RetakeDoshaAssessmentRoute
 import com.example.vedaahar.doctor.ui.DoctorModuleRoute
@@ -47,9 +49,16 @@ import com.example.vedaahar.document.ui.MyMedicalDocumentsScreen
 import com.example.vedaahar.symptoms.SymptomsAnalysisModuleScreen
 import com.example.vedaahar.network.ApiClient
 import com.example.vedaahar.network.AuthTokenStore
+import com.example.vedaahar.network.PatientSession
+import com.example.vedaahar.onboarding.OnboardingController
+import com.example.vedaahar.onboarding.OnboardingState
+import com.example.vedaahar.onboarding.OnboardingStep
+import com.example.vedaahar.onboarding.PatientOnboardingStore
 import com.example.vedaahar.profile.PatientProfileRepository
 import com.example.vedaahar.ui.theme.Cream
 import com.example.vedaahar.ui.theme.ForestGreen
+import com.example.vedaahar.assessment.AssessmentMethodRoutes
+import com.example.vedaahar.assessment.assessmentMethodDestinations
 
 private object VedaAhaarRoute {
     const val Loading = "loading"
@@ -58,6 +67,8 @@ private object VedaAhaarRoute {
     const val ConsentPrivacy = "consent_privacy"
     const val PatientProfile = "patient_profile"
     const val DoshaAssessment = "dosha_assessment"
+    const val DoshaTestSelection = AssessmentMethodRoutes.Selection
+    const val VoiceAssessmentPlaceholder = AssessmentMethodRoutes.VoicePlaceholder
     const val DoshaRetake = "dosha_retake"
     const val DietAssessment = "diet_assessment"
     const val PatientDashboard = "patient_dashboard"
@@ -72,29 +83,12 @@ private object VedaAhaarRoute {
     const val MyMedicalDocuments = "my_medical_documents"
 }
 
-private object OnboardingPrefs {
-    const val Name = "vedaahaar_onboarding"
-    const val IsLoggedIn = "is_logged_in"
-    const val ConsentCompleted = "consent_completed"
-    const val ProfileCompleted = "profile_completed"
-    const val DoshaTestCompleted = "dosha_test_completed"
-    const val PatientFullName = "patient_full_name"
-}
-
-private data class OnboardingState(
-    val loading: Boolean = true,
-    val isLoggedIn: Boolean = false,
-    val consentCompleted: Boolean = false,
-    val profileCompleted: Boolean = false,
-    val doshaTestCompleted: Boolean = false
-) {
-    val protectedRoute: String
-        get() = when {
-            !isLoggedIn -> VedaAhaarRoute.Welcome
-            !consentCompleted -> VedaAhaarRoute.ConsentPrivacy
-            !profileCompleted -> VedaAhaarRoute.PatientProfile
-            else -> VedaAhaarRoute.PatientDashboard
-        }
+private val OnboardingState.protectedRoute: String get() = when (step) {
+    OnboardingStep.Loading -> VedaAhaarRoute.Loading
+    OnboardingStep.Welcome -> VedaAhaarRoute.Welcome
+    OnboardingStep.Consent -> VedaAhaarRoute.ConsentPrivacy
+    OnboardingStep.Profile -> VedaAhaarRoute.PatientProfile
+    OnboardingStep.Home -> VedaAhaarRoute.PatientDashboard
 }
 
 @Composable
@@ -115,47 +109,43 @@ fun VedaAhaarNavHost(
         )
     }
     val authViewModel: AuthViewModel = viewModel(factory = authViewModelFactory)
-    val patientProfileViewModelFactory = remember(application, tokenStore) {
-        PatientProfileViewModel.Factory(
-            repository = PatientProfileRepository(
-                api = ApiClient.profileApi(application),
-                accessTokenProvider = { tokenStore.getAccessToken() },
-                context = application
-            )
-        )
-    }
     val authState by authViewModel.uiState.collectAsState()
-    val preferences = remember {
-        context.getSharedPreferences(OnboardingPrefs.Name, Context.MODE_PRIVATE)
+    val onboardingController = remember(application) {
+        OnboardingController(PatientOnboardingStore(application)) { PatientSession.currentKey(application) }
     }
     var onboardingState by remember { mutableStateOf(OnboardingState()) }
     var dashboardTab by rememberSaveable { mutableStateOf("Home") }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+    val isMedicalDocumentRoute = currentRoute == VedaAhaarRoute.UploadMedicalDocument ||
+        currentRoute?.startsWith(VedaAhaarRoute.MyMedicalDocuments) == true
+
+    fun restoreAuthenticated() {
+        onboardingState = runCatching { onboardingController.authenticated() }.getOrElse {
+            Toast.makeText(context, "Unable to restore onboarding. Please retry signing in.", Toast.LENGTH_LONG).show()
+            onboardingController.signedOut()
+        }
+    }
 
     fun persistAndUpdate(
         isLoggedIn: Boolean = onboardingState.isLoggedIn,
         consentCompleted: Boolean = onboardingState.consentCompleted,
         profileCompleted: Boolean = onboardingState.profileCompleted,
-        doshaTestCompleted: Boolean = onboardingState.doshaTestCompleted
+        doshaTestCompleted: Boolean = onboardingState.doshaTestCompleted,
+        patientFullName: String = onboardingState.progress.patientFullName
     ): OnboardingState {
-        val updatedState = OnboardingState(
-            loading = false,
-            isLoggedIn = isLoggedIn,
-            consentCompleted = consentCompleted,
-            profileCompleted = profileCompleted,
-            doshaTestCompleted = doshaTestCompleted
-        )
-
-        preferences.edit()
-            .putBoolean(OnboardingPrefs.IsLoggedIn, isLoggedIn)
-            .putBoolean(OnboardingPrefs.ConsentCompleted, consentCompleted)
-            .putBoolean(OnboardingPrefs.ProfileCompleted, profileCompleted)
-            .putBoolean(OnboardingPrefs.DoshaTestCompleted, doshaTestCompleted)
-            .apply()
-
-        onboardingState = updatedState
-        return updatedState
+        if (!isLoggedIn) {
+            onboardingState = onboardingController.signedOut()
+        } else {
+            runCatching {
+                onboardingController.update(onboardingState, onboardingState.progress.copy(
+                    consentCompleted = consentCompleted, profileCompleted = profileCompleted,
+                    doshaTestCompleted = doshaTestCompleted, patientFullName = patientFullName))
+            }.onSuccess { onboardingState = it }.onFailure {
+                Toast.makeText(context, "Unable to save onboarding. Please retry.", Toast.LENGTH_LONG).show()
+            }
+        }
+        return onboardingState
     }
 
     fun navigateToAllowedRoute(state: OnboardingState = onboardingState) {
@@ -168,13 +158,6 @@ fun VedaAhaarNavHost(
     fun logoutToWelcome() {
         runCatching {
             authViewModel.logout()
-            preferences.edit()
-                .putBoolean(OnboardingPrefs.IsLoggedIn, false)
-                .putBoolean(OnboardingPrefs.ConsentCompleted, false)
-                .putBoolean(OnboardingPrefs.ProfileCompleted, false)
-                .putBoolean(OnboardingPrefs.DoshaTestCompleted, false)
-                .remove(OnboardingPrefs.PatientFullName)
-                .apply()
             onboardingState = OnboardingState(loading = false)
             dashboardTab = "Home"
             navController.navigate(VedaAhaarRoute.Welcome) {
@@ -193,12 +176,22 @@ fun VedaAhaarNavHost(
     LaunchedEffect(Unit) {
         authViewModel.restoreSession(
             onAuthenticated = {
-                persistAndUpdate(isLoggedIn = true)
+                restoreAuthenticated()
             },
             onUnauthenticated = {
-                persistAndUpdate(isLoggedIn = false)
+                onboardingState = onboardingController.signedOut()
             }
         )
+    }
+
+    DisposableEffect(tokenStore) {
+        val unsubscribe = tokenStore.observeChanges {
+            if (onboardingState.owner != null && PatientSession.currentKey(application) != onboardingState.owner) {
+                onboardingState = onboardingController.signedOut()
+                dashboardTab = "Home"
+            }
+        }
+        onDispose(unsubscribe)
     }
 
     // Login already renders errors inline; restoration errors also need to be
@@ -235,9 +228,13 @@ fun VedaAhaarNavHost(
         }
 
         val allowedRoute = onboardingState.protectedRoute
-        val routeIsAllowed = currentRoute == allowedRoute ||
-            (
+        val routeIsAllowed = currentRoute == allowedRoute || currentRoute == VedaAhaarRoute.DoctorModule ||
+            currentRoute == VedaAhaarRoute.ConsentPrivacy ||
+            (onboardingState.consentCompleted && currentRoute == VedaAhaarRoute.PatientProfile) ||
+            (onboardingState.step == OnboardingStep.Home && (
                 currentRoute == VedaAhaarRoute.DoshaAssessment ||
+                    currentRoute == VedaAhaarRoute.DoshaTestSelection ||
+                    currentRoute == VedaAhaarRoute.VoiceAssessmentPlaceholder ||
                     currentRoute == VedaAhaarRoute.DoshaRetake ||
                     currentRoute == VedaAhaarRoute.Shopping ||
                     currentRoute == VedaAhaarRoute.DietAssessment ||
@@ -249,7 +246,7 @@ fun VedaAhaarNavHost(
                     currentRoute == VedaAhaarRoute.DoctorModule ||
                     currentRoute.startsWith(VedaAhaarRoute.UploadMedicalDocument) ||
                     currentRoute.startsWith(VedaAhaarRoute.MyMedicalDocuments)
-                )
+                ))
 
         if (!routeIsAllowed) {
             navController.navigate(allowedRoute) {
@@ -262,12 +259,8 @@ fun VedaAhaarNavHost(
     fun handleBack() {
         when (currentRoute) {
             VedaAhaarRoute.ConsentPrivacy -> {
-                persistAndUpdate(
-                    isLoggedIn = false,
-                    consentCompleted = false,
-                    profileCompleted = false,
-                    doshaTestCompleted = false
-                )
+                authViewModel.logout()
+                onboardingState = onboardingController.signedOut()
                 navController.navigate(VedaAhaarRoute.Login) {
                     popUpTo(0)
                     launchSingleTop = true
@@ -275,7 +268,6 @@ fun VedaAhaarNavHost(
             }
 
             VedaAhaarRoute.PatientProfile -> {
-                persistAndUpdate(consentCompleted = false, profileCompleted = false)
                 navController.navigate(VedaAhaarRoute.ConsentPrivacy) {
                     popUpTo(0)
                     launchSingleTop = true
@@ -298,6 +290,8 @@ fun VedaAhaarNavHost(
         VedaAhaarRoute.DietAssessment,
         VedaAhaarRoute.SymptomsAnalysis,
         VedaAhaarRoute.DoshaAssessment,
+        VedaAhaarRoute.DoshaTestSelection,
+        VedaAhaarRoute.VoiceAssessmentPlaceholder,
         VedaAhaarRoute.DoshaRetake,
         VedaAhaarRoute.HealthReminder,
         VedaAhaarRoute.IngredientBook,
@@ -315,11 +309,13 @@ fun VedaAhaarNavHost(
         currentRoute != VedaAhaarRoute.ConsentPrivacy &&
         currentRoute != VedaAhaarRoute.PatientProfile &&
         currentRoute != VedaAhaarRoute.DoshaAssessment &&
+        currentRoute != VedaAhaarRoute.DoshaTestSelection &&
+        currentRoute != VedaAhaarRoute.VoiceAssessmentPlaceholder &&
         currentRoute != VedaAhaarRoute.DoshaRetake &&
         currentRoute != VedaAhaarRoute.DietAssessment &&
         currentRoute != VedaAhaarRoute.SymptomsAnalysis
 
-    val activeNavTab = when (currentRoute) {
+    val activeNavTab = if (isMedicalDocumentRoute) "Profile" else when (currentRoute) {
         VedaAhaarRoute.PatientDashboard -> dashboardTab
         VedaAhaarRoute.Shopping -> "Shopping"
         VedaAhaarRoute.YogaMeditation, VedaAhaarRoute.HealthReminder, VedaAhaarRoute.IngredientBook -> "Wellness"
@@ -342,17 +338,37 @@ fun VedaAhaarNavHost(
     }
 
     val showGlobalBackButton = currentRoute != null &&
+        !isMedicalDocumentRoute &&
         currentRoute != VedaAhaarRoute.Loading &&
         currentRoute != VedaAhaarRoute.Welcome &&
         currentRoute != VedaAhaarRoute.PatientDashboard &&
         currentRoute !in routesWithLocalBackButton
 
+    val unavailableSession = authState as? AuthUiState.RestoreUnavailable
+    if (unavailableSession != null) {
+        SessionRestoreUnavailableScreen(unavailableSession.message, onRetry = {
+            authViewModel.restoreSession(onAuthenticated = ::restoreAuthenticated,
+                onUnauthenticated = { onboardingState = onboardingController.signedOut() })
+        }, onSignIn = {
+            authViewModel.dismissRestoreFailure()
+            onboardingState = onboardingController.signedOut()
+            navController.navigate(VedaAhaarRoute.Login) { popUpTo(0); launchSingleTop = true }
+        })
+        return
+    }
+    if (onboardingState.loading) {
+        LoadingScreen()
+        return
+    }
     Box(modifier = modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
             startDestination = VedaAhaarRoute.Loading,
             modifier = Modifier
                 .fillMaxSize()
+                // These screens own system insets; reserve the existing 76dp tab
+                // bar so upload/results/history controls cannot sit beneath it.
+                .padding(bottom = if (isMedicalDocumentRoute) 76.dp else 0.dp)
                 .padding(top = if (showGlobalBackButton) 52.dp else 0.dp)
         ) {
             composable(route = VedaAhaarRoute.Loading) {
@@ -448,12 +464,12 @@ fun VedaAhaarNavHost(
             LoginScreen(
                 onLogin = { identifier, password ->
                     authViewModel.login(identifier, password) {
-                        navigateToAllowedRoute(persistAndUpdate(isLoggedIn = true))
+                        restoreAuthenticated()
                     }
                 },
                 onCreateAccount = { identifier, password ->
                     authViewModel.register(identifier, password) {
-                        navigateToAllowedRoute(persistAndUpdate(isLoggedIn = true))
+                        restoreAuthenticated()
                     }
                 },
                 loading = authState is AuthUiState.Loading,
@@ -483,29 +499,24 @@ fun VedaAhaarNavHost(
                     )
             }
         ) {
+            val consentOwner = onboardingState.owner
             ConsentPrivacyScreen(
                 onAgreeContinue = {
-                    navigateToAllowedRoute(persistAndUpdate(consentCompleted = true))
+                    if (consentOwner != null && PatientSession.currentKey(application) == consentOwner && onboardingState.owner == consentOwner) {
+                        navigateToAllowedRoute(persistAndUpdate(consentCompleted = true))
+                    }
                 },
                 onDecline = {
-                    persistAndUpdate(
-                        isLoggedIn = false,
-                        consentCompleted = false,
-                        profileCompleted = false,
-                        doshaTestCompleted = false
-                    )
+                    authViewModel.logout()
+                    onboardingState = onboardingController.signedOut()
                     navController.navigate(VedaAhaarRoute.Welcome) {
                         popUpTo(0)
                         launchSingleTop = true
                     }
                 },
                 onBack = {
-                    persistAndUpdate(
-                        isLoggedIn = false,
-                        consentCompleted = false,
-                        profileCompleted = false,
-                        doshaTestCompleted = false
-                    )
+                    authViewModel.logout()
+                    onboardingState = onboardingController.signedOut()
                     navController.navigate(VedaAhaarRoute.Login) {
                         popUpTo(0)
                         launchSingleTop = true
@@ -545,18 +556,23 @@ fun VedaAhaarNavHost(
                     )
             }
         ) {
-            val patientProfileViewModel: PatientProfileViewModel = viewModel(factory = patientProfileViewModelFactory)
+            val profileOwner = onboardingState.owner
+            val profileFactory = remember(application, profileOwner) {
+                PatientProfileViewModel.Factory(PatientProfileRepository(
+                    api = ApiClient.profileApi(application), accessTokenProvider = { tokenStore.getAccessToken() }, context = application))
+            }
+            val patientProfileViewModel: PatientProfileViewModel = viewModel(key = "patient-profile:$profileOwner", factory = profileFactory)
             PatientProfileScreen(
                 viewModel = patientProfileViewModel,
                 onSaveContinue = { fullName ->
-                    preferences.edit()
-                        .putString(OnboardingPrefs.PatientFullName, fullName)
-                        .apply()
-                    navigateToAllowedRoute(persistAndUpdate(profileCompleted = true))
+                    if (profileOwner != null && PatientSession.currentKey(application) == profileOwner && onboardingState.owner == profileOwner) {
+                        navigateToAllowedRoute(persistAndUpdate(profileCompleted = true, patientFullName = fullName))
+                    }
                 }
             )
         }
 
+        assessmentMethodDestinations(navController, VedaAhaarRoute.DoshaAssessment)
         composable(
             route = VedaAhaarRoute.DoshaAssessment,
             enterTransition = {
@@ -576,6 +592,12 @@ fun VedaAhaarNavHost(
         ) {
             SequentialDoshaTestScreen(
                 onBack = { navController.popBackStack() },
+                onVoiceAssessment = {
+                    navController.navigate(VedaAhaarRoute.VoiceAssessmentPlaceholder) {
+                        popUpTo(VedaAhaarRoute.DoshaAssessment) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
                 onGeneratePersonalizedDiet = {
                     navController.navigate(VedaAhaarRoute.DietAssessment) {
                         launchSingleTop = true
@@ -621,8 +643,12 @@ fun VedaAhaarNavHost(
                         launchSingleTop = true
                     }
                 },
+                onCareSignIn = {
+                    logoutToWelcome()
+                    navController.navigate(VedaAhaarRoute.Login) { popUpTo(0); launchSingleTop = true }
+                },
                 onRetakeDoshaClick = {
-                    navController.navigate(VedaAhaarRoute.DoshaAssessment) {
+                    navController.navigate(VedaAhaarRoute.DoshaTestSelection) {
                         launchSingleTop = true
                     }
                 },
@@ -674,6 +700,9 @@ fun VedaAhaarNavHost(
         ) {
             UploadMedicalDocumentScreen(
                 onBack = { navController.popBackStack() },
+                onOpenServerDocument = { id ->
+                    navController.navigate("${VedaAhaarRoute.MyMedicalDocuments}?docId=$id") { launchSingleTop = true }
+                },
                 onNavigateToMyDocuments = {
                     navController.navigate(VedaAhaarRoute.MyMedicalDocuments) {
                         popUpTo(VedaAhaarRoute.UploadMedicalDocument) { inclusive = true }
@@ -912,7 +941,16 @@ fun VedaAhaarNavHost(
             }
         ) {
             CommunityCareScreen(
-                onBack = { navController.popBackStack() }
+                onBack = { navController.popBackStack() },
+                onSignIn = {
+                    // Reuse the existing logout boundary so a different login cannot
+                    // inherit the previous patient's onboarding/name preferences.
+                    logoutToWelcome()
+                    navController.navigate(VedaAhaarRoute.Login) {
+                        popUpTo(0)
+                        launchSingleTop = true
+                    }
+                }
             )
         }
         composable(

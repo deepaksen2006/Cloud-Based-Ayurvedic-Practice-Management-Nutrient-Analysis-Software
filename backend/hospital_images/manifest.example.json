@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "photos": [
+    {
+      "osm_type": "node",
+      "osm_id": 6734493685,
+      "relative_file": "udaipur/node_6734493685.jpg",
+      "facility_name": "Madan Mohan Malvia Government Ayurveda College and Hospital, Udaipur",
+      "source_photographer": "",
+      "copyright_owner": "",
+      "rights_basis": "",
+      "license_name": "",
+      "license_url": "",
+      "permission_reference": "",
+      "attribution_text": "",
+      "review": {
+        "status": "DRAFT",
+        "reviewed_by": "",
+        "reviewed_at": "",
+        "identity_confirmed": false,
+        "rights_confirmed": false,
+        "approved_file_sha256": "",
+        "approved_osm_identity": ""
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 7686699318,
+      "relative_file": "udaipur/node_7686699318.jpg",
+      "facility_name": "Dr. Yogeshwar Ayurvedic Clinic",
+      "source_photographer": "",
+      "copyright_owner": "",
+      "rights_basis": "",
+      "license_name": "",
+      "license_url": "",
+      "permission_reference": "",
+      "attribution_text": "",
+      "review": {
+        "status": "DRAFT",
+        "reviewed_by": "",
+        "reviewed_at": "",
+        "identity_confirmed": false,
+        "rights_confirmed": false,
+        "approved_file_sha256": "",
+        "approved_osm_identity": ""
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 7698578011,
+      "relative_file": "jaipur/node_7698578011.jpg",
+      "facility_name": "Chakrapani Ayurveda Clinic & Research Centre",
+      "source_photographer": "",
+      "copyright_owner": "",
+      "rights_basis": "",
+      "license_name": "",
+      "license_url": "",
+      "permission_reference": "",
+      "attribution_text": "",
+      "review": {
+        "status": "DRAFT",
+        "reviewed_by": "",
+        "reviewed_at": "",
+        "identity_confirmed": false,
+        "rights_confirmed": false,
+        "approved_file_sha256": "",
+        "approved_osm_identity": ""
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 7698409990,
+      "relative_file": "jaipur/node_7698409990.jpg",
+      "facility_name": "Ayurvedic Hospital",
+      "source_photographer": "",
+      "copyright_owner": "",
+      "rights_basis": "",
+      "license_name": "",
+      "license_url": "",
+      "permission_reference": "",
+      "attribution_text": "",
+      "review": {
+        "status": "DRAFT",
+        "reviewed_by": "",
+        "reviewed_at": "",
+        "identity_confirmed": false,
+        "rights_confirmed": false,
+        "approved_file_sha256": "",
+        "approved_osm_identity": ""
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 7694995659,
+      "relative_file": "jaipur/node_7694995659.jpg",
+      "facility_name": "Aayurved Clinic",
+      "source_photographer": "",
+      "copyright_owner": "",
+      "rights_basis": "",
+      "license_name": "",
+      "license_url": "",
+      "permission_reference": "",
+      "attribution_text": "",
+      "review": {
+        "status": "DRAFT",
+        "reviewed_by": "",
+        "reviewed_at": "",
+        "identity_confirmed": false,
+        "rights_confirmed": false,
+        "approved_file_sha256": "",
+        "approved_osm_identity": ""
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 7698135327,
+      "relative_file": "jaipur/node_7698135327.jpg",
+      "facility_name": "Anurag Ayurveda Clinic",
+      "source_photographer": "",
+      "copyright_owner": "",
+      "rights_basis": "",
+      "license_name": "",
+      "license_url": "",
+      "permission_reference": "",
+      "attribution_text": "",
+      "review": {
+        "status": "DRAFT",
+        "reviewed_by": "",
+        "reviewed_at": "",
+        "identity_confirmed": false,
+        "rights_confirmed": false,
+        "approved_file_sha256": "",
+        "approved_osm_identity": ""
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 7695123049,
+      "relative_file": "jaipur/node_7695123049.jpg",
+      "facility_name": "Bhagwati Ayurveda & Panchkarma Research Centre",
+      "source_photographer": "",
+      "copyright_owner": "",
+      "rights_basis": "",
+      "license_name": "",
+      "license_url": "",
+      "permission_reference": "",
+      "attribution_text": "",
+      "review": {
+        "status": "DRAFT",
+        "reviewed_by": "",
+        "reviewed_at": "",
+        "identity_confirmed": false,
+        "rights_confirmed": false,
+        "approved_file_sha256": "",
+        "approved_osm_identity": ""
+      }
+    }
+  ]
+}

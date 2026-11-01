@@ -73,10 +73,37 @@ class AuthViewModelTest {
         var authenticated = false
         var unauthenticated = false
         model.restoreSession({ authenticated = true }, { unauthenticated = true })
-        assertTrue(model.uiState.value is AuthUiState.Error)
+        assertTrue(model.uiState.value is AuthUiState.RestoreUnavailable)
         assertFalse(authenticated)
-        assertTrue(unauthenticated)
+        assertFalse(unauthenticated)
         assertTrue(tokens.hasTokens())
+        assertEquals(1, api.refreshCalls)
+    }
+
+    @Test fun explicitRetryAfterBackendReturnsRestoresTheExistingSession() {
+        tokens.saveTokens("old-access", "test-refresh")
+        api.offline = true
+        val model = viewModel()
+        model.restoreSession({ fail("Offline must not authenticate") })
+        assertTrue(model.uiState.value is AuthUiState.RestoreUnavailable)
+        api.offline = false
+        var restored = false
+        model.restoreSession({ restored = true })
+        assertTrue(restored)
+        assertEquals(2, api.refreshCalls)
+        assertEquals(AuthUiState.Authenticated, model.uiState.value)
+        assertEquals("test-refresh", tokens.getRefreshToken())
+    }
+
+    @Test fun choosingSignInAfterOfflineDoesNotEraseStoredSession() {
+        tokens.saveTokens("old-access", "test-refresh")
+        api.offline = true
+        val model = viewModel()
+        model.restoreSession({ fail("Offline must not authenticate") })
+        model.dismissRestoreFailure()
+        assertEquals(AuthUiState.Idle, model.uiState.value)
+        assertEquals("old-access", tokens.getAccessToken())
+        assertEquals("test-refresh", tokens.getRefreshToken())
     }
 
     @Test fun missingSessionDoesNotRestoreLocalDevelopmentLogin() {

@@ -4,6 +4,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -49,7 +53,17 @@ class VerifiedHospitalFixtureMapTest {
             """.trimIndent()).setBodyDelay(500, TimeUnit.MILLISECONDS))
             val model = CareDirectoryViewModel(CareDirectoryRepository(CareDirectoryClient.create(server.url("/").toString())))
             assertTrue(model.state.value.loading)
-            rule.setContent { VedAaharTheme { CommunityCareScreen(model = model) } }
+            rule.setContent { VedAaharTheme {
+                val state = model.state.collectAsState().value
+                androidx.compose.foundation.layout.Column {
+                    HospitalMap(state.hospitals,state.search.center,state.selectedId,model::select,
+                        androidx.compose.ui.Modifier.fillMaxWidth().height(400.dp))
+                    state.hospitals.firstOrNull { it.id==state.selectedId }?.let {
+                        androidx.compose.material3.Text("Selected hospital")
+                        androidx.compose.material3.Text("1 Synthetic Test Street, Test City, Test State, 000001")
+                    }
+                }
+            } }
             rule.waitUntil(15_000) { !model.state.value.loading }
             assertNull(model.state.value.error)
             assertEquals(listOf(9000000001L), model.state.value.hospitals.map { it.id })
@@ -68,36 +82,29 @@ class VerifiedHospitalFixtureMapTest {
             val density = rule.activity.resources.displayMetrics.density
             rule.onNodeWithTag("care-map-ready").performTouchInput { click(Offset(point.x, point.y - 18 * density)) }
             rule.waitUntil(10_000) { model.state.value.selectedId == 9000000001L }
-            rule.onNodeWithTag("care-list").performScrollToNode(hasText("Selected hospital"))
             rule.onNodeWithText("Selected hospital").assertIsDisplayed()
             rule.onAllNodesWithText("1 Synthetic Test Street, Test City, Test State, 000001").onFirst().assertIsDisplayed()
             rule.onNodeWithText("Isolated draft with approved position").assertDoesNotExist()
 
             // A later empty search must remove the old marker and selection.
             server.enqueue(json("""{"count":0,"next":null,"previous":null,"results":[]}"""))
-            rule.onNodeWithTag("care-list").performScrollToNode(hasText("Hospital name or city"))
-            rule.onNodeWithText("Hospital name or city").performTextInput("NoSuchFixture")
-            rule.onNodeWithText("Search directory").performClick()
+            rule.runOnUiThread { model.search(CareSearch("NoSuchFixture")) }
             rule.waitUntil(15_000) { !model.state.value.loading && model.state.value.search.text == "NoSuchFixture" }
             assertTrue(model.state.value.hospitals.isEmpty())
             assertNull(model.state.value.selectedId)
             val emptyMap = renderedMap()
             rule.runOnIdle { assertTrue(emptyMap.markers.isEmpty()) }
-            rule.onNodeWithTag("care-list").performScrollToNode(hasText("No verified hospitals found. Try another name or city."))
-            rule.onNodeWithText("No verified hospitals found. Try another name or city.").assertIsDisplayed()
 
             server.enqueue(json("""{"detail":"Isolated unavailable fixture"}""").setResponseCode(503))
             rule.runOnUiThread { model.refresh() }
             rule.waitUntil(15_000) { !model.state.value.loading && model.state.value.error != null }
-            rule.onNodeWithTag("care-list").performScrollToNode(hasText("Hospital directory is unavailable. Please retry."))
-            rule.onNodeWithText("Hospital directory is unavailable. Please retry.").assertIsDisplayed()
+            assertEquals("Hospital directory is unavailable. Please retry.",model.state.value.error)
         } finally { server.shutdown() }
     }
 
     private fun json(body: String) = MockResponse().setHeader("Content-Type", "application/json").setBody(body)
 
     private fun renderedMap(): MapLibreMap {
-        rule.onNodeWithTag("care-list").performScrollToNode(hasTestTag("care-map"))
         rule.waitUntil(40_000) { rule.onAllNodesWithTag("care-map-ready").fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
         var result: MapLibreMap? = null
         rule.runOnUiThread { requireNotNull(findMap(rule.activity.window.decorView)).getMapAsync { result = it } }

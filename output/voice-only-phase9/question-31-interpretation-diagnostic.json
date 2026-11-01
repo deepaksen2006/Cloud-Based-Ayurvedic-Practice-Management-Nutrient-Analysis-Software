@@ -1,0 +1,30 @@
+{
+  "question": 31,
+  "actual_received_text_local_status": "no_match",
+  "actual_received_text_local_reason": "not_an_explicit_choice",
+  "actual_received_text_local_candidate": null,
+  "diagnostic_text_probes_only": true,
+  "new_microphone_attempts": 0,
+  "assessment_writes": false,
+  "raw_transcript_exported": false,
+  "actual_authenticated_gateway_probes": [
+    {
+      "probe": "current_received_transcript",
+      "http": 200,
+      "status": "no_match",
+      "option_id": null,
+      "reason": "not_an_explicit_choice",
+      "candidate_option_ids": []
+    },
+    {
+      "probe": "public_short_choice",
+      "http": 200,
+      "status": "matched",
+      "option_id": "not_at_all",
+      "reason": "explicit_option_command",
+      "candidate_option_ids": [
+        "not_at_all"
+      ]
+    }
+  ]
+}

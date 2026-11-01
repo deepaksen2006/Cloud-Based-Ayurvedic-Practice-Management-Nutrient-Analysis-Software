@@ -1,0 +1,18 @@
+{
+  "question": 31,
+  "intended_option": "not_at_all",
+  "user_ready_to_speak": true,
+  "retry_tapped": true,
+  "microphone_enabled_before_tap": true,
+  "microphone_tapped": true,
+  "recording_indicator_observed": true,
+  "processing_observed": false,
+  "actual_capture_established": true,
+  "started_utc": "2026-10-31T09:36:42.396089+00:00",
+  "saved_before": 30,
+  "confirmation_tapped_by_agent": false,
+  "physical_microphone_attempts_established": 2,
+  "retries_established": 1,
+  "audio_injected": false,
+  "audio_exported": false
+}

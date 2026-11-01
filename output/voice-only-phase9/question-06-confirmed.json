@@ -1,0 +1,18 @@
+{
+  "question": 6,
+  "canonical_option": "A",
+  "input_language": "en",
+  "explicit_confirmation": "Confirm question 6, option 1",
+  "saved_count": 6,
+  "stored_prakriti": {
+    "1": "A",
+    "2": "B",
+    "3": "B",
+    "4": "A",
+    "5": "C",
+    "6": "A"
+  },
+  "next_question": 7,
+  "next_english_prompt": "How much food do you usually eat at a meal?",
+  "raw_transcript_exported": false
+}
