@@ -260,61 +260,94 @@ fun PatientProfileScreen(
                     }
 
                     ProfileSectionTitle("Safety context")
+                    Text("Typed entries are included when you save. Confirm none only when known.", fontSize = 12.sp)
                     TagInputField(
                         label = "Allergies",
                         values = uiState.allergies,
-                        placeholder = "Add allergy or leave empty if none",
+                        placeholder = "Add allergy and tap Add",
                         onAdd = { viewModel.addListValue(PatientProfileField.Allergies, it) },
-                        onRemove = { viewModel.removeListValue(PatientProfileField.Allergies, it) }
+                        onRemove = { viewModel.removeListValue(PatientProfileField.Allergies, it) },
+                        known = PatientProfileField.Allergies in uiState.knownListFields,
+                        onNone = { viewModel.confirmNoneRecorded(PatientProfileField.Allergies) },
+                        draft = uiState.pendingListValues[PatientProfileField.Allergies].orEmpty(),
+                        onDraftChange = { viewModel.updatePendingListValue(PatientProfileField.Allergies, it) }
                     )
                     TagInputField(
                         label = "Food intolerances",
                         values = uiState.foodIntolerances,
-                        placeholder = "Add intolerance or leave empty if none",
+                        placeholder = "Add intolerance and tap Add",
                         onAdd = { viewModel.addListValue(PatientProfileField.FoodIntolerances, it) },
-                        onRemove = { viewModel.removeListValue(PatientProfileField.FoodIntolerances, it) }
+                        onRemove = { viewModel.removeListValue(PatientProfileField.FoodIntolerances, it) },
+                        known = PatientProfileField.FoodIntolerances in uiState.knownListFields,
+                        onNone = { viewModel.confirmNoneRecorded(PatientProfileField.FoodIntolerances) },
+                        draft = uiState.pendingListValues[PatientProfileField.FoodIntolerances].orEmpty(),
+                        onDraftChange = { viewModel.updatePendingListValue(PatientProfileField.FoodIntolerances, it) }
                     )
                     TagInputField(
                         label = "Foods to avoid",
                         values = uiState.foodsToAvoid,
-                        placeholder = "Add food or leave empty if none",
+                        placeholder = "Add food and tap Add",
                         onAdd = { viewModel.addListValue(PatientProfileField.FoodsToAvoid, it) },
-                        onRemove = { viewModel.removeListValue(PatientProfileField.FoodsToAvoid, it) }
+                        onRemove = { viewModel.removeListValue(PatientProfileField.FoodsToAvoid, it) },
+                        known = PatientProfileField.FoodsToAvoid in uiState.knownListFields,
+                        onNone = { viewModel.confirmNoneRecorded(PatientProfileField.FoodsToAvoid) },
+                        draft = uiState.pendingListValues[PatientProfileField.FoodsToAvoid].orEmpty(),
+                        onDraftChange = { viewModel.updatePendingListValue(PatientProfileField.FoodsToAvoid, it) }
                     )
                     TagInputField(
                         label = "Health conditions",
                         values = uiState.healthConditions,
-                        placeholder = "Add condition or leave empty if none",
+                        placeholder = "Add condition and tap Add",
                         onAdd = { viewModel.addListValue(PatientProfileField.HealthConditions, it) },
-                        onRemove = { viewModel.removeListValue(PatientProfileField.HealthConditions, it) }
+                        onRemove = { viewModel.removeListValue(PatientProfileField.HealthConditions, it) },
+                        known = PatientProfileField.HealthConditions in uiState.knownListFields,
+                        onNone = { viewModel.confirmNoneRecorded(PatientProfileField.HealthConditions) },
+                        draft = uiState.pendingListValues[PatientProfileField.HealthConditions].orEmpty(),
+                        onDraftChange = { viewModel.updatePendingListValue(PatientProfileField.HealthConditions, it) }
                     )
                     TagInputField(
                         label = "Medicine allergies",
                         values = uiState.medicineAllergies,
-                        placeholder = "Add medicine allergy or leave empty if none",
+                        placeholder = "Add medicine allergy and tap Add",
                         onAdd = { viewModel.addListValue(PatientProfileField.MedicineAllergies, it) },
-                        onRemove = { viewModel.removeListValue(PatientProfileField.MedicineAllergies, it) }
+                        onRemove = { viewModel.removeListValue(PatientProfileField.MedicineAllergies, it) },
+                        known = PatientProfileField.MedicineAllergies in uiState.knownListFields,
+                        onNone = { viewModel.confirmNoneRecorded(PatientProfileField.MedicineAllergies) },
+                        draft = uiState.pendingListValues[PatientProfileField.MedicineAllergies].orEmpty(),
+                        onDraftChange = { viewModel.updatePendingListValue(PatientProfileField.MedicineAllergies, it) }
                     )
                     TagInputField(
                         label = "Current medicines",
                         values = uiState.currentMedicines,
-                        placeholder = "Add medicine or leave empty if none",
+                        placeholder = "Add medicine and tap Add",
                         onAdd = { viewModel.addListValue(PatientProfileField.CurrentMedicines, it) },
-                        onRemove = { viewModel.removeListValue(PatientProfileField.CurrentMedicines, it) }
+                        onRemove = { viewModel.removeListValue(PatientProfileField.CurrentMedicines, it) },
+                        known = PatientProfileField.CurrentMedicines in uiState.knownListFields,
+                        onNone = { viewModel.confirmNoneRecorded(PatientProfileField.CurrentMedicines) },
+                        draft = uiState.pendingListValues[PatientProfileField.CurrentMedicines].orEmpty(),
+                        onDraftChange = { viewModel.updatePendingListValue(PatientProfileField.CurrentMedicines, it) }
                     )
                     TagInputField(
                         label = "Medication restrictions",
                         values = uiState.medicationRestrictions,
-                        placeholder = "Add restriction or leave empty if none",
+                        placeholder = "Add restriction and tap Add",
                         onAdd = { viewModel.addListValue(PatientProfileField.MedicationRestrictions, it) },
-                        onRemove = { viewModel.removeListValue(PatientProfileField.MedicationRestrictions, it) }
+                        onRemove = { viewModel.removeListValue(PatientProfileField.MedicationRestrictions, it) },
+                        known = PatientProfileField.MedicationRestrictions in uiState.knownListFields,
+                        onNone = { viewModel.confirmNoneRecorded(PatientProfileField.MedicationRestrictions) },
+                        draft = uiState.pendingListValues[PatientProfileField.MedicationRestrictions].orEmpty(),
+                        onDraftChange = { viewModel.updatePendingListValue(PatientProfileField.MedicationRestrictions, it) }
                     )
                     TagInputField(
                         label = "Doctor restrictions",
                         values = uiState.doctorRestrictions,
-                        placeholder = "Add doctor instruction or leave empty if none",
+                        placeholder = "Add doctor instruction and tap Add",
                         onAdd = { viewModel.addListValue(PatientProfileField.DoctorRestrictions, it) },
-                        onRemove = { viewModel.removeListValue(PatientProfileField.DoctorRestrictions, it) }
+                        onRemove = { viewModel.removeListValue(PatientProfileField.DoctorRestrictions, it) },
+                        known = PatientProfileField.DoctorRestrictions in uiState.knownListFields,
+                        onNone = { viewModel.confirmNoneRecorded(PatientProfileField.DoctorRestrictions) },
+                        draft = uiState.pendingListValues[PatientProfileField.DoctorRestrictions].orEmpty(),
+                        onDraftChange = { viewModel.updatePendingListValue(PatientProfileField.DoctorRestrictions, it) }
                     )
 
                     uiState.syncMessage?.let { message ->
@@ -731,9 +764,12 @@ private fun TagInputField(
     values: List<String>,
     placeholder: String,
     onAdd: (String) -> Unit,
-    onRemove: (String) -> Unit
+    onRemove: (String) -> Unit,
+    known: Boolean = false,
+    onNone: () -> Unit = {},
+    draft: String = "",
+    onDraftChange: (String) -> Unit = {}
 ) {
-    var draft by remember { mutableStateOf("") }
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
@@ -744,6 +780,10 @@ private fun TagInputField(
                 letterSpacing = 0.2.sp
             )
         )
+        if (values.isEmpty()) {
+            Text(if (known) "None recorded (confirmed)" else "Unknown - not provided", fontSize = 12.sp)
+            androidx.compose.material3.TextButton(onClick = onNone) { Text("Confirm none recorded") }
+        }
         Spacer(modifier = Modifier.height(7.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -752,7 +792,7 @@ private fun TagInputField(
         ) {
             OutlinedTextField(
                 value = draft,
-                onValueChange = { draft = it },
+                onValueChange = onDraftChange,
                 modifier = Modifier.weight(1f),
                 placeholder = {
                     Text(text = placeholder, color = SoftBlueGray.copy(alpha = 0.68f), fontSize = 14.sp)
@@ -772,14 +812,14 @@ private fun TagInputField(
                 keyboardActions = KeyboardActions(
                     onDone = {
                         onAdd(draft)
-                        draft = ""
+                        onDraftChange("")
                     }
                 )
             )
             Button(
                 onClick = {
                     onAdd(draft)
-                    draft = ""
+                    onDraftChange("")
                 },
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = ProfileDeepGreen),

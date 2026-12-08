@@ -31,7 +31,9 @@ class SessionRestoreDeviceTest {
     private val app get() = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as Application
     private val models = ViewModelStore()
     @Before fun guard() {
-        check(app.packageName == "com.vedamrit.stabilizationtest")
+        val expected=if(InstrumentationRegistry.getArguments().getString("phase5Live")=="1")
+            "com.vedamrit.stabilizationtest.phase5session" else "com.vedamrit.stabilizationtest"
+        check(app.packageName == expected)
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
                 .filter { it.packageName == app.packageName }.forEach {

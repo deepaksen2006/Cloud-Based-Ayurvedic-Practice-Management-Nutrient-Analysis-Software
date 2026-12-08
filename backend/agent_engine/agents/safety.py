@@ -1,4 +1,6 @@
 from typing import Any
+from agent_engine.agents.food_filter import FoodFilter
+from agent_engine.services.patient_context import ALLERGY_METADATA_WARNING
 
 from agent_engine.services.nutrition_calculator import (
     NUTRIENT_FIELDS,
@@ -153,15 +155,18 @@ def safety_fact_checker_agent(state: dict[str, Any]) -> dict:
                         f"Allergy-matched food selected: {food_name}."
                     )
 
+                _, rejected = FoodFilter().filter_foods([food], patient_profile)
+                if rejected:
+                    checks['patient_constraints'] = 'FAIL'
+                    failed_checks.append('Selected ingredient violates recorded restrictions or has uncertain composition: ' + food_name)
+
                 day_foods.append(food)
                 selected_foods.append(food)
 
     if patient_profile.get("allergies"):
-        checks["patient_constraints"] = "REVIEW_REQUIRED"
-        warnings.append(
-            "Allergy filtering uses recorded ingredient/allergen metadata; "
-            "label accuracy and practitioner review remain necessary."
-        )
+        if checks['patient_constraints'] != 'FAIL':
+            checks["patient_constraints"] = "REVIEW_REQUIRED"
+        warnings.append(ALLERGY_METADATA_WARNING)
 
     dataset_has_diet_type = bool(food_candidates) and all(
         "diet_type" in food
@@ -173,14 +178,16 @@ def safety_fact_checker_agent(state: dict[str, Any]) -> dict:
         != "unspecified"
         and not dataset_has_diet_type
     ):
-        checks["patient_constraints"] = "REVIEW_REQUIRED"
+        if checks['patient_constraints'] != 'FAIL':
+            checks["patient_constraints"] = "REVIEW_REQUIRED"
         warnings.append(
             "Dietary preference cannot yet be verified because the CSV "
             "does not include a diet-type field."
         )
 
     if condition_context.get("conditions_present"):
-        checks["patient_constraints"] = "REVIEW_REQUIRED"
+        if checks['patient_constraints'] != 'FAIL':
+            checks["patient_constraints"] = "REVIEW_REQUIRED"
         warnings.append(
             "Condition-specific dietary safety rules are not implemented; "
             "practitioner review is required."

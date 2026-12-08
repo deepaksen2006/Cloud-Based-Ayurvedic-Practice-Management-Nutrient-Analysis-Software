@@ -6,7 +6,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.test import override_settings
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from apps.authentication.sessions import SessionRefreshToken as RefreshToken
 from .models import AgentRun, AssessmentResult, PatientProfile, WellnessPlan, FinalReport
 from .generation import profile_version
 from .tests import sample_payload, successful_agent_response
@@ -139,7 +139,7 @@ class DraftGenerationTests(APITestCase):
 
     def test_missing_expired_jwt_and_other_account_never_reveal_plan(self):
         from datetime import timedelta
-        from rest_framework_simplejwt.tokens import AccessToken
+        from apps.authentication.sessions import SessionAccessToken as AccessToken
         result, _ = self.generate()
         path = f"/api/agentic/plans/{result.data['id']}/"
         status_path = f"/api/agentic/generations/{self.payload['generation_id']}/"
@@ -185,7 +185,7 @@ class DraftGenerationTests(APITestCase):
         self.assertEqual(result.status_code, 201)
         self.assertNotIn("report_dir", engine.call_args.args[0]["runtime"])
 
-    def test_real_graph_vegan_allergy_and_intolerance_smoke(self):
+    def test_real_graph_vegan_peanut_constraints_fail_closed_when_catalog_is_insufficient(self):
         if os.getenv("RUN_AGENTIC_REAL_SMOKE") != "1":
             self.skipTest("Real graph smoke is opt-in.")
         from agent_engine.services.food_restrictions import matches_food_restriction
@@ -194,15 +194,23 @@ class DraftGenerationTests(APITestCase):
         payload = {**self.payload, "profile_version": saved.data["profile_version"]}
         result = self.client.post("/api/agentic/plans/", payload, format="json")
         self.assertEqual(result.status_code, 201, result.data)
-        self.assertTrue(result.data["draft_view_allowed"], result.data["validation"])
-        for day in result.data["diet_plan"]["days"]:
+        # Generic oil now has an unknown source for peanut allergy. The demo
+        # catalogue cannot meet every meal's calorie target after excluding it.
+        # Do not relax recipe certainty or nutrition bounds to force a result.
+        self.assertFalse(result.data["draft_view_allowed"])
+        self.assertEqual('FAIL', result.data['validation_status'])
+        self.assertIn('calorie', str(result.data['validation']['failed_checks']).lower())
+        self.assertIsNone(result.data['diet_plan'])
+        plan = WellnessPlan.objects.get(pk=result.data['id'])
+        for day in plan.diet_plan["days"]:
             for meal in day["meals"]:
                 for food in meal["foods"]:
                     self.assertEqual(food["diet_type"].lower(), "vegan")
                     for restriction in ("peanut", "milk", "brinjal", "egg", "honey"):
                         self.assertFalse(matches_food_restriction(food, restriction), food["food_name"])
         self.assertEqual(result.data["doctor_status"], "PENDING")
-        print("REAL_GRAPH_RESTRICTIONS_SMOKE vegan peanut-allergy milk-intolerance brinjal-avoidance passed database=in-memory")
+        self.assertEqual(409, self.client.get(f'/api/agentic/plans/{plan.pk}/draft-pdf/').status_code)
+        print("REAL_GRAPH_RESTRICTIONS_SMOKE constrained vegan catalog correctly blocked; no unsafe draft released database=in-memory")
 
     def test_real_graph_rag_and_orm_smoke(self):
         if os.getenv("RUN_AGENTIC_REAL_SMOKE") != "1":

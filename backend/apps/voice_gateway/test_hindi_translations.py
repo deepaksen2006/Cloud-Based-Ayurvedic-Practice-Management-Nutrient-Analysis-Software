@@ -10,9 +10,10 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.test import SimpleTestCase, override_settings
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from apps.authentication.sessions import SessionRefreshToken as RefreshToken
 
 from . import translations
 from .client import VoiceClient
@@ -130,6 +131,8 @@ print(count)
 @override_settings(DEBUG=True, VOICE_HINDI_TRANSLATION_PREVIEW=True, VOICE_GATEWAY_RATE="10000/min")
 class HindiGatewayTests(APITestCase):
     def setUp(self):
+        super().setUp()
+        cache.clear()
         self.review = pending_receipt_fixture(self)
         self.user = get_user_model().objects.create_user(username="hindi-synthetic",password="test")
         self.other = get_user_model().objects.create_user(username="hindi-other",password="test")

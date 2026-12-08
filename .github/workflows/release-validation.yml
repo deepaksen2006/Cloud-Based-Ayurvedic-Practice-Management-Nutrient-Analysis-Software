@@ -1,0 +1,94 @@
+name: Release validation (no deployment)
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-validation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        id: bootstrap-python
+        with:
+          python-version: '3.14.10'
+          architecture: x64
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
+        with:
+          distribution: microsoft
+          java-version: '17.0.21.0.2'
+      - name: Validate external repository references
+        shell: pwsh
+        env:
+          VOICE_REPOSITORY: ${{ vars.RELEASE_VOICE_REPOSITORY }}
+          VOICE_REF: ${{ vars.RELEASE_VOICE_REF }}
+          OCR_REPOSITORY: ${{ vars.RELEASE_OCR_REPOSITORY }}
+          OCR_REF: ${{ vars.RELEASE_OCR_REF }}
+        run: |
+          foreach ($prefix in @('VOICE', 'OCR')) {
+            $repository = [Environment]::GetEnvironmentVariable($prefix + '_REPOSITORY')
+            $revision = [Environment]::GetEnvironmentVariable($prefix + '_REF')
+            if ($repository -and ($revision -notmatch '^[0-9a-f]{40}$')) {
+              throw 'External repositories require immutable reviewed commit references.'
+            }
+          }
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: vars.RELEASE_VOICE_REPOSITORY != '' && vars.RELEASE_VOICE_REF != ''
+        with:
+          repository: ${{ vars.RELEASE_VOICE_REPOSITORY }}
+          ref: ${{ vars.RELEASE_VOICE_REF }}
+          path: build/external-voice
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: vars.RELEASE_OCR_REPOSITORY != '' && vars.RELEASE_OCR_REF != ''
+        with:
+          repository: ${{ vars.RELEASE_OCR_REPOSITORY }}
+          ref: ${{ vars.RELEASE_OCR_REF }}
+          path: build/external-ocr
+          persist-credentials: false
+      - name: Provision patched runtimes and hash-locked tooling
+        shell: pwsh
+        env:
+          BOOTSTRAP_PYTHON: ${{ steps.bootstrap-python.outputs.python-path }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          & $env:BOOTSTRAP_PYTHON -m scripts.release.provision --out ('build/phase7-provision-' + $env:RUN_ID)
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run mandatory release gates
+        shell: pwsh
+        env:
+          PG_BIN: ${{ vars.RELEASE_PG_BIN }}
+          TESSERACT: ${{ vars.RELEASE_TESSERACT }}
+          RAG_INDEX: ${{ vars.RELEASE_RAG_INDEX }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          $runtimePath = 'build/phase7-provision-' + $env:RUN_ID + '/provisioned.json'
+          $runtime = Get-Content -LiteralPath $runtimePath -Raw | ConvertFrom-Json
+          $gateArgs = @('-m', 'scripts.release.ci', '--out', ('build/phase7-ci-' + $env:RUN_ID), '--pg-bin', $env:PG_BIN,
+            '--ocr-python', $runtime.ocr_python, '--worker-python', $runtime.worker_python)
+          if (Test-Path -LiteralPath 'build/external-voice') { $gateArgs += @('--voice-source', 'build/external-voice') }
+          if (Test-Path -LiteralPath 'build/external-ocr') { $gateArgs += @('--ocr-source', 'build/external-ocr') }
+          if ($env:TESSERACT) { $gateArgs += @('--tesseract', $env:TESSERACT) }
+          if ($env:RAG_INDEX) { $gateArgs += @('--rag-index', $env:RAG_INDEX) }
+          & $runtime.tools_python @gateArgs
+          exit $LASTEXITCODE
+      - name: Show gate decision
+        if: always()
+        shell: pwsh
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          $decision = 'build/phase7-ci-' + $env:RUN_ID + '/release-gate.json'
+          if (Test-Path -LiteralPath $decision) { Get-Content -LiteralPath $decision }
+          else { Write-Output 'Release gate incomplete: no valid decision was produced.'; exit 1 }
+      # No upload of private model/database/test-credential directories and no
+      # signing secrets in PR jobs. Branch protection must require this job.

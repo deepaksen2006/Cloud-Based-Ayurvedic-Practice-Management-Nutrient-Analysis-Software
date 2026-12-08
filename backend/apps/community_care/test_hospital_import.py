@@ -12,7 +12,7 @@ from django.core.management.base import CommandError
 from django.test import override_settings
 from rest_framework.exceptions import PermissionDenied, ValidationError as ApiValidationError
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from apps.authentication.sessions import SessionRefreshToken as RefreshToken
 
 from apps.doctors.models import DoctorProfile
 from apps.consultations.models import Consultation

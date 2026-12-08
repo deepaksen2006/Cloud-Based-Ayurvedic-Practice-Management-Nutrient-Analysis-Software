@@ -25,7 +25,8 @@ sealed class PatientProfileLoadResult {
 class PatientProfileRepository(
     private val api: ProfileApi,
     private val accessTokenProvider: () -> String?,
-    private val cache: PatientProfileCache
+    private val cache: PatientProfileCache,
+    private val sessionValid: () -> Boolean = { true }
 ) : PatientProfileGateway {
     constructor(
         api: ProfileApi,
@@ -34,11 +35,12 @@ class PatientProfileRepository(
     ) : this(
         api = api,
         accessTokenProvider = accessTokenProvider,
-        cache = SharedPreferencesPatientProfileCache(context)
+        cache = SharedPreferencesPatientProfileCache(context),
+        sessionValid = profileSessionGuard(context)
     )
 
     override suspend fun loadProfile(): PatientProfileLoadResult {
-        if (accessTokenProvider().isNullOrBlank()) {
+        if (!sessionValid() || accessTokenProvider().isNullOrBlank()) {
             return PatientProfileLoadResult.Error(
                 AgenticApiErrorType.AuthenticationRequired,
                 "Sign in to sync your profile."
@@ -46,6 +48,7 @@ class PatientProfileRepository(
         }
         return try {
             val response = api.profile()
+            if (!sessionValid()) return PatientProfileLoadResult.Error(AgenticApiErrorType.AuthenticationRequired, "Patient session changed. Reopen the profile.")
             if (response.isSuccessful) {
                 val body = response.body()
                     ?: return cachedLoad("The server returned an empty profile.")
@@ -72,7 +75,7 @@ class PatientProfileRepository(
     }
 
     override suspend fun saveProfile(profile: StoredPatientProfile): AgenticApiResult<StoredPatientProfile> {
-        if (accessTokenProvider().isNullOrBlank()) {
+        if (!sessionValid() || accessTokenProvider().isNullOrBlank()) {
             return AgenticApiResult.Error(
                 AgenticApiErrorType.AuthenticationRequired,
                 "Sign in before saving your health profile."
@@ -80,6 +83,7 @@ class PatientProfileRepository(
         }
         return try {
             val response = api.putProfile(profile.toDto())
+            if (!sessionValid()) return AgenticApiResult.Error(AgenticApiErrorType.AuthenticationRequired, "Patient session changed. Reopen the profile.")
             if (response.isSuccessful) {
                 val saved = response.body()?.toStoredProfile() ?: return AgenticApiResult.Error(
                     AgenticApiErrorType.Parse,
@@ -99,7 +103,8 @@ class PatientProfileRepository(
         }
     }
 
-    private fun cachedLoad(message: String): PatientProfileLoadResult.Cache {
+    private fun cachedLoad(message: String): PatientProfileLoadResult {
+        if (!sessionValid()) return PatientProfileLoadResult.Error(AgenticApiErrorType.AuthenticationRequired, "Patient session changed. Reopen the profile.")
         return PatientProfileLoadResult.Cache(cache.current(), message)
     }
 }
@@ -117,10 +122,18 @@ class LocalPatientProfileRepository(
     }
 
     override suspend fun saveProfile(profile: StoredPatientProfile): AgenticApiResult<StoredPatientProfile> {
-        val localProfile = profile.withEmptyLists()
+        val localProfile = profile
         cache.save(localProfile)
         return AgenticApiResult.Success(localProfile)
     }
+}
+
+private fun profileSessionGuard(context: Context): () -> Boolean {
+    val app = context.applicationContext
+    val owner = PatientSession.currentKey(app)
+    val store = com.example.vedaahar.network.AuthTokenStore(app)
+    val epoch = store.sessionEpoch()
+    return { owner != null && owner == PatientSession.currentKey(app) && epoch == store.sessionEpoch() }
 }
 
 interface PatientProfileCache {

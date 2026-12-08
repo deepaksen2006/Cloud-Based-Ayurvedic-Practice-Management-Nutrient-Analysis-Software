@@ -22,7 +22,7 @@ from django.utils import timezone
 from PIL import Image
 from pypdf import PdfWriter
 from rest_framework.test import APIClient
-from rest_framework_simplejwt.tokens import AccessToken
+from apps.authentication.sessions import SessionAccessToken as AccessToken
 
 from ..errors import DocumentError
 from ..models import MedicalDocument, DocumentProcessingAttempt, DocumentReview, UploadIdempotencyBinding

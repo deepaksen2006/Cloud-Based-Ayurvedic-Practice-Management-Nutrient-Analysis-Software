@@ -57,7 +57,9 @@ data class PatientProfileUiState(
     val saving: Boolean = false,
     val syncMessage: String? = null,
     val saveError: String? = null,
-    val serverSynced: Boolean = false
+    val serverSynced: Boolean = false,
+    val knownListFields: Set<PatientProfileField> = emptySet(),
+    val pendingListValues: Map<PatientProfileField, String> = emptyMap()
 ) {
     val errors: Map<PatientProfileField, String> = PatientProfileValidators.validate(this)
     val requiredFields: List<PatientProfileField> = listOf(
@@ -191,7 +193,7 @@ class PatientProfileViewModel(
                 PatientProfileField.MedicationRestrictions -> state.copy(medicationRestrictions = addUnique(state.medicationRestrictions, sanitized), touchedFields = touched, saveError = null)
                 PatientProfileField.DoctorRestrictions -> state.copy(doctorRestrictions = addUnique(state.doctorRestrictions, sanitized), touchedFields = touched, saveError = null)
                 else -> state
-            }
+            }.copy(knownListFields = state.knownListFields + field)
         }
     }
 
@@ -208,8 +210,17 @@ class PatientProfileViewModel(
                 PatientProfileField.MedicationRestrictions -> state.copy(medicationRestrictions = state.medicationRestrictions - value, touchedFields = touched, saveError = null)
                 PatientProfileField.DoctorRestrictions -> state.copy(doctorRestrictions = state.doctorRestrictions - value, touchedFields = touched, saveError = null)
                 else -> state
-            }
+            }.copy(knownListFields = state.knownListFields + field)
         }
+    }
+
+    fun confirmNoneRecorded(field: PatientProfileField) {
+        if (_uiState.value.valueFor(field).isNotBlank() || !_uiState.value.pendingListValues[field].isNullOrBlank()) return
+        _uiState.update { it.copy(knownListFields = it.knownListFields + field) }
+    }
+
+    fun updatePendingListValue(field: PatientProfileField, value: String) {
+        _uiState.update { it.copy(pendingListValues = it.pendingListValues + (field to value)) }
     }
 
     fun submit(): Boolean {
@@ -226,6 +237,9 @@ class PatientProfileViewModel(
     }
 
     fun saveProfile(onSaved: (String) -> Unit) {
+        // Saving must not discard a typed allergy just because Add was not tapped.
+        _uiState.value.pendingListValues.forEach { (field, value) -> addListValue(field, value) }
+        _uiState.update { it.copy(pendingListValues = emptyMap()) }
         if (!submit()) return
         val profile = _uiState.value.toStoredProfile()
         _uiState.update { it.copy(saving = true, saveError = null, syncMessage = null) }
@@ -315,7 +329,12 @@ private fun StoredPatientProfile.toUiState(
         saving = saving,
         syncMessage = syncMessage,
         saveError = saveError,
-        serverSynced = serverSynced
+        serverSynced = serverSynced,
+        knownListFields = mapOf(PatientProfileField.Allergies to allergies, PatientProfileField.FoodIntolerances to foodIntolerances,
+            PatientProfileField.FoodsToAvoid to foodsToAvoid, PatientProfileField.HealthConditions to healthConditions,
+            PatientProfileField.MedicineAllergies to medicineAllergies, PatientProfileField.CurrentMedicines to currentMedicines,
+            PatientProfileField.MedicationRestrictions to medicationRestrictions, PatientProfileField.DoctorRestrictions to doctorRestrictions)
+            .filterValues { it != null }.keys
     )
 }
 

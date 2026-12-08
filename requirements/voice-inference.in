@@ -1,0 +1,8 @@
+# Existing worker versions; resolution must succeed before qualification.
+numpy==2.5.4
+torch==2.14.1
+torchaudio==2.11.0
+transformers==5.20.1
+faster-whisper==1.2.1
+soundfile==0.14.0
+sounddevice==0.5.6

@@ -1233,6 +1233,7 @@ private fun ProfileTabContent(
         letterSpacing = 2.sp
     )
     LogoutActionButton(onClick = { showLogoutDialog = true })
+    com.example.vedaahar.auth.SessionSecurityControls(onSignedOut=onLogout)
 }
 
 @Composable

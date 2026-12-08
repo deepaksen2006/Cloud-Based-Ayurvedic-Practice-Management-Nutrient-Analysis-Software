@@ -17,4 +17,10 @@ interface AuthApi {
 
     @POST("api/auth/token/refresh/")
     suspend fun refresh(@Body request: TokenRefreshRequest): Response<TokenRefreshResponse>
+
+}
+
+interface SessionLogoutApi {
+    @POST("api/auth/logout/")
+    suspend fun logout(@Body request: TokenRefreshRequest): Response<Unit>
 }

@@ -3,10 +3,13 @@ from __future__ import annotations
 from django.shortcuts import get_object_or_404
 from django.contrib.auth import get_user_model
 from django.db import transaction
+from django.db.models import F
 from rest_framework import permissions, status
 from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.renderers import BaseRenderer, JSONRenderer
+from rest_framework import serializers as request_serializers
 
 from agent_engine.contracts import AgentEngineInputError
 from apps.agentic_reports.assessment_sync import persist_assessment
@@ -40,6 +43,7 @@ from apps.agentic_reports.services import (
     finalize_report,
     record_doctor_review,
 )
+from .review_integrity import approval_is_current, report_fingerprint, verified_doctor
 
 
 def _is_verified_doctor(user) -> bool:
@@ -47,7 +51,7 @@ def _is_verified_doctor(user) -> bool:
         user
         and user.is_authenticated
         and hasattr(user, "doctor_profile")
-        and user.doctor_profile.is_verified
+        and user.is_active and verified_doctor(user.doctor_profile)
     )
 
 
@@ -64,7 +68,9 @@ def _doctor_queryset():
         WellnessPlan.objects.select_related(
             "assessment", "agent_run", "user", "parent_plan", "assignment"
         )
-        .filter(doctor_status=DoctorReviewStatus.PENDING)
+        .filter(doctor_status=DoctorReviewStatus.PENDING,
+                assignment__patient_profile__user_id=F('user_id'), assignment__ended_at__isnull=True)
+        .exclude(revisions__isnull=False)
         .order_by("-created_at")
     )
 
@@ -106,14 +112,26 @@ class DoctorAssignmentListCreateView(APIView):
         ).order_by("-created_at")
         return Response(DoctorAssignmentSerializer(assignments, many=True).data)
 
+    @transaction.atomic
     def post(self, request):
         serializer = DoctorAssignmentSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+        get_user_model().objects.select_for_update().get(pk=serializer.validated_data['patient_profile'].user_id)
+        from apps.doctors.models import DoctorProfile
+        doctor = DoctorProfile.objects.select_for_update().get(pk=serializer.validated_data['doctor'].pk)
+        if not verified_doctor(doctor):
+            raise PermissionDenied('The assigned doctor is no longer verified.')
         assignment = serializer.save()
-        WellnessPlan.objects.filter(
-            user=assignment.patient_profile.user,
-            assignment__isnull=True,
-        ).update(assignment=assignment)
+        if assignment.active and assignment.ended_at is None:
+            for plan in WellnessPlan.objects.select_for_update(of=('self',)).filter(
+                user=assignment.patient_profile.user, assignment__isnull=True,
+                doctor_status=DoctorReviewStatus.PENDING, doctor_reviews__isnull=True,
+            ):
+                was_bound = bool(plan.content_fingerprint and plan.content_fingerprint == report_fingerprint(plan))
+                plan.assignment = assignment
+                if was_bound:
+                    plan.content_fingerprint = report_fingerprint(plan)
+                plan.save(update_fields=['assignment', 'content_fingerprint', 'updated_at'])
         return Response(
             DoctorAssignmentSerializer(assignment).data,
             status=status.HTTP_201_CREATED,
@@ -158,6 +176,8 @@ def _get_plan_for_user_or_doctor(request, pk: int) -> WellnessPlan:
         and plan.assignment_id
         and plan.assignment.doctor_id == request.user.doctor_profile.id
         and plan.assignment.active
+        and plan.assignment.ended_at is None
+        and plan.assignment.patient_profile.user_id == plan.user_id
     ):
         return plan
     raise NotFound("Plan not found.")
@@ -172,6 +192,8 @@ def _get_plan_for_verified_doctor(request, pk: int) -> WellnessPlan:
         ).filter(
             assignment__doctor=request.user.doctor_profile,
             assignment__active=True,
+            assignment__ended_at__isnull=True,
+            assignment__patient_profile__user_id=F('user_id'),
         ),
         pk=pk,
     )
@@ -258,8 +280,11 @@ class DoctorPlanDetailView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request, pk: int):
+        from apps.doctors.reports import DoctorReportDetailSerializer
         plan = _get_plan_for_verified_doctor(request, pk)
-        return Response(WellnessPlanSerializer(plan, context={"request": request}).data)
+        response = Response(DoctorReportDetailSerializer(plan, context={"request": request}).data)
+        response['Cache-Control'] = 'private, no-store'
+        return response
 
 
 class DoctorApprovePlanView(APIView):
@@ -275,6 +300,9 @@ class DoctorApprovePlanView(APIView):
             decision=DoctorReviewStatus.APPROVED,
             feedback=serializer.validated_data.get("feedback", ""),
             comments=serializer.validated_data.get("comments", ""),
+            expected_version=serializer.validated_data['version'],
+            expected_content_fingerprint=serializer.validated_data['content_fingerprint'],
+            acknowledge_warnings=serializer.validated_data['acknowledge_warnings'],
         )
         plan.refresh_from_db()
         return Response(
@@ -292,27 +320,18 @@ class DoctorRequestChangesView(APIView):
         plan = _get_plan_for_verified_doctor(request, pk)
         serializer = DoctorChangesRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        review = record_doctor_review(
-            wellness_plan=plan,
-            doctor=request.user.doctor_profile,
-            decision=DoctorReviewStatus.CHANGES_REQUESTED,
-            feedback=serializer.validated_data["feedback"],
-            comments=serializer.validated_data.get("comments", ""),
-        )
-        revision_validation = {
-            **(plan.validation or {}),
-            "status": "REVIEW_REQUIRED",
-            "doctor_feedback": serializer.validated_data["feedback"],
-            "revision_source": "doctor_changes_requested",
-        }
         revision = create_plan_revision(
-            parent_plan=plan,
-            validation=revision_validation,
-            workflow_status="PENDING_DOCTOR_REVIEW",
+            parent_plan=plan, doctor=request.user.doctor_profile,
+            expected_version=serializer.validated_data['version'],
+            expected_content_fingerprint=serializer.validated_data['content_fingerprint'],
+            feedback=serializer.validated_data['feedback'],
+            comments=serializer.validated_data.get('comments', ''),
+            diet_plan=serializer.validated_data.get('diet_plan'),
+            lifestyle_plan=serializer.validated_data.get('lifestyle_plan'),
         )
         return Response(
             {
-                "review": DoctorReviewSerializer(review).data,
+                "review": DoctorReviewSerializer(revision.origin_review).data,
                 "revision": WellnessPlanSerializer(revision, context={"request": request}).data,
             },
             status=status.HTTP_201_CREATED,
@@ -332,6 +351,8 @@ class DoctorRejectPlanView(APIView):
             decision=DoctorReviewStatus.REJECTED,
             feedback=serializer.validated_data.get("feedback", ""),
             comments=serializer.validated_data.get("comments", ""),
+            expected_version=serializer.validated_data['version'],
+            expected_content_fingerprint=serializer.validated_data['content_fingerprint'],
         )
         plan.refresh_from_db()
         return Response(
@@ -342,32 +363,58 @@ class DoctorRejectPlanView(APIView):
         )
 
 
+class ApprovedPDFRenderer(BaseRenderer):
+    media_type = 'application/pdf'
+    format = 'pdf'
+    charset = None
+
+    def render(self, data, accepted_media_type=None, renderer_context=None):
+        return data if isinstance(data, bytes) else JSONRenderer().render(data)
+
+
+class ApprovedReportQuery(request_serializers.Serializer):
+    version = request_serializers.IntegerField(min_value=1, required=False)
+    content_fingerprint = request_serializers.RegexField(r'^[0-9a-f]{64}$', required=False)
+
+    def validate(self, attrs):
+        if ('version' in attrs) != ('content_fingerprint' in attrs):
+            raise ValidationError('Supply version and content_fingerprint together.')
+        return attrs
+
+
 class AgenticPlanReportView(APIView):
     permission_classes = [permissions.IsAuthenticated]
+    renderer_classes = [ApprovedPDFRenderer, JSONRenderer]
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        # Authentication/permission/validation errors are always JSON, including
+        # when a caller requested a PDF. They must never masquerade as a document.
+        if isinstance(response, Response):
+            request.accepted_renderer = JSONRenderer()
+            request.accepted_media_type = 'application/json'
+        response = super().finalize_response(request, response, *args, **kwargs)
+        response['Cache-Control'] = 'private, no-store, max-age=0'
+        response['Pragma'] = 'no-cache'
+        response['X-Content-Type-Options'] = 'nosniff'
+        return response
 
     def get(self, request, pk: int):
-        plan = _get_plan_for_user_or_doctor(request, pk)
-        if plan.doctor_status != DoctorReviewStatus.APPROVED:
-            return Response(
-                {
-                    "detail": "Final report is not available until doctor approval is complete.",
-                    "doctor_status": plan.doctor_status,
-                },
-                status=status.HTTP_409_CONFLICT,
-            )
-        report = getattr(plan, "final_report_record", None)
-        if report is None:
-            report = finalize_report(
-                wellness_plan=plan,
-                report_path=f"agentic://wellness-plans/{plan.id}/final-report",
-                metadata={
-                    "plan_id": plan.id,
-                    "version": plan.version,
-                    "lineage_id": str(plan.lineage_id),
-                    "workflow_status": plan.workflow_status,
-                },
-            )
-        return Response(FinalReportSerializer(report, context={"request": request}).data)
+        from django.http import HttpResponse
+        from .approved_pdf import approved_metadata, approved_pdf
+        query = ApprovedReportQuery(data=request.query_params)
+        query.is_valid(raise_exception=True)
+        expected = query.validated_data
+        if request.accepted_renderer.format == 'json':
+            report = approved_metadata(request.user, pk, expected.get('version'), expected.get('content_fingerprint'))
+            return Response(FinalReportSerializer(report, context={'request':request}).data)
+        artifact = approved_pdf(request.user, pk, expected.get('version'), expected.get('content_fingerprint'))
+        response = HttpResponse(artifact.data, content_type='application/pdf')
+        response['Content-Disposition'] = f'attachment; filename="VedAmrit-Approved-Plan-{artifact.plan_id}-v{artifact.version}.pdf"'
+        response['X-Report-Version'] = str(artifact.version)
+        response['X-Report-Content-SHA256'] = artifact.content_fingerprint
+        response['X-Report-PDF-SHA256'] = artifact.pdf_sha256
+        response['X-Report-Review-ID'] = str(artifact.review_id)
+        return response
 
 
 class AgenticPlanDraftPdfView(APIView):

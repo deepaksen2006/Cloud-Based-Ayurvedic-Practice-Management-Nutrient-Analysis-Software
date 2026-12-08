@@ -20,7 +20,8 @@ data class PendingPdfPicker(val ownerHash: String, val record: DownloadedDraft, 
 
 fun newPdfExportName(record: DownloadedDraft): String {
     require(record.planId > 0 && record.planVersion > 0)
-    return "VedAmrit_Diet_Plan_${record.planId}_v${record.planVersion}_${System.currentTimeMillis()}_${UUID.randomUUID().toString().replace("-", "").take(8)}.pdf"
+    val kind = if (record.approved) "Approved_" else ""
+    return "VedAmrit_${kind}Diet_Plan_${record.planId}_v${record.planVersion}_${System.currentTimeMillis()}_${UUID.randomUUID().toString().replace("-", "").take(8)}.pdf"
 }
 
 fun createPdfDocumentIntent(displayName: String): Intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
@@ -29,16 +30,18 @@ fun createPdfDocumentIntent(displayName: String): Intent = Intent(Intent.ACTION_
 
 /** Public files outlive app/account sessions. Only the in-app references are patient-scoped. */
 class PublicPdfDownloads(private val context: Context, private val owner: String,
+                         private val approvedReports: Boolean = false,
                          private val currentOwner: () -> String? = { PatientSession.currentKey(context) }) {
     private val resolver get() = context.contentResolver
     private val gson = Gson()
     private fun requireOwner() = check(currentOwner() == owner) { "Patient changed. No report was exported for the new account." }
+    private val preferencesName get() = if (approvedReports) "public_approved_pdf" else "public_draft_pdf"
 
     fun latest(): PublicPdfExport? {
         requireOwner()
         return runCatching {
-            val raw = PatientSession.preferences(context, "public_draft_pdf", owner)?.getString("latest", null) ?: return null
-            gson.fromJson(raw, PublicPdfExport::class.java).takeIf { Uri.parse(it.uri).scheme == "content" }
+            val raw = PatientSession.preferences(context, preferencesName, owner)?.getString("latest", null) ?: return null
+            gson.fromJson(raw, PublicPdfExport::class.java).takeIf { Uri.parse(it.uri).scheme == "content" && it.record.approved == approvedReports }
         }.getOrNull()
     }
 
@@ -91,12 +94,14 @@ class PublicPdfDownloads(private val context: Context, private val owner: String
 
     private fun save(record: DownloadedDraft, data: ByteArray, name: String, destination: PendingPdfDestination,
                      inDownloads: Boolean, authorize: () -> Unit): PublicPdfExport {
+        require(record.approved == approvedReports) { "Approved and draft exports are separate." }
+        if (approvedReports) require(pdfSha256(data) == record.pdfSha256) { "Approved PDF integrity check failed." }
         val guard = { requireOwner(); authorize() }
         val uri = publishVerifiedPdf(data, name, destination, guard)
         try {
             guard()
             val result = PublicPdfExport(record, uri, name, inDownloads)
-            check(PatientSession.preferences(context, "public_draft_pdf", owner)!!.edit()
+            check(PatientSession.preferences(context, preferencesName, owner)!!.edit()
                 .putString("latest", gson.toJson(result)).commit()) { "Could not save the export reference." }
             guard()
             return result
@@ -111,7 +116,7 @@ class PublicPdfDownloads(private val context: Context, private val owner: String
         val uri = checkedUri(exported)
         val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/pdf")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        intent.clipData = ClipData.newRawUri("VedAmrit draft PDF", uri)
+        intent.clipData = ClipData.newRawUri(if (approvedReports) "VedAmrit approved PDF" else "VedAmrit draft PDF", uri)
         return try {
             requireOwner(); authorize(); context.startActivity(intent)
             "Opened PDF."
@@ -123,7 +128,7 @@ class PublicPdfDownloads(private val context: Context, private val owner: String
         val uri = checkedUri(exported)
         val send = Intent(Intent.ACTION_SEND).setType("application/pdf").putExtra(Intent.EXTRA_STREAM, uri)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        send.clipData = ClipData.newRawUri("VedAmrit draft PDF", uri)
+        send.clipData = ClipData.newRawUri(if (approvedReports) "VedAmrit approved PDF" else "VedAmrit draft PDF", uri)
         val chooser = Intent.createChooser(send, "Share PDF")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
         chooser.clipData = send.clipData
@@ -134,8 +139,15 @@ class PublicPdfDownloads(private val context: Context, private val owner: String
     }
 
     private fun checkedUri(exported: PublicPdfExport): Uri {
+        check(exported.record.approved == approvedReports) { "Wrong report export kind." }
         val uri = Uri.parse(exported.uri)
         check(uri.scheme == "content") { "Invalid export URI." }
+        if (approvedReports) {
+            val data = resolver.openInputStream(uri)?.use { readBoundedPdf(it) }
+            check(data != null && data.size <= DraftPdfRepository.MAX_BYTES && pdfSha256(data) == exported.record.pdfSha256) {
+                "Public approved PDF changed. Download it again."
+            }
+        }
         val valid = resolver.openInputStream(uri)?.use { input ->
             val prefix = ByteArray(5)
             var offset = 0

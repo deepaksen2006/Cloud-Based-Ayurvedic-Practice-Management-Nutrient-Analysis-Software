@@ -3,6 +3,7 @@ package com.example.vedaahar.profile
 import android.content.Context
 import com.example.vedaahar.network.PatientSession
 import com.example.vedaahar.PatientProfileUiState
+import com.example.vedaahar.PatientProfileField
 import org.json.JSONArray
 
 object PatientProfileStore {
@@ -105,6 +106,8 @@ object PatientProfileStore {
 }
 
 fun PatientProfileUiState.toStoredProfile(): StoredPatientProfile {
+    fun recorded(field: PatientProfileField, values: List<String>): List<String>? =
+        values.takeIf { it.isNotEmpty() || field in knownListFields }
     return StoredPatientProfile(
         fullName = fullName,
         age = age,
@@ -114,14 +117,14 @@ fun PatientProfileUiState.toStoredProfile(): StoredPatientProfile {
         dietaryPreference = dietaryPreference,
         goal = goal,
         activityLevel = activityLevel,
-        allergies = allergies,
-        foodIntolerances = foodIntolerances,
-        foodsToAvoid = foodsToAvoid,
-        healthConditions = healthConditions,
-        medicineAllergies = medicineAllergies,
-        currentMedicines = currentMedicines,
-        medicationRestrictions = medicationRestrictions,
-        doctorRestrictions = doctorRestrictions,
+        allergies = recorded(PatientProfileField.Allergies, allergies),
+        foodIntolerances = recorded(PatientProfileField.FoodIntolerances, foodIntolerances),
+        foodsToAvoid = recorded(PatientProfileField.FoodsToAvoid, foodsToAvoid),
+        healthConditions = recorded(PatientProfileField.HealthConditions, healthConditions),
+        medicineAllergies = recorded(PatientProfileField.MedicineAllergies, medicineAllergies),
+        currentMedicines = recorded(PatientProfileField.CurrentMedicines, currentMedicines),
+        medicationRestrictions = recorded(PatientProfileField.MedicationRestrictions, medicationRestrictions),
+        doctorRestrictions = recorded(PatientProfileField.DoctorRestrictions, doctorRestrictions),
         pregnancyInformation = pregnancyInformation
     )
 }

@@ -133,7 +133,14 @@ class DoctorAdmin(VerifiedRecordAdmin):
     list_display = ("id", "full_name", "bams_registration_number", "registration_council", "verification_status", "is_active", "revision")
     list_filter = ("verification_status", "is_active", "specialization")
     search_fields = ("full_name", "bams_registration_number", "registration_council", "email")
-    readonly_fields = VerifiedRecordAdmin.readonly_fields + ("is_verified",)
+    exclude = ('degree_certificate',)
+    readonly_fields = VerifiedRecordAdmin.readonly_fields + ('is_verified', 'credential_sha256', 'private_credential')
+
+    @admin.display(description='Private credential')
+    def private_credential(self, obj):
+        if not obj or not obj.credential_sha256:
+            return 'No private credential submitted. Review trusted external evidence or request resubmission.'
+        return format_html('<a href="/api/doctors/{}/credential/">Download submitted credential (authorized verifier only)</a>', obj.pk)
 
     def get_readonly_fields(self, request, obj=None):
         return self.readonly_fields + (("user", "is_online") if obj else ("is_online",))

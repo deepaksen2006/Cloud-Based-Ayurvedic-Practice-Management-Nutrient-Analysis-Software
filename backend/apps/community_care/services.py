@@ -1,4 +1,5 @@
 from django.core.exceptions import ValidationError as ModelValidationError
+from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
@@ -12,6 +13,18 @@ from .permissions import can_verify, doctor_scope, hospital_scope, is_directory_
 class Conflict(APIException):
     status_code = 409
     default_detail = "The record changed. Reload it before retrying."
+
+
+def lock_doctor_accounts(pk, actor=None, linked_user_id=None):
+    """Match report review's account-before-doctor order, including audit FKs.
+
+    An edit holding DoctorProfile before its actor's User row can deadlock with
+    report review: review holds User and waits for DoctorProfile while the edit's
+    deferred audit foreign key waits for User at commit.
+    """
+    account = DoctorProfile.objects.filter(pk=pk).values_list('user_id', flat=True).first() if pk else None
+    identities = {account, getattr(actor, 'pk', None), linked_user_id} - {None}
+    list(get_user_model().objects.select_for_update().filter(pk__in=identities).order_by('pk'))
 
 
 def checked_save(record, actor, *, action=None, reason=""):
@@ -72,6 +85,8 @@ def create_doctor(actor, values, *, hospital_id=None, user=None, consultation_mo
 @transaction.atomic
 def update_record(actor, model, pk, values, *, expected_revision=None):
     scope = hospital_scope(actor, write=True) if model is Hospital else doctor_scope(actor, write=True)
+    if model is DoctorProfile:
+        lock_doctor_accounts(pk, actor)
     record = get_object_or_404(model.objects.select_for_update(), pk__in=scope.values("pk"), pk=pk)
     if expected_revision is not None:
         check_revision(record, expected_revision)
@@ -92,6 +107,7 @@ def update_record(actor, model, pk, values, *, expected_revision=None):
 @transaction.atomic
 def link_doctor_user(actor, pk, user, expected_revision, reason):
     require_directory_admin(actor)
+    lock_doctor_accounts(pk, actor, user.pk)
     record = get_object_or_404(DoctorProfile.objects.select_for_update(), pk=pk)
     check_revision(record, expected_revision)
     if record.user_id is not None:
@@ -112,6 +128,8 @@ def submission_errors(record):
         errors = {}
         if not record.registration_council.strip():
             errors["registration_council"] = "Identify the issuing council for credential review."
+        if not record.registration_jurisdiction.strip():
+            errors['registration_jurisdiction'] = 'Identify the registration country/state/jurisdiction for credential review.'
         if not record.qualifications:
             errors["qualifications"] = "Provide qualifications for credential review."
         if errors:
@@ -131,6 +149,8 @@ def transition(actor, model, pk, action, expected_revision, reason, *, credentia
         if not can_verify(actor):
             raise PermissionDenied("Only an explicitly authorized VedAmrit verifier may make verification decisions.")
         scope = model.objects.all()
+    if model is DoctorProfile:
+        lock_doctor_accounts(pk, actor)
     record = get_object_or_404(model.objects.select_for_update(), pk__in=scope.values("pk"), pk=pk)
     check_revision(record, expected_revision)
     reason = reason.strip()
@@ -161,6 +181,9 @@ def transition(actor, model, pk, action, expected_revision, reason, *, credentia
         review.is_valid(raise_exception=True)
         record._care_audit_details = {"credential_review": {
             **review.validated_data, "protocol": "doctor-credentials-v1",
+            'registration_jurisdiction': record.registration_jurisdiction,
+            'credential_sha256': record.credential_sha256,
+            'reviewed_revision': record.revision,
         }}
     elif credential_review is not None:
         raise ValidationError({"credential_review": "Credential review is only accepted for a doctor VERIFY decision."})

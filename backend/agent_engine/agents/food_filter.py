@@ -1,6 +1,6 @@
 from typing import Any
 
-from agent_engine.services.food_restrictions import matches_food_restriction
+from agent_engine.services.food_restrictions import matches_food_restriction, ingredient_uncertainty, restriction_terms
 from agent_engine.agents.food_retrieval import DAIRY_KEYWORDS, NON_VEG_KEYWORDS
 
 
@@ -35,6 +35,8 @@ class FoodFilter:
         )
         foods_to_avoid += self._normalize_list(patient_profile.get("food_intolerances", []))
         foods_to_avoid += self._normalize_list(patient_profile.get("food_exclusions", []))
+        foods_to_avoid += self._normalize_list(patient_profile.get("doctor_restrictions", []))
+        foods_to_avoid += self._normalize_list(patient_profile.get("medication_restrictions", []))
 
         allowed_foods = []
         excluded_foods = []
@@ -66,6 +68,10 @@ class FoodFilter:
         allergies: list[str],
         foods_to_avoid: list[str],
     ) -> str | None:
+
+        if (allergies or foods_to_avoid or dietary_preference in ('vegetarian', 'vegan')) and ingredient_uncertainty(
+                food, peanut=any('peanut' in restriction_terms(a) for a in allergies)):
+            return "Ingredient composition is uncertain; review the recipe before recommendation"
 
         # --------------------------------------------------
         # 1. DIETARY PREFERENCE

@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+  # Python locks are updated together through reviewed uv resolution and gates;
+  # do not let separate bots silently rewrite critical constraints/lock hashes.

@@ -12,7 +12,7 @@ from django.core.management.base import CommandError
 from django.test import SimpleTestCase, override_settings
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from apps.authentication.sessions import SessionRefreshToken as RefreshToken
 
 from . import services
 from .geocoding import MapTilerClient, GeocodingError, features, geocode_hospital, query_details, snapshot

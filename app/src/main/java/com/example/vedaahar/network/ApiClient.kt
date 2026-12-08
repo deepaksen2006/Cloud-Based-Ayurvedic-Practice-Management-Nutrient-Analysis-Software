@@ -31,14 +31,18 @@ object ApiClient {
     }
 
     fun <T> createAuthApiService(baseUrl: String, service: Class<T>): T {
+        ApiTransportPolicy.validateBase(baseUrl,!BuildConfig.DEBUG)
         val client = OkHttpClient.Builder()
+            .addInterceptor(ApiTransportPolicy(baseUrl,!BuildConfig.DEBUG))
+            .followRedirects(false)
+            .followSslRedirects(false)
             .withDebugApiConnection(baseUrl)
             .withBookingIsolation()
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(if (service == HospitalDiscoveryApi::class.java) 80 else 30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
             .apply {
-                if (service == AuthApi::class.java) {
+                if (service == AuthApi::class.java || service == SessionLogoutApi::class.java || service == com.example.vedaahar.doctor.data.DoctorAuthApi::class.java) {
                     // One bounded attempt. Auth requests must neither follow a
                     // redirect carrying refresh credentials nor retry an outage.
                     connectTimeout(5, TimeUnit.SECONDS)
@@ -67,15 +71,21 @@ object ApiClient {
         expectedPatientKey: String? = null,
         requestGuard: (() -> Boolean)? = null
     ): T {
+        ApiTransportPolicy.validateBase(baseUrl,!BuildConfig.DEBUG)
         val authApi = createAuthApi(baseUrl)
         val client = OkHttpClient.Builder()
+            .addInterceptor(ApiTransportPolicy(baseUrl,!BuildConfig.DEBUG))
+            .followRedirects(false)
+            .followSslRedirects(false)
             .withDebugApiConnection(baseUrl)
             .withBookingIsolation()
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(if (service == AgenticApi::class.java) 180 else 60, TimeUnit.SECONDS)
             .writeTimeout(60, TimeUnit.SECONDS)
             .apply {
-                if (service == VoiceGatewayApi::class.java || service == MedicalDocumentApi::class.java) {
+                if (service == VoiceGatewayApi::class.java || service == MedicalDocumentApi::class.java ||
+                    service == ApprovedPdfApi::class.java || service == DraftPdfApi::class.java ||
+                    service == com.example.vedaahar.doctor.data.DoctorApi::class.java) {
                     callTimeout(if (service == MedicalDocumentApi::class.java) 75 else 40, TimeUnit.SECONDS)
                     retryOnConnectionFailure(false)
                     followRedirects(false)
@@ -95,7 +105,8 @@ object ApiClient {
                 tokenProvider = { tokenStore.getAccessToken() },
                 refreshTokenProvider = { tokenStore.getRefreshToken() },
                 expectedPatientKey = expectedPatientKey,
-                patientKeyForToken = { PatientSession.keyFor(it, baseUrl) }
+                patientKeyForToken = { PatientSession.keyFor(it, baseUrl) },
+                snapshotProvider = tokenStore::snapshot
             ))
             .addInterceptor { chain ->
                 val request = chain.request().newBuilder()

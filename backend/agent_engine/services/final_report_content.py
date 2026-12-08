@@ -4,6 +4,7 @@ Never serialize arbitrary objects into report text. The detailed approved snapsh
 and validation remain available to the internal review service.
 """
 from agent_engine.services.diet_presentation import compact_diet_timetable
+from agent_engine.services.patient_context import report_context
 
 
 def text_values(value):
@@ -22,6 +23,7 @@ def selected_fields(source, labels):
 
 def patient_report_content(approved):
     profile = approved["patient_profile"]
+    context = report_context(profile)
     doctor = approved["doctor_review_data"]
     assessment = approved["assessment"]
     summary = []
@@ -72,6 +74,7 @@ def patient_report_content(approved):
             if any(names):
                 common.append((label, "; ".join(dict.fromkeys(filter(None, names)))))
     common = list(dict.fromkeys(common))
+    common += [('Foods to avoid', item['item'] + ' - ' + item['basis']) for item in context['foods_to_avoid']]
 
     lifestyle_payload = approved["agent3_lifestyle_data"]
     recommendations = lifestyle_payload.get("recommendations", lifestyle_payload.get("lifestyle_plan", {}).get("recommendations", []))
@@ -100,6 +103,10 @@ def patient_report_content(approved):
             ("goal_details", "Goal details"), ("dietary_preference", "Diet type"), ("dietary_preference_details", "Diet details"))),
         "assessment": summary, "columns": timetable["columns"], "rows": rows,
         "food_guidance": common, "lifestyle": lifestyle, "medicines": medicines,
+        "safety": [(field.replace('_', ' ').title(), 'Unknown - not provided' if value['status'] == 'unknown'
+                    else '; '.join(value['values']) or 'None recorded') for field, value in context['safety'].items()],
+        "health_considerations": [('Information source', context['medical_information_status'])],
+        "missing_information": [('Not provided', ', '.join(context['information_not_provided']) or 'No safety field unanswered')],
         "doctor": selected_fields(doctor, (("doctor_name", "Doctor name"), ("registration_number", "Registration number"),
             ("qualification", "Qualification / specialization"), ("clinic", "Clinic / hospital"),
             ("observations", "Doctor observations"), ("wellness_advice", "Doctor-approved advice"),

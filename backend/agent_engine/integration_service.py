@@ -126,6 +126,7 @@ def _workflow_state(request: AgentEngineRequest, rag_status: dict[str, Any]) -> 
         "food_dataset_path": _food_dataset_path(request),
         "rag_status": deepcopy(rag_status),
         "rag_available": bool(rag_status.get("available")),
+        "patient_id": request.runtime.get('patient_id'),
     }
     report_dir = request.runtime.get("report_dir") or os.getenv("AGENT_ENGINE_REPORT_DIR")
     if report_dir:

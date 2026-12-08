@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
     <cache-path name="patient_draft_reports" path="patient_draft_reports/" />
+    <cache-path name="patient_approved_reports" path="patient_approved_reports/" />
     <cache-path
         name="camera_documents"
         path="camera_documents/" />

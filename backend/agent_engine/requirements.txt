@@ -1,9 +1,3 @@
-langgraph
-langchain
-langchain-huggingface
-langchain-chroma
-sentence-transformers
-scikit-learn
-pandas
-reportlab
-python-dotenv
+# Django and the embedded agent engine share one qualified dependency graph.
+# Install requirements/backend-win-py313.lock from the repository root for release.
+-r ../requirements.txt

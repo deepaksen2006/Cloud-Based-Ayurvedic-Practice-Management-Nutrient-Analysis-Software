@@ -30,9 +30,11 @@ class AuthViewModel(
 ) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow<AuthUiState>(AuthUiState.Idle)
     val uiState: StateFlow<AuthUiState> = _uiState
+    private var generation = 0L
 
     fun restoreSession(onAuthenticated: () -> Unit, onUnauthenticated: () -> Unit = {}) {
         if (_uiState.value is AuthUiState.Loading) return
+        val turn=++generation
         if (!repository.isSessionAvailable()) {
             _uiState.value = AuthUiState.Idle
             onUnauthenticated()
@@ -40,7 +42,9 @@ class AuthViewModel(
         }
         _uiState.value = AuthUiState.Loading
         viewModelScope.launch {
-            when (val result = repository.refreshSession()) {
+            val result=repository.refreshSession()
+            if(turn!=generation) return@launch
+            when (result) {
                 is AgenticApiResult.Success -> {
                     _uiState.value = AuthUiState.Authenticated
                     onAuthenticated()
@@ -68,6 +72,7 @@ class AuthViewModel(
     }
 
     fun logout() {
+        generation++
         repository.logout()
         _uiState.value = AuthUiState.Idle
     }
@@ -83,6 +88,7 @@ class AuthViewModel(
         onAuthenticated: () -> Unit
     ) {
         if (_uiState.value is AuthUiState.Loading) return
+        val turn=++generation
         _uiState.value = AuthUiState.Loading
         viewModelScope.launch {
             val result = if (register) {
@@ -90,6 +96,7 @@ class AuthViewModel(
             } else {
                 repository.login(identifier, password)
             }
+            if(turn!=generation) return@launch
             when (result) {
                 is AgenticApiResult.Success -> {
                     if (register) {

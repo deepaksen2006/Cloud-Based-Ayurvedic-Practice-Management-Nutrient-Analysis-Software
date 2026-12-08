@@ -7,6 +7,21 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class PersonalizedDietDataTest {
+    @Test fun patientSummaryAndReasonedAvoidanceComeFromTheSavedSnapshot() {
+        val original = response()
+        val context = mapOf("profile" to mapOf("name" to "Patient A", "dietary_preference" to "vegetarian"),
+            "safety" to mapOf("allergies" to mapOf("status" to "recorded", "values" to listOf("Peanuts")),
+                "health_conditions" to mapOf("status" to "unknown", "values" to null)),
+            "information_not_provided" to listOf("health_conditions"))
+        val data = original.copy(dietPlan = original.dietPlan!! + mapOf("patient_context" to context,
+            "foods_to_avoid" to listOf(mapOf("item" to "Peanuts", "basis" to "Recorded food allergy")))).personalizedDietData()
+        assertTrue(data.usable)
+        assertTrue(data.foodsToAvoid.contains("Peanuts - Recorded food allergy"))
+        assertEquals("Peanuts", data.patientDetails.first { it.label == "allergies" }.value)
+        assertEquals("Unknown - not provided", data.patientDetails.first { it.label == "health conditions" }.value)
+        assertFalse(data.patientDetails.any { it.value.contains("Patient B") || it.value.contains("Milk") })
+    }
+
     private fun response(): WellnessPlanResponse {
         val days = (1..7).map { day -> mapOf("day" to day, "meals" to listOf("Breakfast", "Lunch", "Snack", "Dinner").map { meal ->
             mapOf("meal" to meal, "foods" to listOf(mapOf("food_name" to "Saved $meal $day", "portion_g" to 125)),

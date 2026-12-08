@@ -1,0 +1,3 @@
+# Release tooling, intentionally separate from application environments.
+uv==0.13.7
+pip-audit==2.10.1

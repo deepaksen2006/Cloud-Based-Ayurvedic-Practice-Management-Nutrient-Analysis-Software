@@ -20,32 +20,32 @@ class AuthTokenStoreTest {
     @After fun tearDown() { context.deleteSharedPreferences(name) }
 
     @Test fun pairSurvivesStoreRecreationAndAccessRefreshPreservesRefreshToken() {
-        AuthTokenStore(preferences).saveTokens("test-access", "test-refresh")
-        val recreated = AuthTokenStore(preferences)
+        AuthTokenStore.forNamespace(context,name).saveTokens("test-access", "test-refresh")
+        val recreated = AuthTokenStore.forNamespace(context,name)
         assertTrue(recreated.hasTokens())
         assertEquals("test-access", recreated.getAccessToken())
         recreated.saveTokens("refreshed-access")
-        assertEquals("refreshed-access", AuthTokenStore(preferences).getAccessToken())
-        assertEquals("test-refresh", AuthTokenStore(preferences).getRefreshToken())
+        assertEquals("refreshed-access", AuthTokenStore.forNamespace(context,name).getAccessToken())
+        assertEquals("test-refresh", AuthTokenStore.forNamespace(context,name).getRefreshToken())
     }
 
     @Test fun clearRemovesBothTokens() {
-        val store = AuthTokenStore(preferences)
+        val store = AuthTokenStore.forNamespace(context,name)
         store.saveTokens("test-access", "test-refresh")
         store.clear()
-        assertFalse(AuthTokenStore(preferences).hasTokens())
+        assertFalse(AuthTokenStore.forNamespace(context,name).hasTokens())
         assertNull(store.getAccessToken())
         assertNull(store.getRefreshToken())
     }
 
     @Test fun partialSessionIsNotAuthenticated() {
-        val store = AuthTokenStore(preferences)
+        val store = AuthTokenStore.forNamespace(context,name)
         store.saveTokens("test-access")
         assertFalse(store.hasTokens())
     }
 
     @Test fun blankTokensAreRejectedWithoutReplacingExistingSession() {
-        val store = AuthTokenStore(preferences)
+        val store = AuthTokenStore.forNamespace(context,name)
         store.saveTokens("test-access", "test-refresh")
         try {
             store.saveTokens("", "bad-refresh")

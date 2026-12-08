@@ -1,6 +1,7 @@
 from django.urls import path
 
 from apps.agentic_reports import views
+from apps.doctors.reports import DoctorReportsView, DoctorReportHistoryView
 
 
 urlpatterns = [
@@ -14,6 +15,8 @@ urlpatterns = [
     path("plans/<int:pk>/status/", views.AgenticPlanStatusView.as_view(), name="agentic-plan-status"),
     path("plans/<int:pk>/report/", views.AgenticPlanReportView.as_view(), name="agentic-plan-report"),
     path("doctor/review-queue/", views.DoctorReviewQueueView.as_view(), name="agentic-doctor-review-queue"),
+    path('doctor/reports/', DoctorReportsView.as_view(), name='doctor-workspace-reports'),
+    path('doctor/plans/<int:pk>/history/', DoctorReportHistoryView.as_view(), name='doctor-report-history'),
     path("doctor/plans/<int:pk>/", views.DoctorPlanDetailView.as_view(), name="agentic-doctor-plan-detail"),
     path("doctor/plans/<int:pk>/approve/", views.DoctorApprovePlanView.as_view(), name="agentic-doctor-approve"),
     path("doctor/plans/<int:pk>/request-changes/", views.DoctorRequestChangesView.as_view(), name="agentic-doctor-request-changes"),

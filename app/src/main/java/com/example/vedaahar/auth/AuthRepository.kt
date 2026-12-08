@@ -32,15 +32,15 @@ class AuthRepository(
     }
 
     suspend fun refreshSession(): AgenticApiResult<Unit> {
-        val refresh = tokenStore.getRefreshToken()?.takeIf { it.isNotBlank() }
+        val captured = tokenStore.snapshot()
+        val refresh = captured.refresh?.takeIf { it.isNotBlank() }
         if (refresh == null) {
-            tokenStore.clear()
+            tokenStore.clearIfCurrent(captured)
             return AgenticApiResult.Error(AgenticApiErrorType.AuthenticationRequired, "Please sign in to continue.")
         }
-        val previousAccess = tokenStore.getAccessToken()
         return try {
             val response = authApi.refresh(TokenRefreshRequest(refresh))
-            if (tokenStore.getRefreshToken() != refresh || tokenStore.getAccessToken() != previousAccess) {
+            if (!captured.matches(tokenStore.snapshot())) {
                 response.errorBody()?.close()
                 return AgenticApiResult.Error(AgenticApiErrorType.AuthenticationRequired, "Your patient session changed. Please retry.")
             }
@@ -50,13 +50,13 @@ class AuthRepository(
                     // A malformed response does not prove the saved session expired.
                     AgenticApiResult.Error(AgenticApiErrorType.Parse, "Django returned an unreadable session response. Your saved session is kept; retry when the server is available.")
                 } else {
-                    tokenStore.saveTokens(accessToken = access, refreshToken = refresh)
-                    AgenticApiResult.Success(Unit)
+                    if (tokenStore.replace(captured, access, refresh)) AgenticApiResult.Success(Unit)
+                    else AgenticApiResult.Error(AgenticApiErrorType.AuthenticationRequired, "Your session changed. Please sign in again.")
                 }
             } else {
                 response.errorBody()?.close()
                 if (response.code() in setOf(400, 401, 403)) {
-                    tokenStore.clear()
+                    tokenStore.clearIfCurrent(captured)
                     AgenticApiResult.Error(AgenticApiErrorType.AuthenticationExpired, "Your session expired. Please sign in again.")
                 } else {
                     AgenticApiResult.Error(response.errorType(), "Django could not restore your session. Your saved session is kept. Check the backend and retry.")
@@ -83,9 +83,14 @@ class AuthRepository(
         saveSession: Boolean,
         block: suspend () -> Response<AuthResponse>
     ): AgenticApiResult<AuthResponse> {
+        val captured = tokenStore.snapshot()
+        if (saveSession && tokenStore is com.example.vedaahar.network.AuthTokenStore && !tokenStore.canStartSession()) {
+            return AgenticApiResult.Error(AgenticApiErrorType.Network, "Reconnect and finish pending server sign-outs before signing in again.")
+        }
         return try {
             val response = block()
             if (response.isSuccessful) {
+                if (!saveSession && response.code()==202) return AgenticApiResult.Success(AuthResponse("","",null))
                 val body = response.body()
                     ?: return AgenticApiResult.Error(
                         AgenticApiErrorType.Parse,
@@ -98,7 +103,9 @@ class AuthRepository(
                     )
                 }
                 if (saveSession) {
-                    tokenStore.saveTokens(body.access, body.refresh)
+                    if (!tokenStore.replace(captured, body.access, body.refresh, newSession = true)) {
+                        return AgenticApiResult.Error(AgenticApiErrorType.AuthenticationRequired, "Your session changed. Please retry signing in.")
+                    }
                 }
                 AgenticApiResult.Success(body)
             } else {
@@ -111,10 +118,13 @@ class AuthRepository(
                 AgenticApiErrorType.Timeout,
                 "The authentication request timed out. Check that Django is running and reachable from your phone."
             )
+        } catch (_: javax.net.ssl.SSLException) {
+            AgenticApiResult.Error(AgenticApiErrorType.Network,"The secure connection could not be verified. Check your device date and network, then retry.")
         } catch (_: ConnectException) {
             AgenticApiResult.Error(
                 AgenticApiErrorType.Network,
-                "Could not connect to Django. Check the API IP address, server, and Windows Firewall."
+                if(com.example.vedaahar.BuildConfig.DEBUG) "Cannot reach Django. For USB, reconnect the phone and restore ADB reverse on port 8000. For Wi-Fi, check the configured PC address and firewall."
+                else "Cannot connect to the secure service. Check your connection and retry."
             )
         } catch (_: IOException) {
             AgenticApiResult.Error(
@@ -145,6 +155,7 @@ class AuthRepository(
     }
 
     private fun <T> Response<T>.errorMessage(): String {
+        if(code()==429) return "Too many requests. Wait ${headers()["Retry-After"]?.toIntOrNull()?.coerceIn(1,86400) ?: 60} seconds before retrying."
         if (code() in setOf(400, 401, 403)) {
             val validationMessage = runCatching {
                 val json = JsonParser.parseString(errorBody()?.string().orEmpty()).asJsonObject

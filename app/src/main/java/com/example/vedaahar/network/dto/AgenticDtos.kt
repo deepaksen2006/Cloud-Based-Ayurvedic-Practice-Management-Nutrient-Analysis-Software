@@ -83,7 +83,16 @@ data class WellnessPlanResponse(
     @SerializedName("draft_label") val draftLabel: String? = null,
     @SerializedName("draft_pdf_available") val draftPdfAvailable: Boolean = false,
     @SerializedName("draft_pdf_block_reasons") val draftPdfBlockReasons: List<String>? = null,
-    @SerializedName("inputs_current") val inputsCurrent: Boolean = false
+    @SerializedName("inputs_current") val inputsCurrent: Boolean = false,
+    @SerializedName("approval_current") val approvalCurrent: Boolean = false,
+    @SerializedName("approved_pdf_available") val approvedPdfAvailable: Boolean = false,
+    @SerializedName("content_fingerprint") val contentFingerprint: String? = null,
+    @SerializedName("patient_label") val patientLabel: String? = null,
+    @SerializedName("review_history") val reviewHistory: List<com.example.vedaahar.doctor.data.DoctorReviewEvent>? = null,
+    @SerializedName("review_checks") val reviewChecks: com.example.vedaahar.doctor.data.DoctorReviewChecks? = null,
+    @SerializedName("review_capabilities") val reviewCapabilities: com.example.vedaahar.doctor.data.DoctorReviewCapabilities? = null,
+    @SerializedName("original_plan_id") val originalPlanId: Long? = null,
+    @SerializedName("origin_review_id") val originReviewId: Long? = null
 )
 
 data class WellnessPlanStatusResponse(
@@ -116,7 +125,8 @@ data class FinalReportResponse(
     @SerializedName("finalized_at")
     val finalizedAt: String?,
     @SerializedName("created_at")
-    val createdAt: String?
+    val createdAt: String?,
+    @SerializedName("pdf_sha256") val pdfSha256: String? = null
 )
 
 data class PatientProfileDto(

@@ -7,6 +7,8 @@ from .views import (
     DoctorRegisterView,
     DoctorStatusView,
     VerifiedDoctorListView,
+    DoctorSubmitCredentialsView,
+    DoctorCredentialView,
 )
 
 urlpatterns = [
@@ -16,5 +18,7 @@ urlpatterns = [
     path("doctor/profile", DoctorProfileView.as_view()),
     path("doctor/profile/update", DoctorProfileUpdateView.as_view()),
     path("doctor/status", DoctorStatusView.as_view()),
+    path("doctor/credentials/submit", DoctorSubmitCredentialsView.as_view()),
+    path("api/doctors/<int:pk>/credential/", DoctorCredentialView.as_view()),
     path("api/doctors/verified", VerifiedDoctorListView.as_view()),
 ]

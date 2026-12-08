@@ -253,7 +253,7 @@ class BookingTests(APITestCase):
         self.assertEqual(self.client.get("/api/booking/appointments/not-a-number/").status_code, 404)
 
     def test_real_jwt_uses_authenticated_patient_and_rechecks_inactive_account(self):
-        from rest_framework_simplejwt.tokens import RefreshToken
+        from apps.authentication.sessions import SessionRefreshToken as RefreshToken
         self.client.force_authenticate(None)
         self.client.credentials(HTTP_AUTHORIZATION="Bearer "+str(RefreshToken.for_user(self.patient).access_token))
         result=self.client.post("/api/booking/appointments/",{"slot_id":self.slot.pk,"idempotency_key":str(uuid4())},format="json")

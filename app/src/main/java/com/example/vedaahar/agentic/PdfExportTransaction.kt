@@ -18,7 +18,7 @@ fun publishVerifiedPdf(
     data: ByteArray, displayName: String, destination: PendingPdfDestination, authorize: () -> Unit
 ): String {
     require(data.size <= DraftPdfRepository.MAX_BYTES && DraftPdfRepository.isPdf(data)) { "Invalid PDF response." }
-    require(displayName.matches(Regex("VedAmrit_Diet_Plan_[0-9]+_v[0-9]+_[0-9]+_[a-f0-9]+\\.pdf"))) { "Invalid export filename." }
+    require(displayName.matches(Regex("VedAmrit_(?:Approved_)?Diet_Plan_[0-9]+_v[0-9]+_[0-9]+_[a-f0-9]+\\.pdf"))) { "Invalid export filename." }
     authorize()
     val id = destination.create(displayName)
     try {

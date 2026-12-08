@@ -1,4 +1,5 @@
 from typing import Any
+from agent_engine.agents.food_filter import FoodFilter
 
 
 class DietValidator:
@@ -53,6 +54,9 @@ class DietValidator:
 
             # Check portions
             for food in meal.get("foods", []):
+                _, rejected = FoodFilter().filter_foods([food], patient_profile)
+                if rejected:
+                    meal_issues.append('Restricted or uncertain ingredient: ' + str(food.get('food_name', 'unnamed food')))
 
                 portion = food.get("portion_g", 0)
                 serving = food.get("serving", {})

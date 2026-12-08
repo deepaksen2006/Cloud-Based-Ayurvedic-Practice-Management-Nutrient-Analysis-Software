@@ -5,6 +5,7 @@ from django.db.models.functions import Lower
 from django.core.validators import MaxValueValidator, MinValueValidator
 from apps.community_care.base import VerifiedRecord, VerificationStatus
 from apps.community_care.validators import validate_metadata, validate_phone, validate_registration, validate_string_list
+from .credentials import DoctorCredentialStorage, credential_upload_to
 
 
 class DoctorProfile(VerifiedRecord):
@@ -14,6 +15,7 @@ class DoctorProfile(VerifiedRecord):
     email = models.EmailField(unique=True)
     bams_registration_number = models.CharField(max_length=80, unique=True, validators=[validate_registration])
     registration_council = models.CharField(max_length=180, blank=True)
+    registration_jurisdiction = models.CharField(max_length=160, blank=True)
     qualifications = models.JSONField(default=list, blank=True, validators=[validate_string_list])
     profile_metadata = models.JSONField(default=dict, blank=True, validators=[validate_metadata])
     specialization = models.CharField(max_length=140)
@@ -22,13 +24,14 @@ class DoctorProfile(VerifiedRecord):
     consultation_fee = models.DecimalField(max_digits=8, decimal_places=2, validators=[MinValueValidator(Decimal("0"))])
     bio = models.TextField(blank=True)
     profile_image = models.ImageField(upload_to="doctor_profiles/", blank=True, null=True)
-    degree_certificate = models.FileField(upload_to="doctor_certificates/", blank=True, null=True)
+    degree_certificate = models.FileField(upload_to=credential_upload_to, storage=DoctorCredentialStorage(), blank=True, null=True)
+    credential_sha256 = models.CharField(max_length=64, blank=True, editable=False)
     is_verified = models.BooleanField(default=False)
     is_online = models.BooleanField(default=False)
     available_timings = models.CharField(max_length=160, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     care_record_type = "DOCTOR"
-    critical_fields = ("user", "full_name", "phone", "email", "bams_registration_number", "registration_council", "qualifications",
+    critical_fields = ("user", "full_name", "phone", "email", "bams_registration_number", "registration_council", "registration_jurisdiction", "qualifications", "credential_sha256",
                        "specialization", "experience", "clinic_name", "bio", "profile_image", "degree_certificate", "profile_metadata")
 
     class Meta:

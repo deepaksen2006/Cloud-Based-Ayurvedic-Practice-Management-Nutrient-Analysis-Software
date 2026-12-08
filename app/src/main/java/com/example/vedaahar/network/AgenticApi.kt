@@ -11,6 +11,7 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Headers
 
 interface AgenticApi {
     @GET("api/agentic/generations/{id}/")
@@ -35,5 +36,6 @@ interface AgenticApi {
     suspend fun planStatus(@Path("id") id: Long): Response<WellnessPlanStatusResponse>
 
     @GET("api/agentic/plans/{id}/report/")
+    @Headers("Accept: application/json")
     suspend fun finalReport(@Path("id") id: Long): Response<FinalReportResponse>
 }

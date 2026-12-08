@@ -38,6 +38,14 @@ val releaseApiBaseUrl = providers.gradleProperty("agenticReleaseApiBaseUrl")
     .orElse(providers.provider { localProperties.getProperty("agenticReleaseApiBaseUrl") })
     .orElse("")
     .get()
+// Signing material is supplied out of band. No credential is a Gradle CLI argument.
+val releaseSigningEnvironment = listOf("VEDAMRIT_SIGNING_STORE", "VEDAMRIT_SIGNING_STORE_PASSWORD", "VEDAMRIT_SIGNING_ALIAS", "VEDAMRIT_SIGNING_KEY_PASSWORD")
+    .associateWith { providers.environmentVariable(it).orNull }
+require(releaseSigningEnvironment.values.all { it.isNullOrBlank() } || releaseSigningEnvironment.values.all { !it.isNullOrBlank() }) {
+    "Supply all four release signing environment variables or none."
+}
+val hasReleaseSigning = releaseSigningEnvironment.values.all { !it.isNullOrBlank() }
+val productionRelease = providers.gradleProperty("productionRelease").orElse("false").get().toBooleanStrict()
 val hospitalDiscoveryApiBaseUrl = providers.gradleProperty("hospitalDiscoveryApiBaseUrl").orElse(developmentApiBaseUrl).get()
 
 // Owner-supplied candidates are opt-in local debug assets, never public API images.
@@ -102,7 +110,15 @@ fun validateApiBaseUrl(value: String, property: String, httpsOnly: Boolean) {
 validateApiBaseUrl(developmentApiBaseUrl, "agenticApiBaseUrl", httpsOnly = false)
 validateApiBaseUrl(hospitalDiscoveryApiBaseUrl, "hospitalDiscoveryApiBaseUrl", httpsOnly = false)
 val validateReleaseApiBaseUrl = tasks.register("validateReleaseApiBaseUrl") {
-    doLast { validateApiBaseUrl(releaseApiBaseUrl, "agenticReleaseApiBaseUrl", httpsOnly = true) }
+    doLast {
+        validateApiBaseUrl(releaseApiBaseUrl, "agenticReleaseApiBaseUrl", httpsOnly = true)
+        val host=URI(releaseApiBaseUrl).host.lowercase()
+        require(host !in setOf("localhost","127.0.0.1","0.0.0.0","::1","[::1]","10.0.2.2")) {"Release requires an explicit remote HTTPS API host."}
+        if (productionRelease) {
+            require(hasReleaseSigning) { "Production release requires external signing material." }
+            require(!host.endsWith(".test") && !host.endsWith(".invalid") && !host.endsWith(".example")) { "Production release requires an approved real API origin." }
+        }
+    }
 }
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     dependsOn(validateReleaseApiBaseUrl)
@@ -110,6 +126,17 @@ tasks.matching { it.name == "preReleaseBuild" }.configureEach {
 }
 
 android {
+    if (hasReleaseSigning) {
+        signingConfigs.create("externalRelease") {
+            storeFile = file(releaseSigningEnvironment.getValue("VEDAMRIT_SIGNING_STORE")!!)
+            storePassword = releaseSigningEnvironment.getValue("VEDAMRIT_SIGNING_STORE_PASSWORD")
+            keyAlias = releaseSigningEnvironment.getValue("VEDAMRIT_SIGNING_ALIAS")
+            keyPassword = releaseSigningEnvironment.getValue("VEDAMRIT_SIGNING_KEY_PASSWORD")
+        }
+    }
+    testBuildType = providers.gradleProperty("securityTestBuildType").orElse("debug").get().also {
+        require(it in setOf("debug","release")) {"Unknown security test build type."}
+    }
     sourceSets.getByName("debug").assets.srcDir(isolationAssetsDirectory)
     if (localHospitalPhotoPreview) sourceSets.getByName("debug").assets.srcDir(candidatePhotoAssets)
     namespace = "com.example.vedaahar"
@@ -156,6 +183,7 @@ android {
         }
 
         release {
+            if (hasReleaseSigning) signingConfig = signingConfigs.getByName("externalRelease")
             buildConfigField("String", "DEBUG_API_CONNECT_HOST", "\"\"")
             buildConfigField("boolean", "LOCAL_HOSPITAL_PHOTO_PREVIEW", "false")
             buildConfigField("String", "HOSPITAL_DISCOVERY_API_BASE_URL", "\"$releaseApiBaseUrl\"")
@@ -179,6 +207,34 @@ android {
     }
 }
 
+dependencyLocking {
+    lockAllConfigurations()
+    lockMode.set(LockMode.STRICT)
+}
+
+tasks.withType<Test>().configureEach {
+    maxParallelForks = 1
+    inputs.files(rootProject.fileTree("backend/apps/voice_gateway/data") { include("*.json") })
+        .withPropertyName("voiceCatalogContract")
+    providers.environmentVariable("VEDAMRIT_TEST_ROOT").orNull?.let { root ->
+        systemProperty("vedamrit.tls.dir", file("$root/tls").absolutePath)
+        // Keep the existing Phase 6 test contract; no product URL/CA override.
+        systemProperty("vedamrit.phase6.root", file(root).absolutePath)
+    }
+}
+
+// Explicit maintenance command; CI never writes/updates locks.
+tasks.register("resolveAndLockAll") {
+    doLast {
+        require(gradle.startParameter.isWriteDependencyLocks) { "Use --write-locks only during reviewed dependency maintenance." }
+        // Resolve component graphs, not AGP's ambiguous self-project artifacts.
+        // The subsequent build bootstrap verifies/downloads the actual AAR/JARs.
+        configurations.filter { it.isCanBeResolved }.sortedBy { it.name }.forEach {
+            it.incoming.resolutionResult.allComponents.size
+        }
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
@@ -189,7 +245,6 @@ dependencies {
     implementation(libs.coil.compose)
     implementation("org.maplibre.gl:android-sdk:13.7.1")
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.security.crypto)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
@@ -214,4 +269,16 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+tasks.register("writeReleaseDependencyInventory") {
+    val destination = layout.buildDirectory.file("release-evidence/maven-components.tsv")
+    outputs.file(destination)
+    doLast {
+        val configuration = configurations.getByName("releaseRuntimeClasspath")
+        val rows = configuration.incoming.resolutionResult.allComponents.mapNotNull { component ->
+            component.moduleVersion?.let { "${it.group}:${it.name}\t${it.version}" }
+        }.distinct().sorted()
+        destination.get().asFile.apply { parentFile.mkdirs(); writeText(rows.joinToString("\n", postfix="\n")) }
+    }
 }

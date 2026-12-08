@@ -48,6 +48,18 @@ class PdfExportTransactionTest {
         assertFalse(destination.deleted)
     }
 
+    @Test fun approvedNamesUseTheSameSafeTransactionWithoutAllowingArbitraryPaths() {
+        val destination=Destination()
+        val approvedName=newPdfExportName(record.copy(approved=true))
+        assertEquals("new-entry",publishVerifiedPdf(pdf,approvedName,destination) {})
+        assertTrue(destination.published);assertArrayEquals(pdf,destination.data.toByteArray())
+        for (invalid in listOf("../$approvedName","VedAmrit_Approved_../../report.pdf","report.pdf")) {
+            val blocked=Destination()
+            try {publishVerifiedPdf(pdf,invalid,blocked) {};fail("Unsafe export name accepted")} catch (_:IllegalArgumentException) {}
+            assertEquals(0,blocked.created)
+        }
+    }
+
     @Test fun writeCloseAndPublishFailuresDeleteOnlyNewEntry() {
         for (mode in 0..2) {
             val destination = Destination().apply { failWrite = mode == 0; failClose = mode == 1; failPublish = mode == 2 }

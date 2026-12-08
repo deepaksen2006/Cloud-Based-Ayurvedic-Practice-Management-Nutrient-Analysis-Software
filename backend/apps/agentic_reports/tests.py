@@ -9,7 +9,7 @@ from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.test import TestCase
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from apps.authentication.sessions import SessionRefreshToken as RefreshToken
 
 from apps.agentic_reports.models import (
     AgentRun,
@@ -30,6 +30,7 @@ from apps.agentic_reports.services import (
     record_doctor_review,
 )
 from apps.doctors.models import DoctorProfile
+from .review_integrity import ReviewConflict
 
 
 def sample_payload() -> dict:
@@ -91,7 +92,7 @@ def successful_agent_response(validation_status: str = "PASS") -> dict:
             "agni": sample_payload()["assessment"]["agni"],
         },
         "diet_plan": {"duration_days": 7, "days": [{"day": day, "meals": [
-            {"meal": meal, "foods": [{"food_name": "Test food", "portion_g": 100, "min_serving_g": 50, "max_serving_g": 200, "diet_type": "vegan",
+            {"meal": meal, "foods": [{"food_name": "Test food", "ingredients": ["rice"], "allergens": [], "portion_g": 100, "min_serving_g": 50, "max_serving_g": 200, "diet_type": "vegan",
                 "nutrition": {"calories": 100, "protein_g": 4, "carbs_g": 12, "fat_g": 2, "fiber_g": 1}}]}
             for meal in ("breakfast", "lunch", "snack", "dinner")]} for day in range(1, 8)]},
         "lifestyle_plan": {"recommendations": [{"category": "daily_routine"}]},
@@ -144,6 +145,17 @@ class AgenticReportPersistenceTests(TestCase):
             is_verified=True,
         )
     def create_plan(self, validation_status: str = "PASS"):
+        profile, _ = PatientProfile.objects.get_or_create(user=self.user, defaults={
+            'name':'Synthetic Patient', 'age':34, 'gender':'female', 'height_cm':164,
+            'weight_kg':58, 'dietary_preference':'vegetarian', 'goal':'general wellness',
+            'activity_level':'moderate', 'allergies':[], 'intolerances':[], 'foods_to_avoid':[],
+            'health_conditions':[], 'current_medicines':[], 'medicine_allergies':[],
+            'medication_restrictions':[], 'doctor_restrictions':[], 'pregnancy_status':'not_pregnant'})
+        DoctorAssignment.objects.get_or_create(patient_profile=profile, doctor=self.doctor)
+        if not AssessmentResult.objects.filter(user=self.user).exists():
+            data = sample_payload()['assessment']
+            AssessmentResult.objects.create(user=self.user, prakriti_result=data['prakriti'],
+                vikriti_result=data['vikriti'], agni_result=data['agni'])
         with patch(
             "apps.agentic_reports.services.generate_personalized_plan",
             return_value=successful_agent_response(validation_status),
@@ -243,6 +255,8 @@ class AgenticReportPersistenceTests(TestCase):
         v1 = result.wellness_plan
         v2 = create_plan_revision(
             parent_plan=v1,
+            doctor=self.doctor, expected_version=v1.version, expected_content_fingerprint=v1.content_fingerprint,
+            feedback='Synthetic revision',
             diet_plan={"duration_days": 1, "days": [{"day": 1, "revised": True}]},
             validation={"status": "REVIEW_REQUIRED"},
         )
@@ -259,11 +273,15 @@ class AgenticReportPersistenceTests(TestCase):
         v1 = self.create_plan().wellness_plan
         v2 = create_plan_revision(
             parent_plan=v1,
+            doctor=self.doctor, expected_version=v1.version, expected_content_fingerprint=v1.content_fingerprint,
+            feedback='Synthetic revision',
             diet_plan={"version": 2},
             validation={"status": "REVIEW_REQUIRED"},
         )
         v3 = create_plan_revision(
-            parent_plan=v1,
+            parent_plan=v2,
+            doctor=self.doctor, expected_version=v2.version, expected_content_fingerprint=v2.content_fingerprint,
+            feedback='Synthetic revision',
             diet_plan={"version": 3},
             validation={"status": "REVIEW_REQUIRED"},
         )
@@ -291,6 +309,8 @@ class AgenticReportPersistenceTests(TestCase):
         approved = self.create_plan().wellness_plan
         approval = record_doctor_review(
             wellness_plan=approved,
+            expected_version=approved.version, expected_content_fingerprint=approved.content_fingerprint,
+            acknowledge_warnings=True,
             doctor=self.doctor,
             decision=DoctorReviewStatus.APPROVED,
             feedback="Approved",
@@ -302,6 +322,7 @@ class AgenticReportPersistenceTests(TestCase):
         changes_plan = self.create_plan().wellness_plan
         changes = record_doctor_review(
             wellness_plan=changes_plan,
+            expected_version=changes_plan.version, expected_content_fingerprint=changes_plan.content_fingerprint,
             doctor=self.doctor,
             decision=DoctorReviewStatus.CHANGES_REQUESTED,
             feedback="Revise dinner",
@@ -313,6 +334,7 @@ class AgenticReportPersistenceTests(TestCase):
         rejected_plan = self.create_plan().wellness_plan
         rejection = record_doctor_review(
             wellness_plan=rejected_plan,
+            expected_version=rejected_plan.version, expected_content_fingerprint=rejected_plan.content_fingerprint,
             doctor=self.doctor,
             decision=DoctorReviewStatus.REJECTED,
             feedback="Unsafe",
@@ -324,7 +346,7 @@ class AgenticReportPersistenceTests(TestCase):
     def test_final_report_requires_doctor_approval(self):
         plan = self.create_plan().wellness_plan
 
-        with self.assertRaises(ValueError):
+        with self.assertRaises(ReviewConflict):
             finalize_report(wellness_plan=plan, report_path="reports/final.pdf")
 
         self.assertEqual(FinalReport.objects.count(), 0)
@@ -333,6 +355,8 @@ class AgenticReportPersistenceTests(TestCase):
         plan = self.create_plan().wellness_plan
         record_doctor_review(
             wellness_plan=plan,
+            expected_version=plan.version, expected_content_fingerprint=plan.content_fingerprint,
+            acknowledge_warnings=True,
             doctor=self.doctor,
             decision=DoctorReviewStatus.APPROVED,
         )
@@ -615,25 +639,27 @@ class AgenticReportsApiTests(APITestCase):
                 "pregnancy_status": "not_pregnant",
             },
         )
+        profile = PatientProfile.objects.get(user=patient)
+        DoctorAssignment.objects.get_or_create(patient_profile=profile, doctor=self.doctor)
         with patch(
             "apps.agentic_reports.services.generate_personalized_plan",
             return_value=successful_agent_response(validation_status),
         ):
             payload = sample_payload()
-            assessment = AssessmentResult.objects.create(user=patient,
-                prakriti_result=payload["assessment"]["prakriti"], vikriti_result=payload["assessment"]["vikriti"],
-                agni_result=payload["assessment"]["agni"], canonical_payload=payload["assessment"])
+            assessment = AssessmentResult.objects.filter(user=patient).order_by('-created_at', '-pk').first()
+            if assessment is None:
+                assessment = AssessmentResult.objects.create(user=patient,
+                    prakriti_result=payload["assessment"]["prakriti"], vikriti_result=payload["assessment"]["vikriti"],
+                    agni_result=payload["assessment"]["agni"], canonical_payload=payload["assessment"])
             payload.update(assessment_id=assessment.pk, assessment_version=assessment_version(assessment),
                            profile_version=profile_version(PatientProfile.objects.get(user=patient)))
             response = self.client.post("/api/agentic/plans/", payload, format="json")
         self.assertEqual(response.status_code, 201, response.data)
-        profile, _ = PatientProfile.objects.get_or_create(user=patient)
-        assignment, _ = DoctorAssignment.objects.get_or_create(
-            patient_profile=profile,
-            doctor=self.doctor,
-        )
-        WellnessPlan.objects.filter(pk=response.data["id"]).update(assignment=assignment)
         return response
+
+    def review_payload(self, created, **extra):
+        return {'version': created.data['version'], 'content_fingerprint': created.data['content_fingerprint'],
+                'acknowledge_warnings': True, **extra}
 
     def test_authenticated_plan_generation_with_valid_canonical_assessment(self):
         response = self.create_api_plan()
@@ -800,17 +826,17 @@ class AgenticReportsApiTests(APITestCase):
         detail = self.client.get(f"/api/agentic/doctor/plans/{first.data['id']}/")
         approve = self.client.post(
             f"/api/agentic/doctor/plans/{first.data['id']}/approve/",
-            {"feedback": "approved"},
+            self.review_payload(first, feedback='approved'),
             format="json",
         )
         changes = self.client.post(
             f"/api/agentic/doctor/plans/{second.data['id']}/request-changes/",
-            {"feedback": "revise dinner"},
+            self.review_payload(second, feedback='revise dinner'),
             format="json",
         )
         reject = self.client.post(
             f"/api/agentic/doctor/plans/{third.data['id']}/reject/",
-            {"feedback": "unsafe"},
+            self.review_payload(third, feedback='unsafe'),
             format="json",
         )
 
@@ -847,11 +873,11 @@ class AgenticReportsApiTests(APITestCase):
         self.assertEqual(blocked.status_code, 409)
 
         self.authenticate_doctor()
-        approve = self.client.post(f"/api/agentic/doctor/plans/{plan_id}/approve/", {}, format="json")
+        approve = self.client.post(f"/api/agentic/doctor/plans/{plan_id}/approve/", self.review_payload(created), format="json")
         self.assertEqual(approve.status_code, 200)
 
         self.client.force_authenticate(user=self.patient)
-        available = self.client.get(f"/api/agentic/plans/{plan_id}/report/")
+        available = self.client.get(f"/api/agentic/plans/{plan_id}/report/", HTTP_ACCEPT='application/json')
         self.assertEqual(available.status_code, 200)
         self.assertIn("report_reference", available.data)
         self.assertNotIn("agentic://", available.data["report_reference"])

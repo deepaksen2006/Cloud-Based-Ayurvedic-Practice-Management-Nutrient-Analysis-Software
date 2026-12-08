@@ -8,7 +8,7 @@ from django.core.exceptions import ValidationError as ModelValidationError
 from django.db import IntegrityError, transaction
 from django.test import RequestFactory, override_settings
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
+from apps.authentication.sessions import SessionAccessToken as AccessToken, SessionRefreshToken as RefreshToken
 
 from apps.doctors.models import DoctorProfile
 from . import services
@@ -46,6 +46,7 @@ class CareTests(APITestCase):
     def doctor_values(**changes):
         return {"full_name": "Synthetic test doctor", "phone": "+919800000001", "email": "doctor@example.test",
                 "bams_registration_number": "TEST-001", "registration_council": "Test issuing council",
+                "registration_jurisdiction": "IN - synthetic jurisdiction",
                 "qualifications": ["Test qualification"], "specialization": "Ayurveda", "experience": 5,
                 "clinic_name": "Test clinic", "consultation_fee": Decimal("500.00"), "bio": "Test fixture only", **changes}
 
@@ -468,7 +469,7 @@ class CareTests(APITestCase):
         values["password"] = "test-only-long-password"
         count = get_user_model().objects.count()
         response = self.client.post("/doctor/register", values, format="multipart")
-        self.assertEqual(response.status_code, 400, response.data)
+        self.assertEqual(response.status_code, 202, response.data)
         self.assertEqual(get_user_model().objects.count(), count)
 
     def test_legacy_doctor_edit_reports_case_insensitive_duplicate_as_validation_error(self):

@@ -1,9 +1,12 @@
 # Validated in the isolated Task 4.5 environment, 2026-10-28.
 # These constraints do not install optional packages or alter existing venvs.
 # Outstanding Chroma/OAuthLib/OpenTelemetry findings remain rollout blockers.
+# Phase 6: qualify the patched 5.2 LTS authentication baseline in isolation.
+Django==5.2.19
 PyJWT==2.15.1
 certifi==2026.10.23
 filelock==4.2.4
 aiohttp==3.14.4
-pypdf==6.21.2
+# Phase 7: fixes the October 2026 PDF parser denial-of-service advisories.
+pypdf==6.21.4
 setuptools==84.1.0

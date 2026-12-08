@@ -475,7 +475,7 @@ fun VedaAhaarNavHost(
                 loading = authState is AuthUiState.Loading,
                 errorMessage = (authState as? AuthUiState.Error)?.message,
                 successMessage = if (authState is AuthUiState.AccountCreated) {
-                    "Account Created Successfully"
+                    "Continue to sign in with these details or your existing account."
                 } else {
                     null
                 }

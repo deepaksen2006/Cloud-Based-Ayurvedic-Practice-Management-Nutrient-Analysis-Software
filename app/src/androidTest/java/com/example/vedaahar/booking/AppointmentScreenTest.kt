@@ -259,8 +259,9 @@ class AppointmentScreenTest {
 
     @Test fun tokenObserverClearsStateWithoutTouchingProductionPatientSession(){
         val context=InstrumentationRegistry.getInstrumentation().targetContext
-        val prefs=context.getSharedPreferences("isolated-booking-auth-${UUID.randomUUID()}",Context.MODE_PRIVATE)
-        val isolated=AuthTokenStore(prefs)
+        val prefName="isolated-booking-auth-${UUID.randomUUID()}"
+        val prefs=context.getSharedPreferences(prefName,Context.MODE_PRIVATE)
+        val isolated=AuthTokenStore.forNamespace(context,prefName)
         isolated.saveTokens(jwt(701),"isolated-observer-refresh")
         model=createModel(isolated);created=true;model.openMine();display()
         rule.waitUntil(10_000){model.state.value.appointments.isNotEmpty()}

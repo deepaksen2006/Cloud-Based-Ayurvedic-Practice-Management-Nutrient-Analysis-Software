@@ -113,6 +113,16 @@ fun PersonalizedDietContent(
                 }
                 item(key = "warnings") {
                     val warnings = data?.warnings.orEmpty()
+                    if (usable && !data?.patientDetails.isNullOrEmpty()) {
+                        Card(Modifier.widthIn(max = 840.dp).fillMaxWidth().testTag("diet-patient-context"),
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFF0F6F1))) {
+                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text("Saved patient profile and restrictions", fontWeight = FontWeight.Bold)
+                                data?.patientDetails.orEmpty().forEach { Text("${it.label}: ${it.value}", fontSize = 13.sp) }
+                            }
+                        }
+                        Spacer(Modifier.height(12.dp))
+                    }
                     if (warnings.isNotEmpty()) {
                         Card(Modifier.widthIn(max = 840.dp).fillMaxWidth().testTag("diet-warnings"),
                             colors = CardDefaults.cardColors(containerColor = DietCaution),

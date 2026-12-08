@@ -6,7 +6,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import models
+from django.db import models, transaction
 from django.utils import timezone
 
 from apps.doctors.models import DoctorProfile
@@ -205,6 +205,11 @@ class AgentRun(models.Model):
     def __str__(self) -> str:
         return f"AgentRun {self.pk} ({self.status})"
 
+    @property
+    def wellness_plan(self):
+        # Preserve generation retry/status callers while revisions share provenance.
+        return self.wellness_plan_versions.filter(parent_plan__isnull=True).first()
+
 
 class DoctorAssignment(models.Model):
     patient_profile = models.ForeignKey(
@@ -250,10 +255,10 @@ class WellnessPlan(models.Model):
         on_delete=models.PROTECT,
         related_name="wellness_plans",
     )
-    agent_run = models.OneToOneField(
+    agent_run = models.ForeignKey(
         AgentRun,
         on_delete=models.PROTECT,
-        related_name="wellness_plan",
+        related_name="wellness_plan_versions",
         blank=True,
         null=True,
     )
@@ -273,6 +278,11 @@ class WellnessPlan(models.Model):
         null=True,
     )
     version = models.PositiveIntegerField(default=1)
+    content_fingerprint = models.CharField(max_length=64, blank=True, editable=False)
+    origin_review = models.ForeignKey(
+        "DoctorReview", on_delete=models.PROTECT, null=True, blank=True,
+        related_name="created_revisions",
+    )
     diet_plan = models.JSONField(default=dict, blank=True)
     lifestyle_plan = models.JSONField(default=dict, blank=True)
     assessment_summary = models.JSONField(default=dict, blank=True)
@@ -300,6 +310,10 @@ class WellnessPlan(models.Model):
                 fields=["lineage_id", "version"],
                 name="unique_wellness_plan_lineage_version",
             ),
+            models.UniqueConstraint(
+                fields=["agent_run"], condition=models.Q(parent_plan__isnull=True),
+                name="unique_root_plan_agent_run",
+            ),
         ]
         indexes = [
             models.Index(fields=["user", "-created_at"]),
@@ -310,8 +324,40 @@ class WellnessPlan(models.Model):
     def __str__(self) -> str:
         return f"WellnessPlan {self.lineage_id} v{self.version}"
 
+    def save(self, *args, **kwargs):
+        from .review_integrity import report_fingerprint
+        if self._state.adding:
+            self.content_fingerprint = report_fingerprint(self)
+            return super().save(*args, **kwargs)
+        with transaction.atomic():
+            from django.contrib.auth import get_user_model
+            owner = type(self).objects.values_list('user_id', flat=True).get(pk=self.pk)
+            get_user_model().objects.select_for_update().get(pk=owner)
+            previous = type(self).objects.select_for_update().get(pk=self.pk)
+            if previous.doctor_reviews.exists() and report_fingerprint(self) != report_fingerprint(previous):
+                raise ValidationError("Reviewed content is immutable. Create a new revision.")
+            return super().save(*args, **kwargs)
+
+    @property
+    def original_plan_id(self):
+        if self.parent_plan_id is None:
+            return self.pk
+        return type(self).objects.filter(lineage_id=self.lineage_id).order_by('version').values_list('pk', flat=True).first()
+
+
+class ReviewHistoryQuerySet(models.QuerySet):
+    def update(self, **kwargs):
+        raise ValidationError("Review history is append-only.")
+
+    def delete(self):
+        raise ValidationError("Review history is append-only.")
+
+    def bulk_update(self, *args, **kwargs):
+        raise ValidationError("Review history is append-only.")
+
 
 class DoctorReview(models.Model):
+    objects = ReviewHistoryQuerySet.as_manager()
     wellness_plan = models.ForeignKey(
         WellnessPlan,
         on_delete=models.PROTECT,
@@ -332,6 +378,9 @@ class DoctorReview(models.Model):
     comments = models.TextField(blank=True)
     reviewed_at = models.DateTimeField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    plan_version = models.PositiveIntegerField(default=0, editable=False)
+    content_fingerprint = models.CharField(max_length=64, blank=True, editable=False)
+    provenance = models.JSONField(default=dict, editable=False)
 
     class Meta:
         ordering = ["-created_at"]
@@ -342,6 +391,14 @@ class DoctorReview(models.Model):
 
     def __str__(self) -> str:
         return f"DoctorReview {self.pk} ({self.decision})"
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            raise ValidationError("Review history is append-only.")
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError("Review history is append-only.")
 
 
 class FinalReport(models.Model):
@@ -357,6 +414,8 @@ class FinalReport(models.Model):
     )
     report_path = models.CharField(max_length=500)
     report_metadata = models.JSONField(default=dict, blank=True)
+    pdf_content = models.BinaryField(default=bytes, blank=True, editable=False)
+    pdf_sha256 = models.CharField(max_length=64, blank=True, editable=False)
     finalized_at = models.DateTimeField(default=timezone.now)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -367,12 +426,18 @@ class FinalReport(models.Model):
         ]
 
     def clean(self) -> None:
-        if self.wellness_plan.doctor_status != DoctorReviewStatus.APPROVED:
-            raise ValidationError("Final report requires doctor_status=APPROVED.")
+        from .review_integrity import approval_is_current
+        if not approval_is_current(self.wellness_plan):
+            raise ValidationError("Final report requires current, content-bound doctor approval.")
         if self.user_id and self.wellness_plan.user_id and self.user_id != self.wellness_plan.user_id:
             raise ValidationError("Final report user must match the wellness plan user.")
 
     def save(self, *args, **kwargs):
+        if not self._state.adding:
+            previous = type(self).objects.get(pk=self.pk)
+            if previous.pdf_content and any(getattr(previous, field) != getattr(self, field)
+                    for field in ('pdf_content', 'pdf_sha256', 'report_metadata', 'report_path', 'wellness_plan_id', 'user_id')):
+                raise ValidationError("An approved PDF artifact is immutable.")
         self.full_clean()
         return super().save(*args, **kwargs)
 

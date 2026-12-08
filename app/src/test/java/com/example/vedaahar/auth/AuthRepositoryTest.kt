@@ -128,6 +128,15 @@ class AuthRepositoryTest {
     }
 
     @Test
+    fun refusedConnectionExplainsUsbReverseAndWifiRecovery() = runTest {
+        val repository = AuthRepository(FakeAuthApi(loginError = java.net.ConnectException("offline")), FakeTokenStore())
+        val result = repository.login("patient@example.com", "password") as AgenticApiResult.Error
+        assertEquals(AgenticApiErrorType.Network, result.type)
+        assertTrue(result.message.contains("ADB reverse"))
+        assertTrue(result.message.contains("Wi-Fi"))
+    }
+
+    @Test
     fun rejectedRefreshClearsSessionAndRequiresSignIn() = runTest {
         val store = FakeTokenStore("expired", "expired-refresh")
         val repository = AuthRepository(FakeAuthApi(refreshResponse = Response.error(

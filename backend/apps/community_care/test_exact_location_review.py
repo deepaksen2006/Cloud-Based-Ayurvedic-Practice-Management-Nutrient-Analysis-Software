@@ -8,7 +8,7 @@ from django.http import Http404
 from django.test import override_settings
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from apps.authentication.sessions import SessionRefreshToken as RefreshToken
 
 from . import services
 from .duplicate_review import duplicate_is_clear, record_duplicate_review

@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.graphics.pdf.PdfRenderer
 import android.util.AtomicFile
 import androidx.core.content.FileProvider
 import com.example.vedaahar.BuildConfig
@@ -20,7 +21,8 @@ import java.security.MessageDigest
 
 data class DownloadedDraft(
     val planId: Long, val planVersion: Int, val assessmentId: Long,
-    val assessmentVersion: String, val profileVersion: String, val generatedAt: String?
+    val assessmentVersion: String, val profileVersion: String, val generatedAt: String?,
+    val approved: Boolean = false, val contentFingerprint: String? = null, val pdfSha256: String? = null
 )
 
 fun reportOwnerHash(owner: String): String = MessageDigest.getInstance("SHA-256")
@@ -35,28 +37,37 @@ class PatientPdfStore(
         record.assessmentId == assessment?.serverId && record.assessmentVersion == assessment?.serverVersion &&
             assessment?.ready == true && !assessment.localChanges &&
             record.profileVersion == PatientProfileStore.current(context).profileVersion
-    }
+    },
+    private val approvedReports: Boolean = false
 ) {
     private val gson = Gson()
     private fun requireOwner() {
-        check(BuildConfig.AGENTIC_DRAFT_PREVIEW && currentOwner() == owner) {
-            "Sign in to the patient account that downloaded this draft."
+        check((approvedReports || BuildConfig.AGENTIC_DRAFT_PREVIEW) && currentOwner() == owner) {
+            "Sign in to the patient account that downloaded this report."
         }
     }
     private fun filename(record: DownloadedDraft): String {
+        require(record.approved == approvedReports) { "Approved and draft report stores are separate." }
         require(record.planId > 0 && record.planVersion > 0 && record.assessmentId > 0 &&
             record.assessmentVersion.matches(Regex("[0-9a-f]{64}")) &&
             record.profileVersion.matches(Regex("[0-9a-f]{64}"))) { "Invalid saved report reference." }
         val version = reportOwnerHash("${record.assessmentId}:${record.assessmentVersion}:${record.profileVersion}").take(16)
+        if (approvedReports) {
+            require(record.contentFingerprint?.matches(Regex("[0-9a-f]{64}")) == true &&
+                    record.pdfSha256?.matches(Regex("[0-9a-f]{64}")) == true) { "Missing approved report integrity evidence." }
+            return "approved-${record.planId}-v${record.planVersion}-${requireNotNull(record.contentFingerprint).take(16)}-${requireNotNull(record.pdfSha256).take(16)}.pdf"
+        }
         return "draft-${record.planId}-v${record.planVersion}-$version.pdf"
     }
     private fun file(record: DownloadedDraft) = File(
-        File(context.noBackupFilesDir, "patient_draft_reports/${reportOwnerHash(owner)}"), filename(record))
+        File(context.noBackupFilesDir, "${if (approvedReports) "patient_approved_reports" else "patient_draft_reports"}/${reportOwnerHash(owner)}"), filename(record))
+
+    private val preferencesName get() = if (approvedReports) "downloaded_approved_pdf" else "downloaded_draft_pdf"
 
     fun latest(): DownloadedDraft? {
         requireOwner()
         return runCatching {
-            val raw = PatientSession.preferences(context, "downloaded_draft_pdf", owner)?.getString("latest", null)
+            val raw = PatientSession.preferences(context, preferencesName, owner)?.getString("latest", null)
                 ?: return null
             val record = gson.fromJson(raw, DownloadedDraft::class.java)
             record.takeIf { file(it).isFile }
@@ -65,12 +76,29 @@ class PatientPdfStore(
 
     fun save(plan: WellnessPlanResponse, data: ByteArray): DownloadedDraft {
         requireOwner()
-        require(plan.draftPdfAvailable && plan.inputsCurrent && plan.doctorStatus == "PENDING") {
-            "This plan is not eligible for draft PDF export. Refresh its validation status."
+        require(if (approvedReports) approvedPdfEligible(plan) else
+            plan.draftPdfAvailable && plan.inputsCurrent && plan.doctorStatus == "PENDING") {
+            "This plan is not eligible for this PDF export. Refresh its validation status."
         }
         require(data.size <= DraftPdfRepository.MAX_BYTES && DraftPdfRepository.isPdf(data)) { "Invalid PDF response." }
+        if (approvedReports) {
+            val temporary = File.createTempFile("approved-pdf-check-", ".pdf", context.cacheDir)
+            try {
+                temporary.writeBytes(data)
+                ParcelFileDescriptor.open(temporary, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
+                    PdfRenderer(descriptor).use { renderer ->
+                        check(renderer.pageCount in 1..100) { "Approved PDF has an unsupported page count." }
+                        renderer.openPage(0).use { }
+                    }
+                }
+            } catch (error: Exception) {
+                throw IllegalStateException("The approved file is not a readable PDF. Nothing was exported.", error)
+            } finally { temporary.delete() }
+        }
         val record = DownloadedDraft(plan.id, plan.version, requireNotNull(plan.assessmentId),
-            requireNotNull(plan.assessmentVersion), requireNotNull(plan.profileVersion), plan.createdAt)
+            requireNotNull(plan.assessmentVersion), requireNotNull(plan.profileVersion), plan.createdAt,
+            approvedReports, if (approvedReports) plan.contentFingerprint else null,
+            if (approvedReports) pdfSha256(data) else null)
         check(matchesLocalInputs(record)) { "Profile or assessments changed during download. Sync and download a current plan." }
         val target = file(record)
         target.parentFile!!.mkdirs()
@@ -82,7 +110,7 @@ class PatientPdfStore(
             check(matchesLocalInputs(record)) { "Profile or assessments changed during download. Refresh the plan." }
             atomic.finishWrite(stream)
         } catch (error: Exception) { atomic.failWrite(stream); throw error }
-        check(PatientSession.preferences(context, "downloaded_draft_pdf", owner)!!.edit()
+        check(PatientSession.preferences(context, preferencesName, owner)!!.edit()
             .putString("latest", gson.toJson(record)).commit()) { "Could not save the report reference. Check device storage." }
         return record
     }
@@ -92,7 +120,8 @@ class PatientPdfStore(
         check(matchesLocalInputs(record)) { "Saved PDF uses older local profile or assessment versions. Sync and download a current plan." }
         val source = file(record)
         check(source.isFile) { "Saved PDF was not found. Download it again." }
-        val target = File(File(context.cacheDir, "patient_draft_reports/${reportOwnerHash(owner)}"), filename(record))
+        if (approvedReports) readPdf(record)
+        val target = File(File(context.cacheDir, "${if (approvedReports) "patient_approved_reports" else "patient_draft_reports"}/${reportOwnerHash(owner)}"), filename(record))
         target.parentFile!!.mkdirs()
         val atomic = AtomicFile(target)
         val stream = atomic.startWrite()
@@ -115,6 +144,7 @@ class PatientPdfStore(
         check(source.isFile && source.length() <= DraftPdfRepository.MAX_BYTES) { "Private PDF was not found or is too large. Download it again." }
         val data = source.readBytes()
         check(DraftPdfRepository.isPdf(data)) { "Private PDF is invalid. Download it again." }
+        if (approvedReports) check(pdfSha256(data) == record.pdfSha256) { "Saved approved PDF failed its integrity check." }
         assertCurrent(record)
         return data
     }
@@ -123,11 +153,11 @@ class PatientPdfStore(
         val uri = contentUri(record)
         val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/pdf")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        intent.clipData = ClipData.newRawUri("Personalized AI draft PDF", uri)
+        intent.clipData = ClipData.newRawUri(if (approvedReports) "Doctor-approved report PDF" else "Personalized AI draft PDF", uri)
         return try {
             requireOwner()
             context.startActivity(intent)
-            "Opened downloaded draft for plan #${record.planId}."
+            "Opened downloaded ${if (approvedReports) "approved report" else "draft"} for plan #${record.planId}."
         } catch (_: ActivityNotFoundException) {
             "PDF saved privately. No PDF viewer is installed; install a trusted viewer and tap Open Downloaded PDF."
         }
@@ -139,11 +169,14 @@ open class PatientPdfProvider : FileProvider() {
     protected open fun patientOwner(): String? = context?.let { PatientSession.currentKey(it) }
 
     private fun checkAccess(uri: Uri, mode: String = "r") {
-        if (uri.pathSegments.firstOrNull() == "patient_draft_reports") {
+        val root = uri.pathSegments.firstOrNull()
+        if (root == "patient_draft_reports" || root == "patient_approved_reports") {
             val owner = patientOwner()
-            if (!BuildConfig.AGENTIC_DRAFT_PREVIEW || owner == null || mode != "r" ||
+            val pattern = if (root == "patient_approved_reports") "approved-[1-9][0-9]*-v[1-9][0-9]*-[0-9a-f]{16}-[0-9a-f]{16}\\.pdf" else
+                "draft-[1-9][0-9]*-v[1-9][0-9]*-[0-9a-f]{16}\\.pdf"
+            if ((root == "patient_draft_reports" && !BuildConfig.AGENTIC_DRAFT_PREVIEW) || owner == null || mode != "r" ||
                 uri.pathSegments.size != 3 || uri.pathSegments.getOrNull(1) != reportOwnerHash(owner) ||
-                !uri.lastPathSegment.orEmpty().matches(Regex("draft-[1-9][0-9]*-v[1-9][0-9]*-[0-9a-f]{16}\\.pdf"))) {
+                !uri.lastPathSegment.orEmpty().matches(Regex(pattern))) {
                 throw FileNotFoundException("This report belongs to a different patient session.")
             }
         }

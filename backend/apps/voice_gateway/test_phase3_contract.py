@@ -11,9 +11,10 @@ from uuid import uuid4
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.test import override_settings
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from apps.authentication.sessions import SessionRefreshToken as RefreshToken
 
 from .contracts import ROOT, load_manifest
 from .tests import WAV
@@ -24,6 +25,12 @@ VOICE_PYTHON = VOICE_ROOT / ".venv/Scripts/python.exe"
 
 @unittest.skipUnless(VOICE_PYTHON.is_file(), "Existing Phase 3 API interpreter unavailable; no install attempted")
 class Phase3HTTPContractTests(APITestCase):
+    def setUp(self):
+        super().setUp()
+        # APITestCase rolls back users, but the throttle cache survives. A reused
+        # user PK must not inherit requests from the all-question Hindi tests.
+        cache.clear()
+
     def test_unchanged_service_real_http_deterministic_parser_and_unavailable_models(self):
         with socket.socket() as reservation:
             reservation.bind(("127.0.0.1", 0))

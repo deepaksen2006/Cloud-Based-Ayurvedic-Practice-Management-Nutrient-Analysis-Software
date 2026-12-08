@@ -1,0 +1,17 @@
+# Mirrors the available upstream manifest; source provenance recorded separately.
+# Python 3.11.9; direct runtime versions inspected in the Phase 2 environment.
+# No dependency installation is performed by editing this manifest.
+fastapi==0.162.0
+starlette==1.10.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+pydantic==2.14.2
+python-dotenv==1.2.4
+pymupdf==2.0
+pillow==13.0.0
+opencv-python==5.0.0.93
+numpy==2.4.6
+pytesseract==0.3.13
+reportlab==5.1.0
+# PaddleOCR/PaddlePaddle are optional and deliberately not installed by default.
+# Tests use unittest; httpx/pytest are not required.

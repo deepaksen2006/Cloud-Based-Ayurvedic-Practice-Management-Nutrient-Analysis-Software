@@ -14,6 +14,7 @@ from reportlab.lib.units import mm
 from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from agent_engine.services.report_workflow import TwoReportWorkflow
+from agent_engine.services.patient_context import report_context
 
 
 class TwoReportPDFGenerator:
@@ -66,6 +67,11 @@ class TwoReportPDFGenerator:
         report = workflow.create_assessment_report(); data = report["assessment_data"]; meta = report["metadata"]; profile = data["patient_profile"]
         story: list[Any] = [Paragraph("PRELIMINARY AI ASSESSMENT — NOT DOCTOR APPROVED", self.section), Paragraph("Doctor review is required before personalized recommendations are finalized.", self.body)]
         story += [Paragraph("2. Patient Profile", self.section), self._table([[self._p("Field"), self._p("Information")], *[[self._p(k.replace("_", " ").title()), self._p(profile.get(k))] for k in ("name", "patient_id", "age", "gender", "height_cm", "weight_kg", "dietary_preference")]], [55*mm, 131*mm])]
+        context = report_context(profile)
+        story += [Paragraph('Patient-reported safety information', self.section), self._p(context['medical_information_status'])]
+        for field, value in context['safety'].items():
+            display = 'Unknown - not provided' if value['status'] == 'unknown' else '; '.join(value['values']) or 'None recorded'
+            story.append(self._p(field.replace('_', ' ').title() + ': ' + display))
         story += [Paragraph("3. Pre-consultation Summary", self.section), self._table([[self._p("Item"), self._p("Patient-provided information")], *[[self._p(k.replace("_", " ").title()), self._p(self._list(v))] for k, v in data["pre_consultation"].items()]], [55*mm, 131*mm])]
         score_rows = [[self._p("Assessment"), self._p("Recorded scores")]]
         for number, name in enumerate(("prakriti", "vikriti", "agni"), start=4):

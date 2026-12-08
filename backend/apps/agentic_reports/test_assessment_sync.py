@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from apps.authentication.sessions import SessionRefreshToken as RefreshToken
 
 from .assessment_sync import assessment_version, content_version
 from .models import AssessmentResult, PatientProfile, AgentRun, WellnessPlan
@@ -83,7 +83,7 @@ class AssessmentSynchronizationTests(APITestCase):
         self.assertEqual(AssessmentResult.objects.count(), 0)
 
     def test_missing_and_expired_jwt_do_not_save_results(self):
-        from rest_framework_simplejwt.tokens import AccessToken
+        from apps.authentication.sessions import SessionAccessToken as AccessToken
         from datetime import timedelta
         self.client.credentials()
         self.assertEqual(self.submit().status_code, 401)

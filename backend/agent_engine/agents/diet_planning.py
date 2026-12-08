@@ -9,6 +9,7 @@ from agent_engine.agents.diet_validation import DietValidator
 from agent_engine.agents.diet_replanner import DietReplanner
 from agent_engine.services.food_repository import FoodRepository
 from agent_engine.services.nutrition_calculator import calculate_energy_target
+from agent_engine.services.patient_context import attach_context
 
 
 MAX_RETRIES = 3
@@ -675,6 +676,8 @@ def diet_planning_agent(
         "excluded_foods_log": excluded_log,
     }
 
+    formatted_output['diet_plan'] = attach_context(formatted_output['diet_plan'],
+        state.get('patient_profile') or patient_profile, ayurvedic_assessment)
     return {
         "food_candidates": ranked_candidates,
         "meal_plan": formatted_output[

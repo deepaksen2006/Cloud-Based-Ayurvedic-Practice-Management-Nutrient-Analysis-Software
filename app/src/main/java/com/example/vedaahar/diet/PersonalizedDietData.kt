@@ -14,7 +14,8 @@ data class PersonalizedDietData(
     val foodsToAvoid: List<String>,
     val foodsToEatSource: String,
     val foodsToAvoidSource: String,
-    val usable: Boolean
+    val usable: Boolean,
+    val patientDetails: List<NutritionMetric> = emptyList()
 ) {
     fun day(number: Int) = content.diet?.days?.firstOrNull { it.day == number }
 }
@@ -30,10 +31,18 @@ fun WellnessPlanResponse.personalizedDietData(profile: StoredPatientProfile? = n
         strings(lifestylePlan?.get("safety_flags"))).distinct()
     val explicitEat = if (usable) strings(dietPlan?.get("foods_to_prefer")) + strings(dietPlan?.get("foods_to_eat")) else emptyList()
     val eat = explicitEat.ifEmpty { content.diet?.days.orEmpty().flatMap { it.meals }.flatMap { it.foods }.map { it.name } }.distinct()
+    val context = dietPlan?.get("patient_context") as? Map<*, *>
+    val safety = context?.get("safety") as? Map<*, *>
     val frozen = (validation?.get("profile") as? Map<*, *>)
     val matchingLocal = profile?.takeIf { profileVersion != null && it.profileVersion == profileVersion }
     val avoid = if (usable) buildList {
-        addAll(strings(dietPlan?.get("foods_to_avoid")))
+        addAll((dietPlan?.get("foods_to_avoid") as? List<*>).orEmpty().mapNotNull { item ->
+            when (item) {
+                is String -> item
+                is Map<*, *> -> item["item"]?.toString()?.let { "$it - ${item["basis"] ?: "Recorded restriction"}" }
+                else -> null
+            }
+        })
         addAll(strings(frozen?.get("foods_to_avoid") ?: matchingLocal?.foodsToAvoid).map { "Avoid: $it" })
         addAll(strings(frozen?.get("allergies") ?: matchingLocal?.allergies).map { "Allergy: $it" })
         addAll(strings(frozen?.get("food_intolerances") ?: matchingLocal?.foodIntolerances).map { "Intolerance: $it" })
@@ -42,7 +51,23 @@ fun WellnessPlanResponse.personalizedDietData(profile: StoredPatientProfile? = n
     return PersonalizedDietData(content, warnings, eat, avoid,
         if (explicitEat.isNotEmpty()) "Included in the saved plan's food guidance." else "Foods included in your saved meal schedule; follow their recorded portions.",
         if (frozen != null || matchingLocal != null) "From the saved plan and matching patient restrictions."
-        else "Only avoidance guidance supplied with this plan is shown.", usable)
+        else "Only avoidance guidance supplied with this plan is shown.", usable,
+        if (!usable || context == null) emptyList() else buildList {
+            val snapshot = context["profile"] as? Map<*, *>
+            for (field in listOf("name", "age", "date_of_birth", "gender", "height_cm", "weight_kg", "dietary_preference", "goal", "activity_level", "pregnancy_information"))
+                add(NutritionMetric(field.replace('_', ' '), snapshot?.get(field)?.toString()?.takeIf(String::isNotBlank) ?: "Not provided"))
+            for (field in listOf("allergies", "food_intolerances", "foods_to_avoid", "health_conditions", "doctor_restrictions", "current_medicines", "medicine_allergies", "medication_restrictions")) {
+                val info = safety?.get(field) as? Map<*, *>
+                val value = when (info?.get("status")) {
+                    "recorded" -> strings(info["values"]).joinToString()
+                    "none_recorded" -> "None recorded"
+                    else -> "Unknown - not provided"
+                }
+                add(NutritionMetric(field.replace('_', ' '), value))
+            }
+            add(NutritionMetric("Health information", context["medical_information_status"]?.toString() ?: "Not verified"))
+            add(NutritionMetric("Information not provided", strings(context["information_not_provided"]).joinToString().ifBlank { "No safety field unanswered" }))
+        })
 }
 
 private fun strings(value: Any?): List<String> = when (value) {

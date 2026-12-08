@@ -78,6 +78,15 @@ class DraftPdfTests(APITestCase):
         self.assertEqual(self.client.get(f"/api/agentic/plans/{plan.pk}/report/").status_code, 409)
         self.assertFalse(FinalReport.objects.exists())
 
+    def test_renderer_labels_unknown_safety_context_instead_of_claiming_none(self):
+        from .draft_pdf import render_draft_pdf
+        plan = self.plan()
+        plan.agent_run.request_payload['patient_profile']['allergies'] = None
+        raw = render_draft_pdf(plan)  # Rendering only; endpoint remains gated.
+        text = '\n'.join(page.extract_text() for page in PdfReader(BytesIO(raw)).pages)
+        self.assertIn('Allergies: Unknown - not provided', text)
+        self.assertIn('Information not provided', text)
+
     def test_jwt_owner_and_development_gates(self):
         plan = self.plan()
         self.client.credentials()
@@ -90,7 +99,7 @@ class DraftPdfTests(APITestCase):
             self.assertEqual(self.download(plan).status_code, 403)
         with override_settings(AGENTIC_DRAFT_PREVIEW_ENABLED=False):
             self.assertEqual(self.download(plan).status_code, 403)
-        from rest_framework_simplejwt.tokens import AccessToken
+        from apps.authentication.sessions import SessionAccessToken as AccessToken
         from datetime import timedelta
         token = AccessToken.for_user(self.patient)
         token.set_exp(lifetime=timedelta(seconds=-1))
@@ -130,6 +139,56 @@ class DraftPdfTests(APITestCase):
         self.payload["profile_version"] = profile_version(self.profile)
         plan = self.plan()
         self.assertEqual(self.download(plan).status_code, 409)
+
+    def test_identified_clinical_context_exports_only_a_marked_review_copy(self):
+        from .generation import profile_version
+        from .draft_pdf import REVIEW_COPY_LABEL, REVIEW_COPY_NOTICE
+        self.client.patch('/api/profile/', {'health_conditions': ['Synthetic condition'],
+            'current_medicines': ['Synthetic medicine'], 'medication_restrictions': ['milk'],
+            'doctor_restrictions': ['peanuts']}, format='json')
+        self.profile.refresh_from_db()
+        self.payload['profile_version'] = profile_version(self.profile)
+        plan = self.plan([
+            'Condition-specific dietary safety rules are not implemented; practitioner review is required.',
+            'REVIEW REQUIRED: doctor must reconcile patient-provided current medicines with the plan.',
+            'REVIEW REQUIRED: doctor must reconcile patient-provided doctor restrictions with the plan.',
+            'REVIEW REQUIRED: doctor must reconcile health conditions with the diet and lifestyle draft.',
+            'REVIEW REQUIRED: doctor must reconcile medication restrictions with the diet and lifestyle draft.',
+        ])
+        plan.validation['diet_validation']['checks']['patient_constraints'] = 'REVIEW_REQUIRED'
+        plan.save()
+        result = self.download(plan)
+        self.assertEqual(200, result.status_code, getattr(result, 'data', None))
+        pages = [page.extract_text() for page in PdfReader(BytesIO(result.content)).pages]
+        self.assertTrue(all(REVIEW_COPY_LABEL in page and DISCLAIMER in page for page in pages))
+        self.assertIn(REVIEW_COPY_NOTICE, ' '.join('\n'.join(pages).split()))
+        self.assertIn('Synthetic condition', '\n'.join(pages))
+        self.assertIn('Condition-specific dietary safety rules are not implemented', '\n'.join(pages))
+        plan.refresh_from_db()
+        self.assertEqual('PENDING', plan.doctor_status)
+        self.assertEqual(409, self.client.get(f'/api/agentic/plans/{plan.pk}/report/').status_code)
+        self.assertFalse(FinalReport.objects.exists())
+        artifact = Path('build/pdf-download-repair/synthetic-clinical-review.pdf')
+        artifact.parent.mkdir(parents=True, exist_ok=True)
+        artifact.write_bytes(result.content)
+
+        # A recognized clinical warning must not exempt unrelated warnings or
+        # the ingredient checks from the normal export gates.
+        plan.validation['warnings'].append('Unrecognized safety limitation')
+        plan.save()
+        blocked = self.download(plan)
+        self.assertEqual(409, blocked.status_code)
+        self.assertIn('Unrecognized safety limitation', ' '.join(blocked.data['reasons']))
+        plan.validation['warnings'].pop()
+        plan.save()
+        food = plan.diet_plan['days'][0]['meals'][0]['foods'][0]
+        for ingredient in ('whey', 'groundnuts'):
+            with self.subTest(restricted_ingredient=ingredient):
+                food['ingredients'] = [ingredient]
+                plan.save()
+                blocked = self.download(plan)
+                self.assertEqual(409, blocked.status_code)
+                self.assertIn('A selected food violates recorded dietary restrictions.', blocked.data['reasons'])
 
     def test_real_saved_graph_pdf(self):
         import os

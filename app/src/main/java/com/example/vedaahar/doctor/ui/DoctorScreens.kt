@@ -1,516 +1,310 @@
 package com.example.vedaahar.doctor.ui
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.vedaahar.BackButton
-import com.example.vedaahar.doctor.domain.DoctorConsultation
-import com.example.vedaahar.doctor.domain.VerifiedDoctor
+import com.example.vedaahar.doctor.data.*
 import com.example.vedaahar.doctor.viewmodel.DoctorViewModel
-import com.example.vedaahar.ui.theme.BeigeBorder
-import com.example.vedaahar.ui.theme.Cream
-import com.example.vedaahar.ui.theme.DarkForestGreen
-import com.example.vedaahar.ui.theme.ForestGreen
-import com.example.vedaahar.ui.theme.LightSage
-import com.example.vedaahar.ui.theme.PureWhite
-import com.example.vedaahar.ui.theme.SageGreen
-import com.example.vedaahar.ui.theme.SoftBlueGray
-
-private val DoctorGold = Color(0xFFF1E6DC)
-private val DoctorWarmCard = Color(0xFFFFFFFF)
+import com.example.vedaahar.doctor.viewmodel.DoctorUiState
+import com.example.vedaahar.network.dto.WellnessPlanResponse
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
-fun DoctorModuleRoute(
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier,
-    viewModel: DoctorViewModel = viewModel()
-) {
-    val state by viewModel.uiState.collectAsState()
-    if (state.isLoggedIn) {
-        DoctorDashboardScreen(onBack = onBack, viewModel = viewModel, modifier = modifier)
-    } else {
-        DoctorAuthScreen(
-            onBack = onBack,
-            onLogin = viewModel::login,
-            onRegister = viewModel::register,
-            modifier = modifier
-        )
+fun DoctorModuleRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    val context=LocalContext.current.applicationContext
+    val repository=remember(context) { DoctorRepository.create(context) }
+    val model:DoctorViewModel=viewModel(factory=remember(repository) { DoctorViewModel.Factory(repository) })
+    val lifecycle=LocalLifecycleOwner.current
+    DisposableEffect(model,lifecycle) {
+        val observer=LifecycleEventObserver { _,event -> when(event) {
+            Lifecycle.Event.ON_RESUME -> model.refresh()
+            Lifecycle.Event.ON_STOP -> model.background()
+            else -> Unit
+        } }
+        lifecycle.lifecycle.addObserver(observer)
+        val stop=DoctorRepository.tokens(context).observeChanges { model.sessionChanged() }
+        onDispose { lifecycle.lifecycle.removeObserver(observer); stop(); model.background() }
     }
+    LaunchedEffect(model) { model.refresh() }
+    val leave={ model.logout(); onBack() }
+    BackHandler { leave() }
+    DoctorWorkspace(model,leave,modifier)
 }
 
+/** Shared by normal navigation and the opt-in physical workflow acceptance. */
 @Composable
-fun PatientVerifiedDoctorsSection(
-    doctors: List<VerifiedDoctor>,
-    onConsultNow: (VerifiedDoctor) -> Unit = {}
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SectionTitle("Verified Ayurvedic Doctors")
-        doctors.forEach { doctor ->
-            DoctorPatientCard(doctor = doctor, onConsultNow = { onConsultNow(doctor) })
+fun DoctorWorkspace(model: DoctorViewModel, onBack: () -> Unit, modifier: Modifier = Modifier) {
+    val state by model.uiState.collectAsState()
+    val context=LocalContext.current
+    val scope=rememberCoroutineScope()
+    var pickerSession by remember { mutableStateOf<String?>(null) }
+    var pickerRevision by remember { mutableStateOf<Int?>(null) }
+    val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val expected=pickerSession
+        val revision=pickerRevision
+        if (uri!=null && expected!=null) scope.launch {
+            val content=runCatching { withContext(Dispatchers.IO) {
+                val mime=context.contentResolver.getType(uri) ?: "application/octet-stream"
+                val bytes=context.contentResolver.openInputStream(uri)?.use { it.readBytesBounded(DoctorRepository.MAX_CREDENTIAL_BYTES) }
+                    ?: throw java.io.IOException("No credential data")
+                bytes to mime
+            } }
+            content.onSuccess { model.uploadCredential(it.first,it.second,expected,revision) }
+                .onFailure { model.showInputError("Credential could not be read. Choose a PDF, PNG or JPEG of at most 5 MiB.") }
+        }
+    }
+    Surface(modifier.fillMaxSize(), color=MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement=Arrangement.spacedBy(14.dp)) {
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                TextButton(onClick=onBack) { Text("Back to patient welcome") }
+                if (state.session!=null) TextButton(onClick=model::logout,modifier=Modifier.testTag("doctor-logout")) { Text("Sign out") }
+            }
+            Text("Doctor workspace",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+            if (state.loading || state.busy) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("doctor-loading"))
+            state.error?.let { Text(it.message,color=MaterialTheme.colorScheme.error,modifier=Modifier.testTag("doctor-error")) }
+            state.notice?.let { Text(it,modifier=Modifier.testTag("doctor-notice")) }
+            if (state.session==null) DoctorAuthForm(state,model)
+            else {
+                com.example.vedaahar.auth.SessionSecurityControls(doctor=true,onSignedOut=model::logout)
+                Button(onClick={model.refresh()},enabled=!state.busy,modifier=Modifier.testTag("doctor-refresh")) { Text("Refresh verification and reports") }
+                state.profile?.let { doctor ->
+                    DoctorProfilePanel(doctor,state.loading||state.busy,model) {
+                        pickerSession=state.session
+                        pickerRevision=doctor.revision
+                        picker.launch(arrayOf("application/pdf","image/png","image/jpeg"))
+                    }
+                    if (doctor.canReview && !state.loading) {
+                        if (state.selected!=null) DoctorReportPanel(state.selected!!,state,model)
+                        else DoctorQueue(state,model)
+                    } else if (!doctor.canReview) Text(verificationMessage(doctor.verificationStatus),modifier=Modifier.testTag("doctor-access-restricted"))
+                }
+            }
         }
     }
 }
 
+fun verificationMessage(status:String)=when(status) {
+    "DRAFT" -> "Complete your council, jurisdiction and qualifications, upload supporting evidence if available, then submit for independent verification."
+    "PENDING" -> "Your credentials are pending independent review. Assigned patient information is restricted until verification is complete."
+    "REJECTED" -> "Credential verification was rejected. Read the review reason, correct your profile or evidence, and resubmit."
+    "SUSPENDED" -> "Doctor access is suspended. Contact the verification team. Editing your profile cannot lift a suspension."
+    "VERIFIED" -> "Your account is inactive or report access is unavailable. Refresh or contact the verification team."
+    else -> "Verification status is unavailable. Refresh before continuing."
+}
+
 @Composable
-private fun DoctorAuthScreen(
-    onBack: () -> Unit,
-    onLogin: () -> Unit,
-    onRegister: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    var registering by remember { mutableStateOf(false) }
-    var name by remember { mutableStateOf("") }
-    var phone by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
+private fun DoctorAuthForm(state:DoctorUiState,model:DoctorViewModel) {
+    var register by remember { mutableStateOf(false) }
+    var identifier by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var bams by remember { mutableStateOf("") }
-    var specialization by remember { mutableStateOf("") }
-    var experience by remember { mutableStateOf("") }
-    var clinic by remember { mutableStateOf("") }
-    var fee by remember { mutableStateOf("") }
-    var bio by remember { mutableStateOf("") }
+    LaunchedEffect(state.notice) { if(state.notice?.startsWith("Continue to sign in")==true) { register=false;password="" } }
+    Row {
+        TextButton(onClick={register=false},enabled=!state.loading) { Text("Doctor sign in") }
+        TextButton(onClick={register=true},enabled=!state.loading,modifier=Modifier.testTag("doctor-show-register")) { Text("Register doctor") }
+    }
+    if(register) DoctorProfileForm(null,state.loading) { registration -> model.register(registration) }
+    else {
+        Input("Email or phone",identifier,{identifier=it},"doctor-identifier",!state.loading)
+        OutlinedTextField(password,{password=it},label={Text("Password")},visualTransformation=PasswordVisualTransformation(),
+            modifier=Modifier.fillMaxWidth().testTag("doctor-password"),enabled=!state.loading,singleLine=true)
+        Button(onClick={model.login(identifier,password);password=""},enabled=!state.loading&&identifier.isNotBlank()&&password.isNotBlank(),
+            modifier=Modifier.fillMaxWidth().testTag("doctor-login")) { Text("Sign in as doctor") }
+    }
+}
 
-    DoctorSurface(modifier = modifier) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .statusBarsPadding()
-                .padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            DoctorBackButton(onBack)
-            PremiumDoctorCard {
-                Column(modifier = Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    DoctorBadge(if (registering) "Doctor Registration" else "Doctor Login")
-                    Text(
-                        if (registering) "Join VedaAahar as a BAMS Doctor" else "Welcome back, Doctor",
-                        color = DarkForestGreen,
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 31.sp,
-                        lineHeight = 35.sp
-                    )
-                    Text(
-                        if (registering) "Your profile appears in patient consult only after verification." else "Use email or phone with password to access consultations.",
-                        color = SoftBlueGray,
-                        lineHeight = 22.sp
-                    )
-                    if (registering) {
-                        DoctorTextField("Full Name", name) { name = it }
-                        DoctorTextField("Phone Number", phone) { phone = it }
-                    }
-                    DoctorTextField(if (registering) "Email" else "Email or Phone", email) { email = it }
-                    DoctorTextField("Password", password, isPassword = true) { password = it }
-                    if (registering) {
-                        DoctorTextField("BAMS Registration Number", bams) { bams = it }
-                        DoctorTextField("Specialization", specialization) { specialization = it }
-                        DoctorTextField("Experience", experience) { experience = it }
-                        DoctorTextField("Clinic Name", clinic) { clinic = it }
-                        DoctorTextField("Consultation Fee", fee) { fee = it }
-                        DoctorTextField("Bio/About", bio) { bio = it }
-                        UploadPlaceholder("Profile Photo")
-                        UploadPlaceholder("BAMS Degree Certificate")
-                    }
-                    Button(
-                        onClick = if (registering) onRegister else onLogin,
-                        modifier = Modifier.fillMaxWidth().height(54.dp),
-                        shape = RoundedCornerShape(50),
-                        colors = ButtonDefaults.buttonColors(containerColor = ForestGreen, contentColor = PureWhite)
-                    ) {
-                        Text(if (registering) "Submit for Verification" else "Login", fontWeight = FontWeight.Bold)
-                    }
-                    OutlinedButton(
-                        onClick = { registering = !registering },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(50),
-                        border = BorderStroke(1.dp, BeigeBorder),
-                        colors = ButtonDefaults.outlinedButtonColors(containerColor = DoctorWarmCard, contentColor = ForestGreen)
-                    ) {
-                        Text(if (registering) "Already registered? Login" else "New doctor? Register")
-                    }
-                }
-            }
+@Composable
+private fun DoctorProfilePanel(doctor:DoctorProfile,busy:Boolean,model:DoctorViewModel,onUpload:()->Unit) {
+    Text(doctor.fullName,style=MaterialTheme.typography.titleLarge)
+    Text("Verification: ${doctor.verificationStatus}",modifier=Modifier.testTag("doctor-verification-${doctor.verificationStatus}"))
+    Text("${doctor.registrationNumber} · ${doctor.council}\n${doctor.jurisdiction}")
+    Text("${doctor.specialization} · ${doctor.clinicName}")
+    Text(if(doctor.credentialAvailable) "Credential uploaded privately. Uploading evidence does not grant verification." else "No current private credential uploaded. Trusted council evidence can also be reviewed by the verification team.")
+    Text("Registration format checks do not establish professional standing. An independent authorized verifier must review trusted evidence.")
+    doctor.affiliations.orEmpty().forEach { Text("${it.hospitalName}: ${if(it.active&&it.verified) "Verified hospital affiliation" else "Not a verified active hospital affiliation"}") }
+    Expandable("Profile and credentials",key=doctor.id.toString()) {
+        DoctorProfileForm(doctor,busy) { form ->
+            model.updateProfile(mapOf("full_name" to form.fullName,"phone" to form.phone,
+                "bams_registration_number" to form.registrationNumber,"registration_council" to form.council,
+                "registration_jurisdiction" to form.jurisdiction,"qualifications" to form.qualifications,
+                "specialization" to form.specialization,"experience" to form.experience,"clinic_name" to form.clinicName,
+                "consultation_fee" to form.consultationFee,"bio" to form.bio,"expected_revision" to doctor.revision))
+        }
+        OutlinedButton(onClick=onUpload,enabled=!busy,modifier=Modifier.testTag("doctor-upload-credential")) { Text("Upload private credential") }
+    }
+    if (doctor.verificationStatus in setOf("DRAFT","REJECTED"))
+        Button(onClick=model::submitCredentials,enabled=!busy,modifier=Modifier.testTag("doctor-submit-credentials")) { Text("Submit credentials for verification") }
+    Expandable("Verification history",key=doctor.id.toString()) {
+        if(doctor.verificationHistory.isNullOrEmpty()) Text("No verification decisions yet.")
+        doctor.verificationHistory.orEmpty().forEach { event ->
+            Text("${event.action} · ${event.status} · ${event.timestamp.orEmpty()}",fontWeight=FontWeight.Bold)
+            event.reason?.takeIf(String::isNotBlank)?.let { Text(it) }
         }
     }
 }
 
 @Composable
-private fun DoctorDashboardScreen(
-    onBack: () -> Unit,
-    viewModel: DoctorViewModel,
-    modifier: Modifier = Modifier
-) {
-    val state by viewModel.uiState.collectAsState()
-    var tab by remember { mutableIntStateOf(0) }
-    val tabs = listOf("Dashboard", "Consultations", "Patients", "Diet Plans", "Profile")
-    DoctorSurface(modifier = modifier) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .statusBarsPadding()
-                    .padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                DoctorBackButton(onBack)
-                when (tab) {
-                    0 -> DashboardTab(viewModel)
-                    1 -> ConsultationsTab(state.consultations)
-                    2 -> PatientsTab(state.consultations)
-                    3 -> DietPlansTab()
-                    else -> ProfileTab(viewModel)
-                }
+private fun DoctorProfileForm(profile:DoctorProfile?,busy:Boolean,onSave:(DoctorRegistration)->Unit) {
+    val key="${profile?.id}:${profile?.revision}"
+    var name by remember(key) { mutableStateOf(profile?.fullName.orEmpty()) }
+    var phone by remember(key) { mutableStateOf(profile?.phone.orEmpty()) }
+    var email by remember(key) { mutableStateOf(profile?.email.orEmpty()) }
+    var password by remember(key) { mutableStateOf("") }
+    var registration by remember(key) { mutableStateOf(profile?.registrationNumber.orEmpty()) }
+    var council by remember(key) { mutableStateOf(profile?.council.orEmpty()) }
+    var jurisdiction by remember(key) { mutableStateOf(profile?.jurisdiction.orEmpty()) }
+    var qualifications by remember(key) { mutableStateOf(profile?.qualifications.orEmpty().joinToString(", ")) }
+    var specialization by remember(key) { mutableStateOf(profile?.specialization.orEmpty()) }
+    var experience by remember(key) { mutableStateOf(profile?.experience?.toString().orEmpty()) }
+    var clinic by remember(key) { mutableStateOf(profile?.clinicName.orEmpty()) }
+    var fee by remember(key) { mutableStateOf(profile?.consultationFee.orEmpty()) }
+    var bio by remember(key) { mutableStateOf(profile?.bio.orEmpty()) }
+    Input("Full name",name,{name=it},"doctor-name",!busy)
+    Input("Phone",phone,{phone=it},"doctor-phone",!busy)
+    Input("Email",email,{email=it},"doctor-email",!busy&&profile==null)
+    if(profile==null) OutlinedTextField(password,{password=it},label={Text("Password")},visualTransformation=PasswordVisualTransformation(),
+        modifier=Modifier.fillMaxWidth().testTag("doctor-register-password"),singleLine=true,enabled=!busy)
+    Input("Medical registration number",registration,{registration=it},"doctor-registration",!busy)
+    Input("Issuing medical council",council,{council=it},"doctor-council",!busy)
+    Input("Registration country / state / jurisdiction",jurisdiction,{jurisdiction=it},"doctor-jurisdiction",!busy)
+    Input("Qualifications (comma separated)",qualifications,{qualifications=it},"doctor-qualifications",!busy)
+    Input("Specialization",specialization,{specialization=it},"doctor-specialization",!busy)
+    Input("Years of experience",experience,{experience=it},"doctor-experience",!busy)
+    Input("Clinic name",clinic,{clinic=it},"doctor-clinic",!busy)
+    Input("Consultation fee",fee,{fee=it},"doctor-fee",!busy)
+    Input("Professional biography",bio,{bio=it},"doctor-bio",!busy)
+    val valid=listOf(name,phone,email,registration,council,jurisdiction,qualifications,specialization,clinic).all(String::isNotBlank)&&
+        experience.toIntOrNull() in 0..70 && (fee.toBigDecimalOrNull()?.signum()?:-1)>=0 && (profile!=null||password.length>=8)
+    Button(onClick={
+        onSave(DoctorRegistration(name.trim(),phone.trim(),email.trim(),password,registration.trim(),council.trim(),jurisdiction.trim(),
+            qualifications.split(',').map(String::trim).filter(String::isNotBlank),specialization.trim(),experience.toInt(),clinic.trim(),fee,bio))
+        password=""
+    },enabled=!busy&&valid,modifier=Modifier.fillMaxWidth().testTag(if(profile==null) "doctor-register" else "doctor-save-profile")) {
+        Text(if(profile==null) "Create doctor account" else "Save profile")
+    }
+    if(profile!=null) Text("Changing identity or professional claims requires re-verification and can invalidate previous report approval.")
+}
+
+@Composable
+private fun DoctorQueue(state:DoctorUiState,model:DoctorViewModel) {
+    Text("Assigned reports",style=MaterialTheme.typography.titleLarge)
+    for ((status,label) in listOf("PENDING" to "Pending reviews","APPROVED" to "Approved reports","REJECTED" to "Rejected reports",
+        "CHANGES_REQUESTED" to "Revision requests","ALL" to "All report history"))
+        FilterChip(selected=state.filter==status,onClick={model.refresh(status)},label={Text(label)},modifier=Modifier.testTag("doctor-filter-$status"))
+    if(state.reports.isEmpty()) Text("No assigned reports in this category.",modifier=Modifier.testTag("doctor-empty"))
+    state.reports.forEach { report ->
+        OutlinedCard(onClick={model.openReport(report.id)},modifier=Modifier.fillMaxWidth().testTag("doctor-report-${report.id}")) {
+            Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                Text(report.patientLabel ?: "Assigned patient",fontWeight=FontWeight.Bold)
+                Text("Report #${report.id} · version ${report.version} · ${report.status.orEmpty()}")
+                if(!report.inputsCurrent || !report.latestVersion) Text("Outdated inputs or historical version; review freshness before taking action.")
             }
-            NavigationBar(containerColor = DoctorWarmCard, modifier = Modifier.navigationBarsPadding()) {
-                tabs.forEachIndexed { index, title ->
-                    NavigationBarItem(
-                        selected = tab == index,
-                        onClick = { tab = index },
-                        icon = {
-                            Icon(
-                                imageVector = when (index) {
-                                    0 -> Icons.Filled.Home
-                                    1 -> Icons.Filled.Favorite
-                                    4 -> Icons.Filled.Person
-                                    else -> Icons.Filled.Star
-                                },
-                                contentDescription = title
-                            )
-                        },
-                        label = { Text(title, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    )
-                }
-            }
+        }
+    }
+    Row {
+        if(state.page>1) TextButton(onClick={model.refresh(state.filter,state.page-1)}) { Text("Previous page") }
+        if(state.hasNext) TextButton(onClick={model.refresh(state.filter,state.page+1)}) { Text("Next page") }
+    }
+}
+
+@Composable
+private fun DoctorReportPanel(plan:WellnessPlanResponse,state:DoctorUiState,model:DoctorViewModel) {
+    val key="${state.session}:${plan.id}:${plan.contentFingerprint}"
+    var feedback by remember(key) { mutableStateOf("") }
+    var comments by remember(key) { mutableStateOf("") }
+    var instructions by remember(key) { mutableStateOf("") }
+    var acknowledged by remember(key) { mutableStateOf(false) }
+    var confirmation by remember(key) { mutableStateOf<ReviewAction?>(null) }
+    TextButton(onClick={model.refresh()},enabled=!state.busy) { Text("Back to assigned reports") }
+    Text(plan.patientLabel ?: "Assigned patient",style=MaterialTheme.typography.titleLarge)
+    Text("Report #${plan.id} · version ${plan.version}",modifier=Modifier.testTag("doctor-selected-version"))
+    Text("Review status: ${plan.doctorStatus}",modifier=Modifier.testTag("doctor-report-status"))
+    Text("Technical validation: ${plan.validationStatus}")
+    if(!plan.inputsCurrent) Text("Patient assessment or profile changed. Generate a current report before approval.",color=MaterialTheme.colorScheme.error)
+    plan.reviewChecks?.failures.orEmpty().forEach { Text(it,color=MaterialTheme.colorScheme.error) }
+    plan.reviewChecks?.warnings.orEmpty().forEach { Text(it) }
+    Expandable("Saved patient assessment",key=key) { ReportFacts(plan.assessmentSummary) }
+    Expandable("Diet plan and patient safety information",key=key) { ReportFacts(plan.dietPlan) }
+    Expandable("Lifestyle plan and source evidence",key=key) { ReportFacts(plan.lifestylePlan) }
+    Input("Feedback / reason for rejection or revision",feedback,{feedback=it},"doctor-review-feedback",!state.busy)
+    Input("Review comments",comments,{comments=it},"doctor-review-comments",!state.busy)
+    Input("Revised doctor instructions (optional; one per line)",instructions,{instructions=it},"doctor-revised-instructions",!state.busy)
+    Text("A revision without changed instructions stays pending content correction. New instructions create a separately validated version; approval is a separate review.")
+    if(instructions.isNotBlank()) Text("Save these instructions with Request revision before approving the resulting version.")
+    Row {
+        Checkbox(acknowledged,{acknowledged=it},enabled=!state.busy,modifier=Modifier.testTag("doctor-acknowledge-warnings"))
+        Text("I reviewed the saved report, patient safety information, source limitations and listed warnings.",Modifier.weight(1f))
+    }
+    val controls=plan.reviewCapabilities
+    Button(onClick={confirmation=ReviewAction.APPROVE},enabled=!state.busy&&controls?.canApprove==true&&acknowledged&&instructions.isBlank(),
+        modifier=Modifier.fillMaxWidth().testTag("doctor-approve")) { Text("Approve this version") }
+    OutlinedButton(onClick={confirmation=ReviewAction.REJECT},enabled=!state.busy&&controls?.canReject==true&&feedback.isNotBlank(),
+        modifier=Modifier.fillMaxWidth().testTag("doctor-reject")) { Text("Reject this version") }
+    OutlinedButton(onClick={confirmation=ReviewAction.REVISE},enabled=!state.busy&&controls?.canRequestRevision==true&&feedback.isNotBlank(),
+        modifier=Modifier.fillMaxWidth().testTag("doctor-request-revision")) { Text("Request revision") }
+    Text("Review and version history",style=MaterialTheme.typography.titleMedium)
+    state.history.forEach { version ->
+        TextButton(onClick={model.openReport(version.id)},enabled=!state.busy) { Text("Version ${version.version} · ${version.doctorStatus}") }
+        version.reviewHistory.orEmpty().forEach { event ->
+            Text("${event.decision} · ${event.doctorName.orEmpty()} · ${event.reviewedAt.orEmpty()}",fontWeight=FontWeight.Bold)
+            if(!event.feedback.isNullOrBlank()) Text(event.feedback)
+            if(!event.comments.isNullOrBlank()) Text(event.comments)
+        }
+    }
+    Row {
+        if(state.historyPage>1) TextButton(onClick={model.loadHistory(state.historyPage-1)}) { Text("Previous history") }
+        if(state.historyHasNext) TextButton(onClick={model.loadHistory(state.historyPage+1)}) { Text("More history") }
+    }
+    confirmation?.let { action -> AlertDialog(onDismissRequest={confirmation=null},title={Text("Confirm ${action.name.lowercase()} for version ${plan.version}")},
+        text={Text("${plan.patientLabel ?: "Assigned patient"} · report #${plan.id}. The server will check your authorization and the exact reviewed content again.")},
+        confirmButton={TextButton(onClick={confirmation=null;model.decide(action,feedback,comments,acknowledged,instructions)},modifier=Modifier.testTag("doctor-confirm-decision")) { Text("Confirm decision") }},
+        dismissButton={TextButton(onClick={confirmation=null}) { Text("Cancel") }}) }
+}
+
+@Composable
+private fun Input(label:String,value:String,onChange:(String)->Unit,tag:String,enabled:Boolean) {
+    OutlinedTextField(value,onChange,label={Text(label)},enabled=enabled,modifier=Modifier.fillMaxWidth().testTag(tag))
+}
+
+@Composable
+private fun Expandable(title:String,key:String,content:@Composable ()->Unit) {
+    var expanded by remember(title,key) { mutableStateOf(false) }
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+            TextButton(onClick={expanded=!expanded}) { Text("${if(expanded) "Hide" else "Show"} $title") }
+            if(expanded) content()
         }
     }
 }
 
 @Composable
-private fun DashboardTab(viewModel: DoctorViewModel) {
-    val state by viewModel.uiState.collectAsState()
-    HeaderCard("Doctor Dashboard", "Manage consultations, availability, and patient diet plans.")
-    PremiumDoctorCard {
-        Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                DoctorAvatar(state.fullName)
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(state.fullName, color = DarkForestGreen, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                    Text(state.specialization, color = SageGreen, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                    Text(if (state.isVerified) "BAMS Verified" else "Verification Pending", color = ForestGreen, fontSize = 12.sp)
-                }
-                Switch(checked = state.isOnline, onCheckedChange = { viewModel.toggleOnline() })
-            }
-            MetricRow("Total consultations", state.consultations.size.toString())
-            MetricRow("Availability", state.availability)
-            MetricRow("Upcoming appointments", "Placeholder")
-            MetricRow("Recent diet plans", state.dietPlans.size.toString())
-        }
-    }
-    SectionTitle("Recent Patients")
-    state.consultations.take(2).forEach { ConsultationCard(it) }
-}
-
-@Composable
-private fun ConsultationsTab(items: List<DoctorConsultation>) {
-    HeaderCard("Consultation Requests", "Review dosha reports, symptoms, notes, and diet plan needs.")
-    items.forEach { ConsultationCard(it, expanded = true) }
-}
-
-@Composable
-private fun PatientsTab(items: List<DoctorConsultation>) {
-    HeaderCard("Patients", "Open patient records connected from the consult workflow.")
-    items.forEach {
-        PremiumDoctorCard {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(it.patientName, color = DarkForestGreen, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                FlowLabels(listOf(it.doshaType, it.status, "Symptoms ready", "Diet history ready"))
-                Text("Review: dosha report, symptoms, lifestyle data, and existing diet plan.", color = SoftBlueGray, lineHeight = 20.sp)
+private fun ReportFacts(value:Any?) {
+    when(value) {
+        is Map<*,*> -> value.forEach { (name,item) ->
+            Column(Modifier.fillMaxWidth().padding(start=8.dp,bottom=8.dp)) {
+                Text(name.toString().replace('_',' ').replaceFirstChar(Char::uppercase),fontWeight=FontWeight.SemiBold)
+                ReportFacts(item)
             }
         }
+        is List<*> -> if(value.isEmpty()) Text("None recorded") else value.forEach { ReportFacts(it) }
+        null -> Text("Not provided")
+        else -> Text(value.toString())
     }
 }
-
-@Composable
-private fun DietPlansTab() {
-    HeaderCard("Personalized Diet Generation", "Create Ayurvedic plans from prakriti, vikriti, agni, ama, lifestyle, and goals.")
-    PremiumDoctorCard {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            listOf("Prakriti", "Vikriti", "Agni", "Ama", "Breakfast", "Lunch", "Dinner", "Foods to eat", "Foods to avoid", "Hydration advice", "Yoga recommendation", "Sleep advice").forEach {
-                DoctorTextField(it, "") {}
-            }
-            Button(
-                onClick = {},
-                modifier = Modifier.fillMaxWidth().height(52.dp),
-                shape = RoundedCornerShape(50),
-                colors = ButtonDefaults.buttonColors(containerColor = ForestGreen, contentColor = PureWhite)
-            ) {
-                Text("Save Diet Plan", fontWeight = FontWeight.Bold)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ProfileTab(viewModel: DoctorViewModel) {
-    val state by viewModel.uiState.collectAsState()
-    var availability by remember(state.availability) { mutableStateOf(state.availability) }
-    HeaderCard("Doctor Profile", "Update profile, verification details, and available timings.")
-    PremiumDoctorCard {
-        Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            DoctorAvatar(state.fullName)
-            MetricRow("Name", state.fullName)
-            MetricRow("Specialization", state.specialization)
-            MetricRow("Clinic", state.clinicName)
-            MetricRow("BAMS Verification", if (state.isVerified) "Verified" else "Pending")
-            DoctorTextField("Available Timings", availability) { availability = it }
-            Button(
-                onClick = { viewModel.updateAvailability(availability) },
-                modifier = Modifier.fillMaxWidth().height(52.dp),
-                shape = RoundedCornerShape(50),
-                colors = ButtonDefaults.buttonColors(containerColor = ForestGreen, contentColor = PureWhite)
-            ) {
-                Text("Update Availability", fontWeight = FontWeight.Bold)
-            }
-        }
-    }
-}
-
-@Composable
-private fun DoctorPatientCard(doctor: VerifiedDoctor, onConsultNow: () -> Unit) {
-    PremiumDoctorCard {
-        Row(modifier = Modifier.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
-            DoctorAvatar(doctor.fullName)
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(doctor.fullName, color = DarkForestGreen, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-                Text(doctor.specialization, color = SageGreen, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                Text("${doctor.experience} • ${doctor.consultationFee}", color = SoftBlueGray, fontSize = 12.sp)
-                Text(if (doctor.isOnline) "Online now" else "Offline", color = if (doctor.isOnline) ForestGreen else SoftBlueGray, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-            }
-            Button(
-                onClick = onConsultNow,
-                shape = RoundedCornerShape(50),
-                colors = ButtonDefaults.buttonColors(containerColor = ForestGreen, contentColor = PureWhite)
-            ) {
-                Text("Consult", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ConsultationCard(item: DoctorConsultation, expanded: Boolean = false) {
-    PremiumDoctorCard {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                DoctorAvatar(item.patientName)
-                Spacer(Modifier.width(10.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(item.patientName, color = DarkForestGreen, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-                    Text(item.doshaType, color = ForestGreen, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                }
-                DoctorBadge(item.status)
-            }
-            Text(item.symptoms, color = SoftBlueGray, lineHeight = 20.sp)
-            if (expanded) {
-                FlowLabels(listOf("Dosha report", "Symptoms", "Lifestyle", "Existing diet plan"))
-                DoctorTextField("Consultation notes", "") {}
-                DoctorTextField("Wellness advice", "") {}
-                Button(
-                    onClick = {},
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(50),
-                    colors = ButtonDefaults.buttonColors(containerColor = ForestGreen, contentColor = PureWhite)
-                ) {
-                    Text("Generate Personalized Diet", fontWeight = FontWeight.Bold)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun HeaderCard(title: String, body: String) {
-    PremiumDoctorCard {
-        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            DoctorBadge("VedaAahar Doctor")
-            Text(title, color = DarkForestGreen, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 34.sp)
-            Text(body, color = SoftBlueGray, lineHeight = 22.sp)
-        }
-    }
-}
-
-@Composable
-private fun DoctorSurface(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Surface(modifier = modifier.fillMaxSize(), color = Cream) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFFFFFFFF))
-        ) {
-            content()
-        }
-    }
-}
-
-@Composable
-private fun PremiumDoctorCard(content: @Composable () -> Unit) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .shadow(10.dp, RoundedCornerShape(26.dp), ambientColor = ForestGreen.copy(alpha = 0.12f), spotColor = DoctorGold.copy(alpha = 0.1f))
-            .border(BorderStroke(1.dp, BeigeBorder.copy(alpha = 0.72f)), RoundedCornerShape(26.dp)),
-        shape = RoundedCornerShape(26.dp),
-        colors = CardDefaults.cardColors(containerColor = DoctorWarmCard),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-    ) {
-        content()
-    }
-}
-
-@Composable
-private fun DoctorTextField(label: String, value: String, isPassword: Boolean = false, onValueChange: (String) -> Unit) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = Modifier.fillMaxWidth(),
-        label = { Text(label) },
-        shape = RoundedCornerShape(18.dp),
-        visualTransformation = if (isPassword) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None
-    )
-}
-
-@Composable
-private fun UploadPlaceholder(text: String) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(LightSage.copy(alpha = 0.72f))
-            .border(BorderStroke(1.dp, BeigeBorder), RoundedCornerShape(18.dp))
-            .padding(14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(Icons.Filled.Check, contentDescription = null, tint = ForestGreen, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(10.dp))
-        Text("Upload $text", color = ForestGreen, fontWeight = FontWeight.Bold)
-    }
-}
-
-@Composable
-private fun DoctorBackButton(onBack: () -> Unit) {
-    BackButton(onClick = onBack)
-}
-
-@Composable
-private fun DoctorAvatar(name: String) {
-    Box(
-        modifier = Modifier
-            .size(52.dp)
-            .clip(CircleShape)
-            .background(Brush.linearGradient(listOf(ForestGreen, SageGreen))),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(name.split(" ").take(2).mapNotNull { it.firstOrNull()?.toString() }.joinToString(""), color = PureWhite, fontWeight = FontWeight.Bold)
-    }
-}
-
-@Composable
-private fun DoctorBadge(text: String) {
-    Text(
-        text,
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(LightSage)
-            .border(BorderStroke(1.dp, BeigeBorder), RoundedCornerShape(50))
-            .padding(horizontal = 11.dp, vertical = 7.dp),
-        color = ForestGreen,
-        fontWeight = FontWeight.Bold,
-        fontSize = 11.sp
-    )
-}
-
-@Composable
-private fun MetricRow(label: String, value: String) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, color = SoftBlueGray)
-        Text(value, color = DarkForestGreen, fontWeight = FontWeight.Bold)
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun FlowLabels(items: List<String>) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items.forEach { DoctorBadge(it) }
-    }
-}
-
-@Composable
-private fun SectionTitle(text: String) {
-    Text(text.uppercase(), color = SageGreen, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = 1.7.sp)
-}
-
-
-

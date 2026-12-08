@@ -9,6 +9,7 @@ from agent_engine.gender import normalize_gender
 
 def canonical_profile_payload(payload):
     result = dict(payload)
+    result.setdefault('date_of_birth', None)
     if "gender" in result:
         result["gender"] = normalize_gender(result["gender"])
     return result
@@ -21,6 +22,7 @@ def profile_payload(profile):
     result = {field: getattr(profile, field) for field in fields}
     result.update(height_cm=float(profile.height_cm) if profile.height_cm is not None else None,
                   weight_kg=float(profile.weight_kg) if profile.weight_kg is not None else None,
+                  date_of_birth=profile.date_of_birth.isoformat() if profile.date_of_birth else None,
                   food_intolerances=profile.intolerances, pregnancy_information=profile.pregnancy_status)
     return canonical_profile_payload(result)
 
@@ -57,9 +59,11 @@ def inputs_current(plan):
     profile = PatientProfile.objects.filter(user_id=plan.user_id).first()
     runtime = (plan.agent_run.request_payload.get("runtime") or {}) if plan.agent_run_id else {}
     return bool(latest and profile and latest.pk == plan.assessment_id
+                and latest.user_id == plan.assessment.user_id
                 and assessment_version(latest) == runtime.get("assessment_version")
                 and plan.agent_run_id and plan.agent_run.user_id == plan.user_id
                 and plan.agent_run.assessment_id == plan.assessment_id
+                and content_version(plan.agent_run.request_payload.get('assessment')) == runtime.get('assessment_version')
                 and profile_version(profile) == compatible_profile_version(plan.agent_run))
 
 

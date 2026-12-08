@@ -12,7 +12,7 @@ class DebugApiConnectionTest {
         MockWebServer().use { server ->
             server.start()
             val base = "http://172.16.106.25:${server.port}/"
-            val token = "test.eyJ1c2VyX2lkIjoxMjN9.test"
+            val token = "test.eyJ1c2VyX2lkIjoxMjN9.test" // gitleaks:allow unsigned synthetic fixture, no usable JWT signature
             val owner = PatientSession.keyFor(token, base)
             assertNotNull(owner)
             server.enqueue(MockResponse().setBody("ready"))

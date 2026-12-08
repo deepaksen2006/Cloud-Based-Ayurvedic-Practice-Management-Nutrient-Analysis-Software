@@ -1,0 +1,22 @@
+{
+  "qualification_platform": "Windows x64",
+  "backend_python": "3.13.18",
+  "voice_http_python": "3.13.18",
+  "ocr_python": "3.11.18",
+  "voice_inference_python": "3.14.10",
+  "legacy_observed_python": ["3.13.14", "3.11.9", "3.14.3"],
+  "java_major": 17,
+  "java_patch": "17.0.21.0.2",
+  "java_provider": "Microsoft Build of OpenJDK, Windows x64 ZIP",
+  "java_archive_url": "https://aka.ms/download-jdk/microsoft-jdk-17.0.21.0.2-windows-x64.zip",
+  "java_archive_sha256": "49154292866386b2f4f09a3ecf3be07ab80a419149c84ec1d4419b9eec9e4b64",
+  "legacy_java_observed": "17.0.20.1",
+  "gradle": "8.13",
+  "android_gradle_plugin": "8.13.2",
+  "kotlin": "2.3.0",
+  "android_compile_sdk": 36,
+  "android_min_sdk": 24,
+  "postgresql_major": 18,
+  "uv": "0.13.7",
+  "pip_audit": "2.10.1"
+}

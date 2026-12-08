@@ -25,7 +25,7 @@ from django.db import connection
 from django.test import SimpleTestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from apps.authentication.sessions import SessionRefreshToken as RefreshToken
 
 from apps.agentic_reports.assessment_sync import assessment_version
 from apps.agentic_reports.models import AssessmentResult, PatientProfile
@@ -411,6 +411,10 @@ def audit(event,args):
         if (isinstance(mode,str) and any(c in mode for c in 'wax+')) or (isinstance(flags,int) and flags & (os.O_WRONLY|os.O_RDWR|os.O_CREAT)):
             raise AssertionError('Import wrote a file')
 sys.addaudithook(audit)
+# This is an import-only SQLite probe, not a non-debug HTTP deployment.
+# Release startup validation is exercised separately with the full profile.
+from django.conf import settings
+settings.DEBUG = True
 import django
 django.setup()
 for name in ('audio','client','contexts','contracts','serializers','views','urls'):
@@ -448,6 +452,7 @@ print('GATEWAY_IMPORT_SAFE')
             with override_settings(VOICE_SERVICE_URL=url), self.assertRaises(GatewayError):
                 configuration()
 
+    @override_settings(VOICE_SERVICE_URL='http://127.0.0.1:8765')
     def test_http_client_uses_internal_auth_no_proxy_no_redirect_no_patient_identity(self):
         response = Mock(status=200)
         response.read1.side_effect = [b'{"ok":true}', b'']

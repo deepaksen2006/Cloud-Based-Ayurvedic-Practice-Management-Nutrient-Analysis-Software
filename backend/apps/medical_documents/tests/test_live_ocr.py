@@ -23,9 +23,9 @@ class LiveOCRTests(StorageFixture, TransactionTestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.ocr_root = Path(r'C:\Users\Care\OneDrive\Desktop\vedocrfinal\vedocr')
-        interpreter = cls.ocr_root / '.venv/Scripts/python.exe'
-        tesseract = Path(r'C:\Program Files\Tesseract-OCR\tesseract.exe')
+        cls.ocr_root = Path(os.environ.get('VEDOCR_TEST_SOURCE', r'C:\Users\Care\OneDrive\Desktop\vedocrfinal\vedocr'))
+        interpreter = Path(os.environ.get('VEDOCR_TEST_PYTHON', str(cls.ocr_root / '.venv/Scripts/python.exe')))
+        tesseract = Path(os.environ.get('VEDOCR_TEST_TESSERACT', r'C:\Program Files\Tesseract-OCR\tesseract.exe'))
         if not interpreter.is_file() or not tesseract.is_file():
             raise RuntimeError('Real OCR smoke prerequisites unavailable; no install or anonymous fallback.')
         cls.token = secrets.token_urlsafe(40)
@@ -49,7 +49,8 @@ class LiveOCRTests(StorageFixture, TransactionTestCase):
             cwd=cls.ocr_root, env=env, stdout=cls.loghandle, stderr=cls.loghandle, creationflags=flags)
         cls.addClassCleanup(cls.stop_service)
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        deadline = time.monotonic() + 30
+        # Bound cold startup separately from OCR request deadlines on CI hosts.
+        deadline = time.monotonic() + 90
         while time.monotonic() < deadline:
             try:
                 request = urllib.request.Request(cls.url + '/ready', headers={'Authorization': 'Bearer ' + cls.token})

@@ -158,7 +158,7 @@ def validate_report_state(state: dict[str, Any]) -> dict[str, Any]:
         warnings.append("No detailed meal plan is available.")
     if not profile:
         failed_checks.append("Patient profile is missing.")
-    for field in ("allergies", "medicine_allergies", "food_intolerances", "foods_to_avoid", "health_conditions", "medication_restrictions", "pregnancy_information", "significant_dietary_restrictions"):
+    for field in ("allergies", "medicine_allergies", "food_intolerances", "foods_to_avoid", "health_conditions", "medication_restrictions", "pregnancy_information", "doctor_restrictions"):
         if field not in profile or profile.get(field) in (None, "", {}):
             warnings.append(f"REVIEW REQUIRED: {field.replace('_', ' ')} is unknown; record an explicit none or not applicable when confirmed.")
 
@@ -174,6 +174,7 @@ def validate_report_state(state: dict[str, Any]) -> dict[str, Any]:
         if status == "Review Required":
             failed_checks.append(f"{name.title()} assessment is incomplete.")
 
+    from agent_engine.agents.food_filter import FoodFilter
     allergies = _items(profile.get("allergies")) | _items(profile.get("food_intolerances"))
     exclusions = _items(profile.get("foods_to_avoid", profile.get("food_exclusions", [])))
     exclusions |= _items((state.get("doctor_review") or {}).get("food_restrictions"))
@@ -193,6 +194,9 @@ def validate_report_state(state: dict[str, Any]) -> dict[str, Any]:
                     failed_checks.append(f"Dietary preference conflict: {food_name}.")
                 if any(token in food_name for token in (allergies | exclusions) - {"none", "not applicable"}) or allergies & ingredients or exclusions & ingredients:
                     failed_checks.append(f"Restricted food selected: {food_name}.")
+                _, rejected = FoodFilter().filter_foods([food], profile)
+                if rejected:
+                    failed_checks.append(f"Restricted or uncertain ingredient selected: {food_name}.")
 
     doctor_review = state.get("doctor_review") or {}
     lifestyle = doctor_review.get("edited_lifestyle_recommendations")

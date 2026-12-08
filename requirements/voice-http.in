@@ -1,0 +1,4 @@
+# HTTP/adaptor test runtime only. Inference is a separate mandatory gate.
+fastapi==0.162.2
+uvicorn==0.54.0
+httpx==0.28.1

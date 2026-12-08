@@ -137,7 +137,7 @@ class DoctorSerializer(StrictInput, serializers.ModelSerializer):
 
     class Meta:
         model = DoctorProfile
-        fields = ["id", "full_name", "phone", "email", "registration_number", "registration_council", "qualifications",
+        fields = ["id", "full_name", "phone", "email", "registration_number", "registration_council", "registration_jurisdiction", "qualifications",
                   "specialization", "experience_years", "clinic_name", "consultation_fee", "bio", "profile_metadata",
                   "available_timings", "verification_status", "is_active", "revision", "created_by", "created_at", "updated_at",
                   "hospital_id", "user_id", "consultation_mode", "fees"]

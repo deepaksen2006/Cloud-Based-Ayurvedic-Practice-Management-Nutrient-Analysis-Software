@@ -137,6 +137,20 @@ POSTGRES_PORT=5432
 
 ### Run the existing backend and test a USB phone
 
+For the complete local Django/OCR/worker/voice runtime, use the inspected existing
+environments and ignored `backend/.env` settings:
+
+```powershell
+Set-Location D:\VedAmrit
+.\scripts\Start-VedAmrit.ps1
+.\scripts\Status-VedAmrit.ps1
+```
+
+See [runtime diagnosis and USB/Wi-Fi instructions](docs/RUNTIME_FAILURE_DIAGNOSIS.md)
+for configuration, test results, logs, stopping managed children, and preserving
+patient data when changing the debug connection address. Existing healthy
+services are reused and remain external to `Stop-VedAmrit.ps1`.
+
 Keep the existing PostgreSQL database and `.env` credentials. No database reset
 or schema migration is required for patient authentication changes. From a
 PowerShell terminal:

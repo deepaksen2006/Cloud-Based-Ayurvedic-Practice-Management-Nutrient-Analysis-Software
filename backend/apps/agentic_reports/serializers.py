@@ -28,7 +28,8 @@ class DoctorAssignmentSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "created_at"]
 
     def validate_doctor(self, doctor):
-        if not doctor.is_verified:
+        from .review_integrity import verified_doctor
+        if not verified_doctor(doctor):
             raise serializers.ValidationError("Only verified doctors can be assigned patients.")
         return doctor
 
@@ -284,6 +285,7 @@ class DoctorReviewSerializer(serializers.ModelSerializer):
             "comments",
             "reviewed_at",
             "created_at",
+            "plan_version", "content_fingerprint", "provenance",
         ]
         read_only_fields = fields
 
@@ -317,7 +319,34 @@ def public_rag_status(raw_status):
     return sanitized
 
 
-class WellnessPlanSerializer(serializers.ModelSerializer):
+class ReviewIntegritySerializerMixin:
+    def get_doctor_status(self, obj):
+        from .review_integrity import effective_doctor_status
+        return effective_doctor_status(obj)
+
+    def get_approval_current(self, obj):
+        from .review_integrity import approval_is_current
+        return approval_is_current(obj)
+
+
+class WellnessPlanSerializer(ReviewIntegritySerializerMixin, serializers.ModelSerializer):
+    original_plan_id = serializers.IntegerField(read_only=True)
+    doctor_status = serializers.SerializerMethodField()
+    approval_current = serializers.SerializerMethodField()
+    approved_pdf_available = serializers.SerializerMethodField()
+
+    def get_approved_pdf_available(self, obj):
+        return self.get_approval_current(obj)
+    review_history = DoctorReviewSerializer(source="doctor_reviews", many=True, read_only=True)
+    review_checks = serializers.SerializerMethodField()
+
+    def get_review_checks(self, obj):
+        request = self.context.get('request')
+        if request and request.user.pk != obj.user_id and obj.agent_run_id:
+            from .review_integrity import review_validation
+            failures, warnings = review_validation(obj)
+            return {'failed_checks': failures, 'warnings': warnings}
+        return None
     draft_pdf_available = serializers.SerializerMethodField()
     draft_pdf_block_reasons = serializers.SerializerMethodField()
 
@@ -356,12 +385,14 @@ class WellnessPlanSerializer(serializers.ModelSerializer):
                  and (obj.validation or {}).get("draft_view_allowed") is True
                  and not draft_failures(obj.diet_plan, obj.lifestyle_plan,
                     obj.agent_run.request_payload.get("patient_profile") if obj.agent_run_id else None))
-        return bool(valid and (obj.doctor_status == "APPROVED" or (self.get_inputs_current(obj) and
+        from .review_integrity import approval_is_current, binding_is_current, latest_version
+        return bool(valid and (approval_is_current(obj) or (obj.doctor_status == 'PENDING' and
+            binding_is_current(obj) and latest_version(obj) and
             settings.DEBUG and settings.AGENTIC_DRAFT_PREVIEW_ENABLED and request
             and request.headers.get("X-VedAmrit-Draft-Preview") == "1")))
 
     def get_draft_label(self, obj):
-        return "Doctor Reviewed" if obj.doctor_status == "APPROVED" else "AI-Generated Draft — Not Doctor Reviewed"
+        return "Doctor Reviewed" if self.get_approval_current(obj) else "AI-Generated Draft — Not Doctor Reviewed"
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
@@ -371,6 +402,12 @@ class WellnessPlanSerializer(serializers.ModelSerializer):
         if not doctor_review and not data["draft_view_allowed"]:
             data["diet_plan"] = None
             data["lifestyle_plan"] = None
+        elif data.get('diet_plan') and instance.agent_run_id:
+            # Existing plans use their authentic saved snapshot, never today's
+            # account/profile or a potentially invented generated summary.
+            from agent_engine.services.patient_context import attach_context
+            data['diet_plan'] = attach_context(data['diet_plan'],
+                instance.agent_run.request_payload.get('patient_profile') or {}, data['assessment_summary'])
         return data
 
     assessment_version = serializers.SerializerMethodField()
@@ -402,6 +439,7 @@ class WellnessPlanSerializer(serializers.ModelSerializer):
             "lineage_id",
             "parent_plan_id",
             "version",
+            "content_fingerprint", "origin_review_id", "original_plan_id", "approval_current", "approved_pdf_available", "review_history", "review_checks",
             "assessment_summary",
             "diet_plan",
             "lifestyle_plan",
@@ -424,7 +462,10 @@ class WellnessPlanSerializer(serializers.ModelSerializer):
         return validation.get("warnings") or validation.get("safety_flags") or []
 
 
-class WellnessPlanListSerializer(serializers.ModelSerializer):
+class WellnessPlanListSerializer(ReviewIntegritySerializerMixin, serializers.ModelSerializer):
+    original_plan_id = serializers.IntegerField(read_only=True)
+    doctor_status = serializers.SerializerMethodField()
+    approval_current = serializers.SerializerMethodField()
     inputs_current = serializers.SerializerMethodField()
 
     def get_inputs_current(self, obj):
@@ -459,6 +500,7 @@ class WellnessPlanListSerializer(serializers.ModelSerializer):
             "lineage_id",
             "parent_plan_id",
             "version",
+            "content_fingerprint", "origin_review_id", "original_plan_id", "approval_current",
             "validation_status",
             "doctor_status",
             "workflow_status",
@@ -468,7 +510,9 @@ class WellnessPlanListSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
-class WellnessPlanStatusSerializer(serializers.ModelSerializer):
+class WellnessPlanStatusSerializer(ReviewIntegritySerializerMixin, serializers.ModelSerializer):
+    doctor_status = serializers.SerializerMethodField()
+    approval_current = serializers.SerializerMethodField()
     agent_run_status = serializers.CharField(source="agent_run.status", read_only=True)
     rag_status = serializers.SerializerMethodField()
 
@@ -478,6 +522,7 @@ class WellnessPlanStatusSerializer(serializers.ModelSerializer):
             "id",
             "version",
             "agent_run_status",
+            "content_fingerprint", "approval_current",
             "validation_status",
             "doctor_status",
             "workflow_status",
@@ -492,12 +537,17 @@ class WellnessPlanStatusSerializer(serializers.ModelSerializer):
 
 
 class DoctorDecisionRequestSerializer(serializers.Serializer):
+    version = serializers.IntegerField(min_value=1)
+    content_fingerprint = serializers.RegexField(r"^[0-9a-f]{64}$")
+    acknowledge_warnings = serializers.BooleanField(required=False, default=False)
     feedback = serializers.CharField(required=False, allow_blank=True)
     comments = serializers.CharField(required=False, allow_blank=True)
 
 
 class DoctorChangesRequestSerializer(DoctorDecisionRequestSerializer):
     feedback = serializers.CharField(required=True, allow_blank=False)
+    diet_plan = serializers.DictField(required=False)
+    lifestyle_plan = serializers.DictField(required=False)
 
 
 class FinalReportSerializer(serializers.ModelSerializer):
@@ -510,6 +560,7 @@ class FinalReportSerializer(serializers.ModelSerializer):
             "wellness_plan_id",
             "report_reference",
             "report_metadata",
+            "pdf_sha256",
             "finalized_at",
             "created_at",
         ]

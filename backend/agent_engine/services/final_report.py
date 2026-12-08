@@ -19,6 +19,9 @@ def generate_report_2(pdf, state, filename):
                 story.append(pdf._p(f'{label}: {value}'))
     section('Patient Information', data['patient'])
     section('Short Assessment Summary', data['assessment'])
+    section('Allergies and Dietary Restrictions', data['safety'])
+    section('Relevant Health Considerations', data['health_considerations'])
+    section('Information Not Provided', data['missing_information'])
     story.append(Paragraph('Personalized Diet Timetable', pdf.section))
     columns = data['columns']
     widths = [14*mm] + [172*mm / (len(columns)-1)]*(len(columns)-1) if len(columns)>1 else [186*mm]

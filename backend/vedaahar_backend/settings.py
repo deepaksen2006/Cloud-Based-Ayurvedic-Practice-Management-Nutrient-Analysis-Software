@@ -33,11 +33,13 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "apps.authentication.transport.TrustedTransportMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.authentication.transport.AdminAuthenticationThrottleMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -104,7 +106,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "apps.authentication.authentication.SessionJWTAuthentication",
     ),
     "DEFAULT_PERMISSION_CLASSES": (
         "rest_framework.permissions.IsAuthenticated",
@@ -112,12 +114,18 @@ REST_FRAMEWORK = {
 }
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(hours=8),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=14),
     "AUTH_HEADER_TYPES": ("Bearer",),
+    "ALGORITHM": "HS256",
+    "SIGNING_KEY": os.getenv("JWT_SIGNING_KEY") or SECRET_KEY,
 }
 
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+AUTH_RATE_LIMITS_ENABLED = True
+AUTH_RATE_LIMIT_KEY = os.getenv("AUTH_RATE_LIMIT_KEY") or SECRET_KEY
+AUTH_TRUSTED_PROXY_CIDRS = tuple(value.strip() for value in os.getenv("AUTH_TRUSTED_PROXY_CIDRS", "").split(",") if value.strip())
+AUTH_REQUIRE_HTTPS = False  # The explicit release profile requires HTTPS.
+SECURE_PROXY_SSL_HEADER = None
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
@@ -153,6 +161,7 @@ VOICE_GATEWAY_AUDIO_RATE = "12/min"
 # Phase 3 is storage/API only. No OCR client or processing worker is enabled here.
 MEDICAL_DOCUMENTS_ENABLED = os.getenv("MEDICAL_DOCUMENTS_ENABLED", "false").lower() == "true"
 MEDICAL_DOCUMENT_PRIVATE_ROOT = os.getenv("MEDICAL_DOCUMENT_PRIVATE_ROOT", "")
+DOCTOR_CREDENTIAL_PRIVATE_ROOT = os.getenv("DOCTOR_CREDENTIAL_PRIVATE_ROOT", "")
 # Owner approved leaving permanent purge gated pending retention/storage approval.
 MEDICAL_DOCUMENT_PURGE_ENABLED = False
 MEDICAL_DOCUMENT_RETENTION_SECONDS = None
