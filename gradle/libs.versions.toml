@@ -12,7 +12,7 @@ composeBom = "2024.09.00"
 navigationCompose = "2.8.5"
 retrofit = "2.11.0"
 okhttp = "4.12.0"
-coroutines = "1.10.2"
+coroutines = "1.11.0"
 json = "20240303"
 coil = "2.7.0"
 
